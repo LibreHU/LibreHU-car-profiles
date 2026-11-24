@@ -44,6 +44,10 @@ Dans l'onglet CAN, les octets qui changent apparaissent **en orange**. Pour chaq
 5. Les **touches du volant** dans `wheel_keys` (message, octet du code, octet d'état, codes « appuyé »). Quand la
    commande des touches porte aussi d'autres données (MCU KSW : `A1 17` touches, `A1 19` données), `event_value`
    choisit les messages de touches et `pressed_for` donne les codes appuyés sur une autre valeur (moteur 2.8).
+   Quand le boîtier dit « toujours tenue » au lieu de répéter l'appui (Raise : `20 kk 02` toutes les ~240 ms), ou
+   envoie chaque cran d'une molette sans relâché (`20 03 01` / `20 04 01`), `"repeat": { "1": [2], "3": [1] }` donne
+   les codes appuyés de nouveau par ces trames (moteur 2.9, proposé par TalikTheVampire) ; seulement les touches à
+   répéter (volume, molette), pas la sourdine.
 6. Si le boîtier attend des messages de l'autoradio (type de voiture, bonjour…), les mettre dans `link.send`.
 7. Mettre `"engine"` au moteur dont la fiche a besoin. L'outil vous le dit : `>=2.0` pour une fiche simple, `>=2.1` avec
    des formules (`expr`).
