@@ -110,4 +110,11 @@ quels octets, quelle formule. Mode d'emploi : [tools/carinfo/README.md](tools/ca
 - Une fiche = un protocole de boîtier (souvent plusieurs voitures dans `variants`).
 - Ne rien envoyer à la voiture qui ne soit pas compris : une commande (`link.commands`) doit venir d'une capture de
   l'appli d'origine du boîtier ou de sa documentation.
+- Commandes de clim (page Voiture de LibreHU-service, [docs/platforms.md](https://github.com/LibreHU/LibreHU-service/blob/main-beta/docs/platforms.md)) :
+  nommer les commandes d'après le rôle qu'elles changent. `hvac.power`, `hvac.ac`, `hvac.auto`,
+  `hvac.recirculation`, `hvac.dual`, `hvac.defrost_front`, `hvac.defrost_rear` avec `{value}` 1 / 0, ou
+  `<rôle>.toggle` si le boîtier n'a qu'une touche ; `hvac.temp_left`, `hvac.temp_right` (°C), `hvac.fan`,
+  `hvac.seat_heat_left`, `hvac.seat_heat_right` avec `{value}`, ou `<rôle>.up` et `<rôle>.down` (un cran). Le
+  service n'envoie un `toggle` ou des crans que s'il connaît la valeur actuelle du rôle : la fiche doit aussi décoder
+  l'état de la clim (`role` des signaux). Un nom inconnu n'est simplement pas proposé.
 - Décodage repris d'une appli d'origine : écrire d'où il vient dans `description`. Ne pas recopier de code.
