@@ -328,6 +328,178 @@ def from_table(b0, mask, rows):
     return dict(base, kind="table", values={r: y for r, y in pts})
 
 
+# --- What the probes above cannot tell alone: key names, set temperatures, radar steps -------------------------------
+
+# Car Info shows a temperature above the maximum as « HI », below the minimum as « LO », its smallest int as « -- »
+# (CanbusExternServiceTools, the same limits for both sides); a radar step goes from 0 to the maximum of its group.
+LIMITS = {f: ("minInsideTemp", "maxInsideTemp") for f in ("frontLeftTemp", "frontRightTemp")}
+RADAR = {f"{z}{c}Distance": (None, f"{z}{'Mid' if 'Mid' in c else ''}Max")
+         for z in ("front", "rear") for c in ("Left", "LeftMid", "RightMid", "Right")}
+RADAR.update({f"{z}{c}Distance": (None, f"leftRight{'Mid' if 'Mid' in c else ''}Max")
+              for z in ("left", "right") for c in ("Front", "FrontMid", "RearMid", "Rear")})
+UNSET = -999.0
+
+
+def no_value(v):
+    return v is None or v == UNSET or v < -1e8
+
+
+def key_place(m):
+    """(code byte, state byte or None, pressed states) of a message's steering wheel keys; None without."""
+    code = next((v for k, v in m.items() if k.endswith("WheelKeyInfo.mKeyCode")), None)
+    if not isinstance(code, dict) or code.get("kind") == "complex":
+        return None
+    cb = int(code.get("start_byte", 0))
+    st = next((v for k, v in m.items() if k.endswith("WheelKeyInfo.mKeyStatus")), None)
+    if st and st.get("kind") in ("table", "flag") and int(st.get("start_byte", -1)) != cb:
+        pressed = sorted(int(k) for k, v in st.get("values", {}).items() if v in (1, True, "1"))
+        if pressed and len(pressed) < 255:
+            return cb, int(st["start_byte"]), pressed
+    return cb, None, []
+
+
+def _objects(dec, suffix):
+    return [o for o in dec.px.known.values() if isinstance(o, JObject) and _short(o.cls).endswith(suffix)]
+
+
+def key_names(dec, cmd, m):
+    """{code: Car Info's name}: each code pressed on its own, no name left from the code before (a decoder keeps the
+    last one, so the batch above sees a name that depends on the past). A code whose name depends on the phone: none."""
+    place = key_place(m)
+    if place is None:
+        return {}
+    cb, sb, pressed = place
+    out = {}
+    for code in range(1, 256):
+        d = bytearray(DATA_LEN)
+        if sb is not None:
+            d[sb] = pressed[0]
+        elif cb + 1 < DATA_LEN:
+            d[cb + 1] = 1
+        d[cb] = code
+        for o in _objects(dec, "WheelKeyInfo"):
+            for f in ("mstrKeyCode", "mstrLongKey"):
+                if f in o.fields:
+                    o.fields[f] = None
+        try:
+            run(dec, cmd, bytes(d))
+        except Undecidable:
+            continue
+        for o in _objects(dec, "WheelKeyInfo"):
+            v = o.fields.get("mstrKeyCode")
+            if isinstance(v, str) and v:
+                out[code] = v
+    return out
+
+
+def _read(dec, cmd, data, cls, fields):
+    """The wanted fields after one frame, from a state where none was set; frames twice for decoders that act on a change."""
+    out = {}
+    for _ in range(2):
+        for o in _objects(dec, cls):
+            for f in fields:
+                if f in o.fields and no_value(out.get(f)):
+                    o.fields[f] = UNSET
+        run(dec, cmd, data)
+        for o in _objects(dec, cls):
+            for f in fields:
+                v = o.fields.get(f)
+                if isinstance(v, (int, float)) and not no_value(v):
+                    out[f] = v
+        if all(f in out for f in fields):
+            break
+    return out
+
+
+def levels(dec, cmd, m, cls, wanted):
+    """{field: {"byte", "mask": bits of the byte that count, "values": {raw: number, absent = nothing shown}, "min", "max",
+    "when": [[byte, mask, value]…]}} for the fields of [wanted] (their limits' field names) this message sets: read byte
+    by byte, the other bytes at 00 or FF, whichever moves the value most; "when" = the other bits it was read with, for
+    those that change a value within the limits (the unit, « on »…)."""
+    where = {}
+    for k, spec in m.items():
+        f = k.rsplit(".", 1)[-1]
+        if k.startswith("w:") or f not in wanted or not k.rsplit(".", 1)[0].endswith(cls) or f in where:
+            continue
+        if spec.get("kind") == "complex":
+            bits = [tuple(b) for b in spec["bits"]]
+        else:
+            n = int(spec.get("size", 1))
+            bits = [(int(spec["start_byte"]) + i, b) for i in range(n) for b in range(8)]
+        count = {}
+        for b, _ in bits:
+            count[b] = count.get(b, 0) + 1
+        main = max(sorted(count), key=lambda b: count[b])
+        if count[main] >= 3 or spec.get("kind") != "complex":
+            where[f] = (main, sorted({b for b in bits if b[0] != main}), sum(1 << b for y, b in set(bits) if y == main))
+    tables = {}
+
+    def table(b0, fill, flip=None, raws=range(256)):
+        key = (b0, fill, flip, len(raws))
+        if key not in tables:
+            t = {}
+            for v in raws:
+                d = bytearray([fill]) * DATA_LEN
+                d[b0] = v
+                if flip:
+                    d[flip[0]] ^= 1 << flip[1]
+                try:
+                    t[v] = _read(dec, cmd, bytes(d), cls, list(where))
+                except Undecidable:
+                    continue
+            tables[key] = t
+        return tables[key]
+
+    out = {}
+    for f, (b0, others, mask) in where.items():
+        lo_f, hi_f = wanted[f]
+        best = None
+        for fill in (0, 0xFF) if others else (0,):
+            t = {v: s[f] for v, s in table(b0, fill).items() if f in s}
+            lim = {}
+            for o in _objects(dec, cls):
+                for name, g in (("min", lo_f), ("max", hi_f)):
+                    x = o.fields.get(g) if g else None
+                    if isinstance(x, (int, float)) and not no_value(x):
+                        lim[name] = x
+            lo, hi = lim.get("min", -1e9), lim.get("max", 1e9)
+            if cls == "HvacInfo" and hi > 50:
+                if lo >= 40:
+                    continue  # read with the °F flag set
+                # Limits as wide as the byte (0.5 to 250): the degrees a car can be set to count, more of them in °C
+                # (halves) than in °F.
+                lo, hi = max(lo, 14), 33
+            inside = {y for y in t.values() if lo <= y <= hi}
+            if len(inside) >= 2 and (best is None or len(inside) > best[0]):
+                best = (len(inside), fill, t, lim)
+        if best is None:
+            continue
+        _, fill, t, lim = best
+        when = {}
+        some = range(0, 256, 7)
+        for b, bit in others:
+            t2 = {v: s[f] for v, s in table(b0, fill, (b, bit), some).items() if f in s}
+            if any(t2.get(v) != t[v] for v in some if v in t and lim.get("min", 0) <= t[v] <= lim.get("max", 1e9)):
+                when[b] = when.get(b, 0) | 1 << bit
+        if any(t.get(v) != t.get(v & mask) for v in range(256)):
+            mask = 255
+        out[f] = {"byte": b0, "mask": mask, "values": t, **lim, "when": [[b, k, fill & k] for b, k in sorted(when.items())]}
+    return out
+
+
+def details(dec, cmd, m):
+    """The three of a message, those it has."""
+    out = {}
+    names = key_names(dec, cmd, m)
+    if names:
+        out["keys"] = names
+    for name, cls, wanted in (("temps", "HvacInfo", LIMITS), ("radar", "RadarInfo", RADAR)):
+        v = levels(dec, cmd, m, cls, wanted)
+        if v:
+            out[name] = v
+    return out
+
+
 def decoder(dec, cmds=None, seed=1):
     rnd = random.Random(seed)
     out = {}

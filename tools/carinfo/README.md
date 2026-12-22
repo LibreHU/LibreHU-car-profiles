@@ -9,8 +9,9 @@ the repository's licence) as the version they were checked against.
 jadx -m fallback --no-res --no-inline-anonymous --no-move-inner-classes --no-inline-methods -d carinfo-fb Car_Info.apk
 python3 -I resolve.py carinfo-fb <apk assets>/protocol resolve.json      # decoder chosen for every catalogue car
 python3 -I infer.py carinfo-fb com.autoai.canbus.psa.protocol.RePsaProtocol 0x38   # signals of one message
-python3 -I batch.py carinfo-fb resolve.json out 4                         # every decoder, one JSON each
-python3 -I generate.py out resolve.json profiles --src carinfo-fb --brands ../../brands   # LibreHU profiles
+python3 -I receive.py carinfo-fb resolve.json receive.json                # framings each decoder takes from the box
+RX_BOX=receive.json python3 -I batch.py carinfo-fb resolve.json out 4     # every decoder, one JSON each
+python3 -I generate.py out resolve.json profiles --src carinfo-fb --brands ../../brands --receive receive.json --coverage coverage.json
 java -jar librehu-car-tool.jar check ../../boxes profiles                 # checked by the real engine
 ```
 
@@ -19,10 +20,10 @@ java -jar librehu-car-tool.jar check ../../boxes profiles                 # chec
 | `jvm.py` | interpreter of the listing: registers, Java int widths, float bits, arrays, objects, calls, if / goto / switch, lists / maps / sets and their iterators (Java's iteration order), `StringBuilder`, `TextUtils` |
 | `resolve.py` | replays `ProtocolUtils.getProtocolBean(CanDescribe)` per car (box id = (catalogue id − 1) × 3 + 1, car code in hex) |
 | `probe.py` | builds frames with the decoder's own `getPacket` (the command where its `parseRegisterCmdId` reads it: argument, first data byte, second argument or the byte written over), feeds `handlePacket`, or `handlePacket2` with the callback the decoder registered for that command (`isSupportHandlePacketV2`, Car Info's second way in), records what it reports |
-| `infer.py` | bit flips on the bytes the decoder reads → which value moves; fits raw / signed / sign-magnitude / endian / factor / clamp, or a table |
-| `batch.py` | all decoders in parallel (`RX_BOX=receive.json`: frames built as the box sends them for the box types getPacket does not build) |
+| `infer.py` | bit flips on the bytes the decoder reads → which value moves; fits raw / signed / sign-magnitude / endian / factor / clamp, or a table; then, message by message (`details`), what flips alone do not tell: the name of each key pressed on its own, and the full table (256 raw values) of the set temperatures and of the radar steps, with the limits Car Info draws them by |
+| `batch.py` | all decoders in parallel (`RX_BOX=receive.json`: frames built as the box sends them for the box types getPacket does not build, each accepted framing in turn until one gives messages); a decoder stopped by the time limit keeps the messages it had; an output made before `details` existed gets only that part |
 | `receive.py` | the box → head unit direction: frames of each candidate framing handed to the decoder's own deframer (`parsePacket`, with its `isPacketHeader` / `parsePacketLength` / `isValidPacket`); accepted = the whole frame taken |
-| `generate.py` | one LibreHU profile per decoder: box type from its own frame (checksum checked) when its deframer takes it from the box too (`--receive`), else the one it takes, or a framing of its own with an `out` (`OWN_FRAMINGS`: Besturn X80, Haima S5); cars as variants with the car type replayed per car (`buildCarTypePacket`, `getCarTypeIntervalTime`), Car Info values mapped to LibreHU roles, steering wheel keys with their names, examples; noise dropped; decoders of the hand-made profiles left out; « NEVER TRIED ON A CAR » in each description; report next to the folder |
+| `generate.py` | one LibreHU profile per decoder: box type from its own frame (checksum checked) when its deframer takes it from the box too (`--receive`), else the one it takes, or a framing of its own with an `out` (`OWN_FRAMINGS`: Besturn X80, Haima S5); cars as variants with the car type replayed per car (`buildCarTypePacket`, `getCarTypeIntervalTime`), Car Info values mapped to LibreHU roles, steering wheel keys with their names (the wheel's message before the front panel's, which goes to `"keys"`), set temperatures and radar steps from their tables, examples, two of them from Car Info's own tables; noise dropped, what is left out counted in the report; decoders of the hand-made profiles left out; « NEVER TRIED ON A CAR » in each description; report next to the folder |
 | `dbg.py` | call trace of one car's resolution |
 
 State (2026-11-08): resolution gives a decoder for 6 658 of 6 970 catalogue entries (532 decoders); the 312 others have
@@ -46,3 +47,24 @@ reverse, handbrake, park, lights, ACC) mapped to LibreHU roles, and twelve A/C v
 their label (airflow mode, max A/C, rear A/C…): 9 337 signals in 2 058 messages (engine rpm in 120 profiles, speed in
 118, odometer in 54). Make names: from the protocol documents Car Info lists (« 东风风神 » → Dongfeng Aeolus…), `MAKES`
 in `generate.py`. Never tried on a car.
+
+Second reading (2026-12-22), for what the first one lost without a word: a field with a table of more than 64 values was
+dropped, and a key's name was taken for one that depends on other bytes. Now 511 profiles, 5 605 cars, 11 846 signals in
+2 435 messages:
+
+| What | Before | After |
+|---|---|---|
+| Profiles whose steering wheel keys have names | 188 | 481 |
+| Profiles with the set A/C temperature | 68 | 352 |
+| Profiles with the radar steps (0 to 100 %, 100 = nearest) | 0 | 327 |
+| Profiles with the keys of the front panel as well (engine 2.4) | 0 | 13 |
+| Signals stuck on one value (factor 0) | 36 | 0 |
+
+- Every raw value (0 to 255) of each set temperature and radar step was read by the real engine and compared with Car
+  Info's own table. What differs on purpose: half degrees some decoders cut off are given back, and a radar byte at 00
+  that is another step than the nearest means « nothing there ».
+- An outside temperature outside -50…70 °C is no value (a decoder's byte overflows: 24 °C shown as -104), nor is 00 on the
+  scales that start at -40 °C or below: a box that has none yet sends 00.
+- A car whose set temperature is a step of its knob (1 to 7, 1 to 16) gets « temp step », without a unit nor a role.
+- Left out, for want of a sure reading: radars whose maximum is sent by the car (10 decoders), airflow modes given by a
+  table, most front panels' keys.

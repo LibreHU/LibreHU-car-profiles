@@ -17,6 +17,9 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import infer
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 ENGINE = ">=2.0"
 APP = "Car Info 1.0.3991 (com.can.activity)"
@@ -138,7 +141,14 @@ ROLES.update({
     "CarinfoGeneralBean.mTotalMileage": "vehicle.odometer",
 })
 
-# Kept with their label only: Car Info's radar gives a distance step (0..max), LibreHU's radar roles a proximity in %.
+# Car Info's radar gives a distance step, 0 the nearest ring, the maximum and more = nothing drawn (its RadarView);
+# LibreHU's radar roles are a proximity in %: level_signal. Kept with their label only when that maximum is not known.
+RADAR_ROLES = {f"{z}{c}Distance": f"radar.{z}.{r}" for z in ("front", "rear")
+               for c, r in (("Left", "left"), ("LeftMid", "left_center"), ("RightMid", "right_center"), ("Right", "right"))}
+RADAR_ROLES.update({f"{z}{c}Distance": f"radar.{z}.{r}" for z in ("left", "right")
+                    for c, r in (("Front", "front"), ("FrontMid", "front_center"), ("RearMid", "rear_center"), ("Rear", "rear"))})
+TEMP_ROLES = {"frontLeftTemp": "hvac.temp_left", "frontRightTemp": "hvac.temp_right"}
+SET_TEMP = (14, 33)
 LABEL_ONLY = {f"RadarInfo.{z}{c}Distance" for z in ("front", "rear") for c in ("Left", "LeftMid", "RightMid", "Right")} | \
     {f"RadarInfo.{z}{c}Distance" for z in ("left", "right") for c in ("Front", "FrontMid", "RearMid", "Rear")}
 # Electric power steering state (JAC Shuailing's only value), shown with its label.
@@ -159,7 +169,18 @@ KEYS = {
     "Left": "left", "Right": "right", "Src_home": "home", "Src_navi": "navigation", "Power": "power", "Back": "back",
     "Enter": "enter", "Ok": "ok", "Media_play": "play / pause", "Media_pause": "play / pause", "Menu": "menu",
     "Src_radio": "radio", "Src_music": "music", "Src_phone": "phone", "Src_setting": "settings", "Src_bt": "bluetooth",
+    "Src_set": "settings", "Set": "settings", "Src_eq": "EQ", "Src_info": "info", "Src_aux": "AUX", "Src_usb": "USB",
+    "Src_dvd": "DVD", "Src_video": "video", "Radio_fm": "FM", "Radio_am": "AM", "Radio_as": "store stations",
+    "Radio_step_next": "tune up", "Radio_step_pre": "tune down", "Seek_next": "seek up", "Seek_pre": "seek down",
+    "Phone_PickHang": "answer / hang up", "Pickup_Mute": "answer / mute", "Phone_mute": "phone mute", "Phone_hold": "hold call",
+    "Tv_power": "TV", "Air_Set": "climate", "ScreenOff": "screen off", "Blacklight": "backlight", "driving_set": "driving settings",
+    "Center_Set": "car menu", "KEY_BackCar": "rear camera", "Avm": "around view", "avm_sw": "around view",
+    "panorama_ui": "around view", "right_video": "right camera", "right_video_ui": "right camera", "right_video_cmd": "right camera",
+    "Page_sw": "trip computer page", "Media_shuffle": "random", "Media_repeat": "repeat", "CAN_mute": "mute",
+    **{f"Num{i}": str(i) for i in range(10)},
 }
+# A name on more codes than this is what the decoder answers for the codes it does not know.
+MAX_CODES_PER_NAME = 8
 
 # Car Info's file names (one per series) → the make. The Chinese makes are named from the protocol documents Car Info lists
 # for them (« 东风风神 » for dffs…).
@@ -215,8 +236,13 @@ def variant_name(row):
 
 
 def noisy(spec):
-    f = spec.get("factor", 1.0)
-    return f != 0 and abs(f) < 1e-3
+    """No real scale: a slope found in noise, or none at all (a value that never moves)."""
+    return abs(spec.get("factor", 1.0)) < 1e-3
+
+
+def num(x):
+    x = round(float(x), 4)
+    return int(x) if x == int(x) else x
 
 
 def signal_of(role, spec, label):
@@ -270,7 +296,17 @@ def signal_of(role, spec, label):
     if spec.get("sign_magnitude"):
         s["sign_magnitude"] = True
     if "max_raw" in spec:
-        s["max_value"] = spec["max_raw"]
+        # The engine compares the value, not the raw byte.
+        s["max_value" if spec.get("factor", 1.0) > 0 else "min_value"] = \
+            num(spec["max_raw"] * float(spec.get("factor", 1.0)) + float(spec.get("offset", 0.0)))
+    if role == "outside.temp":
+        outside_temp(s, size, bl)
+    if role in TEMP_ROLES.values():
+        # Read without its table (level_signals): only what a car's knob can be set to, codes and °F left out.
+        s["min_value"], s["max_value"] = SET_TEMP
+        ends = [x * float(spec.get("factor", 1.0)) + float(spec.get("offset", 0.0)) for x in (0, 2 ** (bl or size * 8) - 1)]
+        if not s.get("signed") and min(max(ends), SET_TEMP[1]) - max(min(ends), SET_TEMP[0]) < 5:
+            return None  # two bits (0 to 3): no temperature a car can be set to
     if role:
         s["role"] = role
         if UNITS.get(role):
@@ -279,7 +315,287 @@ def signal_of(role, spec, label):
     return s
 
 
-def wheel_keys(cmd, m):
+# Outside temperatures no car shows: the byte says something else (not received yet, no sensor).
+OUTSIDE = (-50, 70)
+
+
+def outside_temp(s, size, bl):
+    """The limits of an outside temperature, on the signal [s] of [size] bytes ([bl] bits)."""
+    f, o = s.get("factor", 1.0), s.get("offset", 0.0)
+    if s.get("signed") and o <= -30:
+        # The sign and the offset both: Car Info's byte overflows (24 °C shown as -104), the box counts from the offset up.
+        del s["signed"]
+    lo, hi = s.get("min_value"), s.get("max_value")
+    if hi is not None and hi < 45:
+        hi = None  # Car Info stops at 23 °C (its byte overflows, or a limit made for another factor): the box does not
+    s["min_value"] = OUTSIDE[0] if lo is None else max(lo, OUTSIDE[0])
+    s["max_value"] = OUTSIDE[1] if hi is None else min(hi, OUTSIDE[1])
+    if size == 1 and f > 0 and -50 <= o <= -40 and "signed" not in s and "sign_magnitude" not in s:
+        s["invalid"] = [0]  # the bottom of the scale: a box that has no temperature yet sends 00
+
+
+# --- Set temperatures and radar steps, from the value of each raw byte (infer.details) -------------------------------
+
+
+def line_of(pts):
+    """(a, b, raws on it) of the line y = a*raw + b most of the points {raw: y} are on; None without 3 of them on one."""
+    xs = sorted(pts)
+    votes = collections.Counter()
+    for x1, x2 in zip(xs, xs[1:]):
+        a = (pts[x2] - pts[x1]) / (x2 - x1)
+        if abs(a) > 1e-6:
+            votes[(round(a, 4), round(pts[x1] - a * x1, 3))] += 1
+    for (a, b), _ in votes.most_common(1):
+        on = [x for x in xs if abs(a * x + b - pts[x]) < 0.02]
+        if len(on) >= 3:
+            return a, b, on
+    return None
+
+
+def condition(when):
+    """The other bytes a value was read with, as a formula; None when too many count (a whole byte, a type: for one)."""
+    if sum(bin(m).count("1") if m != 255 else 1 for _, m, _ in when) > 4:
+        return None
+    return " && ".join(f"D{b} == {v}" if m == 255 else f"(D{b} & {m}) == {v}" for b, m, v in when)
+
+
+def raw_of(mask):
+    return "raw" if mask == 255 else f"(raw & {mask})"
+
+
+def table_values(t):
+    """(mask, {raw: value or None}) of a table of infer.levels, one line per value of the bits that count."""
+    vals = {r: None for r in range(256)}
+    vals.update({int(k): float(v) for k, v in t["values"].items()})
+    mask = 255
+    for bit in (1 << b for b in range(8)):
+        if all((vals[r] or 0) == (vals[r ^ bit] or 0) for r in range(256)):
+            mask &= ~bit
+    return mask, {r: vals[r] if vals[r] is not None else vals[r | 255 & ~mask] for r in range(256) if r & ~mask == 0}
+
+
+def longest(raws, on):
+    """The longest run of [raws] (sorted) that are in [on], a hole of 4 at most between two of them."""
+    best, run, hole = [], [], 0
+    for r in raws:
+        if r in on:
+            run, hole = run + [r], 0
+        elif run:
+            hole += 1
+            if hole > 4:
+                run = []
+        if len(run) > len(best):
+            best = run
+    return best
+
+
+def half_bit(vals, w0, w1):
+    """(formula, {number of the formula: value}, {that number: raw byte}) when one bit of the byte adds a constant (half a degree) to the others."""
+    for k in range(7, -1, -1):
+        bit = 1 << k
+        both = [(r, vals[r | bit] - y) for r, y in vals.items()
+                if not r & bit and y is not None and vals.get(r | bit) is not None and w0 <= y <= w1 and w0 <= vals[r | bit] <= w1]
+        line = line_of({r: vals[r] for r, _ in both}) if len(both) >= 8 else None
+        if line and all(abs(h - both[-1][1]) < 0.02 for _, h in both):
+            up = both[-1][1] / line[0]
+            if 0 < abs(up) < 1:
+                rest = 255 & ~bit
+                back = {(r & rest) + bool(r & bit) * num(up): r for r in vals}
+                return f"(raw & {rest}) + bit(raw, {k}) * {num(up)}", {n: vals[r] for n, r in back.items()}, back
+    return None
+
+
+def pieces(want):
+    """{raw: whole number or None} as a formula by ranges of raw values, a line or one number on each; None when too many."""
+    out, x, last = [], 0, max(want)
+    while x <= last:
+        e = x
+        if want[x] is None:
+            while e < last and want[e + 1] is None:
+                e += 1
+            f = "0"
+        else:
+            k = want[x + 1] - want[x] if x < last and want[x + 1] is not None else 0
+            k = k if k in (0, 1, 2) else 0
+            while e < last and want[e + 1] is not None and want[e + 1] - want[e] == k:
+                e += 1
+            c = want[x] - k * x
+            f = str(c) if not k or e == x else ("raw" if k == 1 else f"raw * {k}") + (f" {'+' if c > 0 else '-'} {abs(c)}" if c else "")
+            f = str(want[x]) if e == x else f
+        out.append(f"raw <= {e} ? {f}" if e < last else f)
+        x = e + 1
+    return " : ".join(out) if len(out) <= 12 else None
+
+
+def temp_pieces(vals, code, t, cond, raw):
+    """The signal of a scale in several parts (GM's codes after its scale, two scales in one byte): halves of a degree."""
+    w0, w1 = max(t.get("min", 18.0), 14.0), min(t.get("max", 26.0), 33.0)
+    count = collections.Counter(vals.values())
+    want = {x: int(2 * y) if y and w0 <= y <= w1 and count[y] <= 4 and 2 * y == int(2 * y) and x not in code else None for x, y in vals.items()}
+    on = [y for y in want.values() if y is not None]
+    lo, hi = min(on) - 1, max(on) + 1
+    want.update({x: lo if n == "LO" else hi for x, n in code.items()})
+    expr = pieces(want) if len(want) == max(want) + 1 else None
+    if not expr:
+        return None
+    s = {"start_byte": int(t["byte"]), "expr": re.sub(r"\braw\b", raw, expr)}
+    if cond:
+        s["when"] = cond
+    used = set(code.values())
+    s.update(factor=0.5, min_value=num((lo if "LO" in used else min(on)) / 2), max_value=num((hi if "HI" in used else max(on)) / 2))
+    if used:
+        s["values"] = {str(k): n for k, n in ((lo, "LO"), (hi, "HI")) if n in used}
+    return s
+
+
+def temp_signal(t, role):
+    """(signal, None) or (None, why not) of a set temperature: Car Info's number, « LO » and « HI » as it shows them."""
+    mask, vals = table_values(t)
+    lo, hi = t.get("min", 18.0), t.get("max", 26.0)
+    step = hi <= 17  # a step of the car's knob (1 to 7, 1 to 16), not degrees
+    # The limits of a decoder that sets none (18 to 26 °C) are narrower than cars': a little room around.
+    r0, r1 = (lo, hi) if step else (max(lo, 15.0), min(hi, 33.0))
+    w0, w1 = (lo, hi) if step else (max(min(lo, 15.0), 14.0) - 1, min(max(hi, 32.0), 33.0) + 1)
+    raw, back = raw_of(mask), {}
+    half = None if step else half_bit(vals, w0, w1)
+    if half:
+        raw, vals, back = half  # from here the formula's number stands for the raw byte: whole ones and halves
+    raws = sorted(vals)
+    pairs = [] if step or half else [(vals[x], vals.get(x + 1)) for x in raws if x % 2 == 0 and vals[x] and w0 <= vals[x] <= w1]
+    if len(pairs) > 8 and sum(y == z == int(y) for y, z in pairs) >= len(pairs) - 1:
+        # The decoder cuts the half degree off (raw / 2 in whole numbers): given back.
+        vals = {x: y + 0.5 if y and x % 2 and w0 <= y <= w1 else y for x, y in vals.items()}
+    line = line_of({x: y for x, y in vals.items() if y is not None and w0 <= y <= w1})
+    if line is None or line[0] < 0:
+        return None, "set temperature not on one line"
+    a, b, on = line
+    on = longest(raws, set(on))
+    first, last = a * on[0] + b, a * on[-1] + b
+    if last - first < 0.6 * (r1 - r0):
+        return None, "set temperature not on one line"
+    cond = condition(t.get("when") or [])
+    if cond is None:
+        return None, "set temperature that depends on too many other bits"
+    code = {}
+    for x, y in vals.items():
+        if x not in on and y and not step and abs(a * x + b - y) >= 0.02 and not lo <= y <= hi:
+            code[x] = "LO" if y < lo else "HI"
+    for name in ("LO", "HI"):
+        mine = [x for x, n in code.items() if n == name]
+        # Too many: what the decoder answers for every other value. Below and above the scale: only its own side.
+        if len(mine) > 4:
+            mine = []
+        elif min(mine, default=0) < on[0] and max(mine, default=0) > on[-1]:
+            mine = [x for x in mine if (x < on[0]) == (name == "LO")]
+        code = {x: n for x, n in code.items() if n != name or x in mine}
+    # A « LO » or « HI » code reads as the number Car Info gives it (LO = 14.0), so that number and text agree; as the
+    # step after the end of the scale when that number is a real temperature, or far from the scale.
+    seen, expr, texts = [first, last], "", {}
+    for x, name in sorted(code.items()):
+        to = round((vals[x] - b) / a)
+        if to in on and 15.5 < vals[x] < 32 or not first - 2 <= vals[x] <= last + 2:
+            to = round(((first - a if name == "LO" else last + a) - b) / a)
+        seen.append(a * to + b)
+        texts[to] = name
+        if to != x:
+            expr += f"{'raw' if back else raw} == {back.get(x, x)} ? {to} : "
+    if not step and not half:
+        # Values of the scale the line does not give, or that it says « LO » or « HI » for: by parts.
+        count = collections.Counter(vals.values())
+        w = max(lo, 14.0), min(hi, 33.0)
+        if any(y and w[0] <= y <= w[1] and count[y] <= 4 and x not in code and (x in texts or not first <= a * x + b <= last
+                                                                               or abs(a * x + b - y) >= 0.02) for x, y in vals.items()):
+            s = temp_pieces(vals, code, t, cond, raw)
+            if s:
+                s.update(role=role, unit="°C")
+                return s, None
+    none = [x for x in raws if x not in on and x not in code and x not in texts and min(seen) - 0.01 <= a * x + b <= max(seen) + 0.01
+            and not (vals[x] and abs(a * x + b - vals[x]) < 0.02)]
+    if len(none) > 16 or any(x != int(x) for x in none):
+        return None, "set temperature with too many codes without a value"
+    s = {"start_byte": int(t["byte"])}
+    if expr or back:
+        s["expr"] = expr + raw
+    elif mask != 255:
+        s["mask"] = "0x%X" % mask
+    if cond:
+        s["when"] = cond
+    if a != 1:
+        s["factor"] = num(a)
+    if b:
+        s["offset"] = num(b)
+    s["min_value"], s["max_value"] = num(min(seen)), num(max(seen))
+    if none:
+        s["invalid"] = [int(x) for x in none]
+    if texts:
+        s["values"] = {str(k): texts[k] for k in sorted(texts)}
+    if not step:
+        s.update(role=role, unit="°C")
+    return s, None
+
+
+def level_signal(t, role):
+    """(signal, None) or (None, why not) of a radar step: its proximity in %, 0 when Car Info draws nothing."""
+    top = t.get("max")
+    if not top or top < 2:
+        return None, "radar without its maximum"
+    mask, vals = table_values(t)
+    raws = sorted(vals)
+    near = {x: y for x, y in vals.items() if y is not None and 0 <= y < top}
+    # The step most raw values have is what the decoder answers for those it does not know: kept once, after the others.
+    usual, n = collections.Counter(near.values()).most_common(1)[0] if near else (None, 0)
+    if n >= len(raws) / 2:
+        known = [x for x in near if near[x] != usual]
+        after = [x for x in raws if known and x > known[-1] and near.get(x) == usual][:1]
+        near = {x: near[x] for x in sorted(known + after)}
+    # 00 is no obstacle where 01 is the nearest step and 00 another one (0 cm where the decoder says the nearest for both),
+    # and so are the last codes of the byte, after values nothing is drawn for.
+    if len(raws) > 2 and near.get(raws[1]) == 0 and near.get(0):
+        del near[0]
+    if mask == 255 and 253 not in near:
+        near = {x: y for x, y in near.items() if x < 254}
+    steps = set(near.values())
+    if len(steps) < min(3, top) or max(steps) < top / 2 - 1:
+        return None, "radar without enough steps"
+    cond = condition(t.get("when") or [])
+    if cond is None:
+        return None, "radar that depends on too many other bits"
+    raw, xs = raw_of(mask), sorted(near)
+    a = (near[xs[1]] - near[xs[0]]) / (xs[1] - xs[0])
+    b = near[xs[0]] - a * xs[0]
+    # (Levels in the high bits, 1/64 a step: a stair, no factor to round.)
+    if a and num(a) == a and xs == raws[raws.index(xs[0]):raws.index(xs[-1]) + 1] and all(abs(a * x + b - near[x]) < 0.02 for x in xs):
+        # On one line: 100 % at step 0, 0 % at the maximum.
+        k, base = num(a * 100 / top), num(100 - b * 100 / top)
+        if k == int(k) and base == int(base):
+            pct = (f"{base} " if base else "") + ("- " if k > 0 else "+ " if base else "") + f"{raw} * {abs(k)}"
+        else:
+            level = raw if a == 1 else f"{raw} * {num(a)}"
+            level = f"({num(b)} - {raw})" if a == -1 else f"({level} {'+' if b > 0 else '-'} {num(abs(b))})" if b else level
+            pct = f"100 - {level} * 100 / {num(top)}"
+        test = f"{raw} >= {xs[0]} && {raw} <= {xs[-1]} ? {pct} : 0"
+    else:
+        # A stair (a distance cut into steps): one test per step.
+        stairs = []
+        for x in raws:
+            pct = num(round(100 - near[x] * 100 / top, 1)) if x in near else 0
+            if stairs and stairs[-1][1] == pct:
+                stairs[-1][0] = x
+            else:
+                stairs.append([x, pct])
+        if len(stairs) > 18:
+            return None, "radar steps not in order"
+        test = "".join(f"{raw} <= {x} ? {pct} : " for x, pct in stairs[:-1]) + str(stairs[-1][1])
+    s = {"start_byte": int(t["byte"]), "expr": test, "role": role, "unit": "%"}
+    if cond and any(m == 255 for _, m, _ in t["when"]):
+        s["when"] = cond  # another kind of message: no value
+    elif cond:
+        s["expr"] = f"{cond} ? ({test}) : 0"  # sensors off: nothing seen
+    return s, None
+
+
+def wheel_keys(cmd, m, names=None):
+    """The steering wheel (or front panel) keys of a message; [names]: Car Info's name of each code (infer.key_names)."""
     code = next((v for k, v in m.items() if k.endswith("WheelKeyInfo.mKeyCode")), None)
     if not code or code.get("kind") == "complex":
         return None
@@ -290,15 +606,9 @@ def wheel_keys(cmd, m):
         if pressed and len(pressed) < 255:
             wk["state_byte"] = int(st["start_byte"])
             wk["pressed"] = pressed[:8]
-    names = next((v for k, v in m.items() if k.endswith("WheelKeyInfo.mstrKeyCode")), None)
-    out, prev = {}, None
-    if names and names.get("kind") == "table":
-        for k in sorted(names.get("values", {}), key=int):
-            v = names["values"][k]
-            # A code the decoder does not know keeps the name of the one before: only the first of each run.
-            if isinstance(v, str) and v != prev and int(k) > 0:
-                out[str(int(k))] = KEYS.get(v, v.replace("_", " ").lower())
-            prev = v
+    names = {int(k): v for k, v in (names or {}).items()}
+    count = collections.Counter(names.values())
+    out = {str(k): KEYS.get(v, v.replace("_", " ").lower()) for k, v in sorted(names.items()) if count[v] <= MAX_CODES_PER_NAME}
     if out:
         wk["names"] = out
     return wk
@@ -309,13 +619,47 @@ def label_of(field):
     return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", f).lower()
 
 
+def engine_of(partial_frames, msgs, panel=None):
+    """The engine a profile asks for: 2.7 for the frames without all their parts, 2.4 for a second key message, 2.1 for formulas."""
+    formulas = any("expr" in s or isinstance(s.get("when"), str) for m in msgs.values() for s in m["signals"].values())
+    return ">=2.7" if partial_frames else ">=2.4" if panel else ">=2.1" if formulas else ENGINE
+
+
 def cmd_of(key):
     """A command of the probe ("0x38"; a Java byte the decoder registered signed: "0x-10" = 0xF0)."""
     return int(key.replace("0x-", "-0x"), 16) & 0xFF
 
 
-def messages_of(probe):
-    msgs, keys, used = {}, None, collections.Counter()
+def level_signals(m, det, drops):
+    """{role: signal} of a message's set temperatures and radar steps; why the others are not there goes to [drops]."""
+    out = {}
+    for kind, roles, make in (("temps", TEMP_ROLES, temp_signal), ("radar", RADAR_ROLES, level_signal)):
+        for f, t in det.get(kind, {}).items():
+            top = infer.RADAR.get(f, (None, None))[1]
+            if top and any(k.endswith("RadarInfo." + top) for k in m):
+                sig, why = None, "radar whose maximum moves"
+            else:
+                sig, why = make(t, roles[f])
+            if sig:
+                sig["label"] = label_of(f) + ("" if "role" in sig else " step")
+                out[roles[f]] = sig
+            else:
+                drops[why] += 1
+    return out
+
+
+def is_wheel(keys):
+    """A steering wheel's message: codes 1 and 2 are the volume in nearly every box; a panel's 1 is its power button."""
+    n = keys.get("names", {})
+    return n.get("1") == "volume +" and n.get("2") == "volume -"
+
+
+def messages_of(probe, drops=None):
+    """(messages, the steering wheel's keys, the key message the wheel's took the place of, examples from Car Info's own
+    tables: one set temperature, one radar step) of a probed decoder."""
+    drops = collections.Counter() if drops is None else drops
+    details = probe.get("details") or {}
+    msgs, keys, panel, used, shown = {}, None, None, collections.Counter(), {}
     raw = {k: v for k, v in (probe.get("messages") or {}).items() if isinstance(v, dict) and "undecided" not in v}
     # Noise: a field read at the same place whatever the command, on most commands (Mazda's Raise decoder reads every
     # frame whose length byte is 0 or 12..120 as A/C info): dropped from every command, the command's own fields kept.
@@ -332,35 +676,79 @@ def messages_of(probe):
     raw = {k: v for k, v in raw.items() if v}
     for key, m in sorted(raw.items(), key=lambda kv: cmd_of(kv[0])):
         cmd = cmd_of(key)
-        if keys is None:
-            keys = wheel_keys(cmd, m)
+        if keys is None or not is_wheel(keys):
+            # The first message with keys, or the wheel's when that one is the front panel's (kept: « keys »).
+            found = wheel_keys(cmd, m, details.get(key, {}).get("keys"))
+            if keys is None:
+                keys = found
+            elif found and is_wheel(found):
+                keys, panel = found, keys
+                if 0 < len(panel.get("names", {})) < 3:
+                    panel = None  # a knob's: its codes come with a number of steps, up or down
         signals = {}
-        for fk, spec in m.items():
+        levels = level_signals(m, details.get(key, {}), drops)
+        # Two fields with the same role: always the same one, first the one whose « no value » codes are known.
+        for fk, spec in sorted(m.items(), key=lambda kv: ("max_raw" not in kv[1], kv[0].rsplit(".", 1)[-1], kv[0])):
             if not isinstance(spec, dict):
                 continue
             field = fk.split(":", 1)[-1]
             role = ROLES.get(field)
+            if role is None and field.startswith("RadarInfo.") and RADAR_ROLES.get(field[10:]) in levels:
+                role = RADAR_ROLES[field[10:]]
             if role is None and field not in LABEL_ONLY:
                 continue
-            key = role or field
-            if used[(cmd, key)]:
+            what = role or field
+            if used[(cmd, what)]:
                 continue
             name = re.sub(r"[^a-z0-9_]", "_", (role or label_of(field.split(".", 1)[-1])).replace(".", "_").replace(" ", "_"))
-            sig = signal_of(role, spec, label_of(field.split(".", 1)[-1]))
+            sig = levels.get(role) or signal_of(role, spec, label_of(field.split(".", 1)[-1]))
+            if sig and role in levels and "role" not in sig:
+                name = sig["label"].replace(" ", "_")
             if sig is None:
+                drops[f"{role or field}: " + ("no scale" if spec.get("kind") is None else spec["kind"])] += 1
                 continue
-            used[(cmd, key)] += 1
+            used[(cmd, what)] += 1
             signals[name] = sig
+            kind = "temps" if role in TEMP_ROLES.values() else "radar"
+            if role in levels and kind not in shown:
+                f = next(f for f, x in (TEMP_ROLES if kind == "temps" else RADAR_ROLES).items() if x == role)
+                e = table_example("0x%02X" % cmd, name, sig, details[key][kind][f])
+                if e:
+                    shown[kind] = e
         if signals:
             msgs["0x%02X" % cmd] = {"name": "Message 0x%02X" % cmd, "signals": signals}
-    return msgs, keys
+    return msgs, keys, panel, list(shown.values())
 
 
 # --- Examples: a frame per message and what the engine must read in it ---------------------------------------------
 
 
+def table_example(cmd, name, sig, t):
+    """A set temperature or a radar step of Car Info's table (infer.levels), as an example the engine must read the same."""
+    vals = {int(k): v for k, v in t["values"].items() if v is not None}
+    if sig.get("unit") == "%":
+        near = [x for x, v in vals.items() if v == 0]
+        if not near or len(near) > 128:
+            return None
+        raw, value = near[-1], 100
+    else:
+        lo, hi = max(t.get("min", 18.0), sig["min_value"]), min(t.get("max", 26.0), sig["max_value"])
+        inside = [x for x, v in sorted(vals.items()) if lo < v < hi and list(vals.values()).count(v) == 1]
+        if not inside:
+            return None
+        raw = inside[len(inside) // 2]
+        value = vals[raw]
+    data = [0] * (max([int(t["byte"])] + [b for b, _, _ in t.get("when") or []]) + 1)
+    for b, _, v in t.get("when") or []:
+        data[b] |= v
+    data[int(t["byte"])] = raw
+    return {"cmd": cmd, "data": " ".join("%02X" % x for x in data), "expect": {name: num(round(value, 2))}}
+
+
 def example_of(cmd, msg):
     for name, s in msg["signals"].items():
+        if "expr" in s or "when" in s:
+            continue
         if "bits" in s:
             label, b = next(iter(s["bits"].items()))
             bit = b["bit"] if isinstance(b, dict) else b
@@ -384,7 +772,8 @@ def example_of(cmd, msg):
             bs = raw.to_bytes(size, "little" if s.get("endian") == "little" else "big")
             data[s["start_byte"]:s["start_byte"] + size] = list(bs)
             v = 1 * s.get("factor", 1.0) + s.get("offset", 0.0)
-            if s.get("signed") and s["bit_length"] == 1:
+            if s.get("signed") and s["bit_length"] == 1 or 1 in s.get("invalid", []) or \
+                    not s.get("min_value", v) <= v <= s.get("max_value", v):
                 continue
             return {"cmd": cmd, "data": " ".join("%02X" % x for x in data), "expect": {name: round(v, 2)}}
         if "values" in s or "start_bit" in s or "mask" in s:
@@ -395,7 +784,7 @@ def example_of(cmd, msg):
         bs = raw.to_bytes(size, "little" if s.get("endian") == "little" else "big")
         data[s["start_byte"]:s["start_byte"] + size] = list(bs)
         v = raw * s.get("factor", 1.0) + s.get("offset", 0.0)
-        if s.get("max_value") is not None and raw > s["max_value"]:
+        if raw in s.get("invalid", []) or not s.get("min_value", v) <= v <= s.get("max_value", v):
             continue
         return {"cmd": cmd, "data": " ".join("%02X" % x for x in data), "expect": {name: round(v, 2)}}
     return None
@@ -479,6 +868,7 @@ def main():
         by_cls[r["protocol"]].append(r)
     skip = hand_made(brands)
     report = collections.defaultdict(list)
+    drops = collections.Counter()
     made = 0
     cars = 0
     for f in sorted(os.listdir(probe_dir)):
@@ -498,16 +888,17 @@ def main():
         if short in OWN_FRAMINGS:
             box, out_box, own = OWN_FRAMINGS[short]
         elif accepts and box not in accepts:
-            box = accepts[0]
+            box = p["rx"] if p.get("rx") in accepts else accepts[0]
         if box is None:
             report["framing without a LibreHU box type"].append(short)
             continue
-        msgs, keys = messages_of(p)
+        msgs, keys, panel, shown = messages_of(p, drops)
         if box in STARTS:
             # A head-less box only frames the commands it starts with (CYT's Ford box: 55, 57).
             msgs = {k: m for k, m in msgs.items() if int(k, 16) in STARTS[box]}
             if keys and int(str(keys["cmd"]), 16) not in STARTS[box]:
                 keys = None
+            panel = None
         if not msgs and not keys:
             report["nothing LibreHU reads"].append(short)
             continue
@@ -537,7 +928,7 @@ def main():
                 v["send"] = {"car type": " ".join("%02X" % x for x in types[n])}
             variants.append(v)
         profile = {
-            "format": "librehu-can-vehicle", "version": 2, "engine": ">=2.7" if own or box in RX_BOXES else ENGINE, "id": pid,
+            "format": "librehu-can-vehicle", "version": 2, "engine": engine_of(own or box in RX_BOXES, msgs, panel), "id": pid,
             "name": f"{make_of(crow[0]['xml'])[1]} ({short})",
             "description": f"Generated by LibreHU-car-profiles tools/carinfo from the decoder {short} of {APP}, replayed without "
                            f"running the app. NEVER TRIED ON A CAR: check every value before relying on it. Box: {box}.",
@@ -548,12 +939,14 @@ def main():
             profile["description"] += " Framing of its own (from the box / to it): read in the decoder's code."
         if keys:
             profile["wheel_keys"] = keys
+            if panel:
+                profile["keys"] = [panel]
             # The key message as a value too (the CAN tab shows it, the example checks it), as the hand-made PSA profile.
             ws = {"start_byte": keys["code_byte"], "label": "wheel key"}
             if keys.get("names"):
                 ws["values"] = keys["names"]
             msgs.setdefault(keys["cmd"], {"name": "Wheel key", "signals": {}})["signals"].setdefault("wheel_key", ws)
-        ex = [e for e in (example_of(k, m) for k, m in msgs.items()) if e][:4]
+        ex = [e for e in (example_of(k, m) for k, m in msgs.items()) if e][:4] + [e for e in shown if e["cmd"] in msgs]
         if not ex:
             report["no example possible"].append(short)
             continue
@@ -667,6 +1060,7 @@ def main():
                    "guessed": {k: sorted(v) for k, v in sorted(guessed.items())}, "not_cars": sorted(not_cars)},
                   open(a[a.index("--coverage") + 1], "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     rep = {k: v for k, v in report.items()}
+    rep["left out"] = dict(drops.most_common())
     rep["summary"] = {"profiles": made, "cars": cars}
     # Next to the profiles' folder, not in it (the car tool checks every .json below it).
     json.dump(rep, open(out_dir.rstrip("/") + "-report.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
