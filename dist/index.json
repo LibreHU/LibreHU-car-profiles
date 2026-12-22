@@ -28,7 +28,7 @@
   {
    "id": "acura",
    "name": "Acura",
-   "revision": 1,
+   "revision": 2,
    "engine": ">=2.0",
    "makes": [
     "Acura"
@@ -43,13 +43,13 @@
     ]
    },
    "file": "acura.json",
-   "size": 3020,
-   "sha256": "a1cc1a49079eca52c5c9f631e135ff5314d56b07a8242b43ca9397b1981f83ee"
+   "size": 3021,
+   "sha256": "5c1692a4ed7916faff1a189578003aabf7478dffc15d69b6c4ddfa0440675522"
   },
   {
    "id": "alfa",
    "name": "Alfa Romeo",
-   "revision": 1,
+   "revision": 2,
    "engine": ">=2.0",
    "makes": [
     "Alfa"
@@ -64,13 +64,13 @@
     ]
    },
    "file": "alfa.json",
-   "size": 2742,
-   "sha256": "94d96aae3e721d0bf10b91e25e710014184814e87286eefeca73b8296cf15f34"
+   "size": 2743,
+   "sha256": "7e6a89cfad46d0ea54084628507357c72cabcace541e30fee5acc44642b9e230"
   },
   {
    "id": "audi",
    "name": "Audi",
-   "revision": 5,
+   "revision": 6,
    "engine": ">=2.7",
    "makes": [
     "Audi"
@@ -106,14 +106,14 @@
     ]
    },
    "file": "audi.json",
-   "size": 45693,
-   "sha256": "f66c7c1347f01d56d57992946b2d1d4ac49edfa3199c8aa2fede21f3c97279ac"
+   "size": 69761,
+   "sha256": "9005f2ef0ba8bdae7aa30fe07fec0994fc55cd371ff777a1e8ba7906fb54a83a"
   },
   {
    "id": "baojun",
    "name": "Baojun",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Baojun",
     "Wuling"
@@ -145,14 +145,14 @@
     ]
    },
    "file": "baojun.json",
-   "size": 25427,
-   "sha256": "364fad5efdccce3ed62bb98884cd03e8f58b766770d3b228b79f64b191f97442"
+   "size": 35491,
+   "sha256": "9a49afe97d4c691825d7520f7769431670933d5863e42808b9a2421590005058"
   },
   {
    "id": "bba",
    "name": "BMW, Mercedes-Benz, Audi (BBA box)",
-   "revision": 4,
-   "engine": ">=2.0",
+   "revision": 5,
+   "engine": ">=2.1",
    "makes": [
     "Audi",
     "BMW",
@@ -198,14 +198,14 @@
     ]
    },
    "file": "bba.json",
-   "size": 9234,
-   "sha256": "55aa32ce6632557d6966461f09f22d3a5741d2577108b163854bada431673862"
+   "size": 13956,
+   "sha256": "d1b70b9014727f7eb17c0967732f65df20c9a691e6d9bbd3990ac5514a9ebe3e"
   },
   {
    "id": "bentley",
    "name": "Bentley",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Bentley"
    ],
@@ -217,14 +217,14 @@
     "Bentley": []
    },
    "file": "bentley.json",
-   "size": 7825,
-   "sha256": "805977ff158ebdb7904db60ba48e9b565de170ce519ede15067e326870d0d87d"
+   "size": 10404,
+   "sha256": "cc0eb417e1de388c6f5c7f087214d5d6f00f3e0f6d6484f5f6c93381c1066f7c"
   },
   {
    "id": "benz",
    "name": "Mercedes-Benz",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.4",
    "makes": [
     "BAIC",
     "Mercedes-Benz"
@@ -300,13 +300,13 @@
     ]
    },
    "file": "benz.json",
-   "size": 67811,
-   "sha256": "01b3c510cd637e8f00c18955d52a63fa82eef3f3f338e4255419097cb604d0cc"
+   "size": 93741,
+   "sha256": "c58e735ed191caf66315f864b02604722b98d5dd11b9eaec96c8a4adcd5af1ad"
   },
   {
    "id": "besturn",
    "name": "Besturn",
-   "revision": 5,
+   "revision": 6,
    "engine": ">=2.7",
    "makes": [
     "Besturn",
@@ -347,14 +347,14 @@
     ]
    },
    "file": "besturn.json",
-   "size": 52873,
-   "sha256": "457f71e0afb8d4b6aac5d2780320c8cabd7917b99783f94dbcfeb9a45342d4c5"
+   "size": 66127,
+   "sha256": "6acd9610c94be32e29b367b02fdb371f655b3558e7c1b82a4f8335579d9c440a"
   },
   {
    "id": "bisu",
    "name": "Bisu",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Bisu"
    ],
@@ -371,14 +371,14 @@
     ]
    },
    "file": "bisu.json",
-   "size": 12187,
-   "sha256": "4ffef7f45bd440ad9149dc4c484c3db2ef0730aebaa5c5534db68b9684ff3087"
+   "size": 16244,
+   "sha256": "7704cebcaf13081702859ce1d14a661f09e1783dfe5c18f7b43a92f9c8b6b461"
   },
   {
    "id": "bj",
    "name": "BAIC BJ",
-   "revision": 4,
-   "engine": ">=2.0",
+   "revision": 5,
+   "engine": ">=2.1",
    "makes": [
     "BAIC",
     "Changhe"
@@ -419,14 +419,14 @@
     ]
    },
    "file": "bj.json",
-   "size": 24864,
-   "sha256": "8e1140910866bc6915bf2ad57b7adfea0fe5b29dc7228477f7a7752252523eb7"
+   "size": 37455,
+   "sha256": "957d8e594aae781a788704e6b694a2cfcc59f9f89243f461fce878e74f0923f0"
   },
   {
    "id": "bjev",
    "name": "BAIC BJEV",
-   "revision": 4,
-   "engine": ">=2.0",
+   "revision": 5,
+   "engine": ">=2.1",
    "makes": [
     "BAIC"
    ],
@@ -449,13 +449,13 @@
     ]
    },
    "file": "bjev.json",
-   "size": 12809,
-   "sha256": "c117c3aab8d4acacb46b82ef00b882b9be2e02e0a4c31f6d47debe9b1ef1f74d"
+   "size": 18277,
+   "sha256": "ca847baad9f3abe7670dce1cd1ec94006c3d5bfd5ca0136a1b3695697fa3e9cd"
   },
   {
    "id": "bmw",
    "name": "BMW",
-   "revision": 5,
+   "revision": 6,
    "engine": ">=2.8",
    "makes": [
     "BMW"
@@ -502,14 +502,14 @@
     ]
    },
    "file": "bmw.json",
-   "size": 60067,
-   "sha256": "f72befd692368ca6ea0f12ae667935275ddcdcbfb6ab501a7d362c912443e6a4"
+   "size": 87599,
+   "sha256": "8e1b290f741e597429cc2aadc2cb1444518c0f317493e4785d4f2590692716aa"
   },
   {
    "id": "buick",
    "name": "Buick",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Buick",
     "Cadillac",
@@ -561,13 +561,13 @@
     ]
    },
    "file": "buick.json",
-   "size": 43710,
-   "sha256": "834fbdda430b0033c2ee830f510c9cea7ec49835b88231a33adfca28fc10a77b"
+   "size": 58123,
+   "sha256": "369e1222c6f1f91129c95e1b8c60b54579a486569a7e8b4a37d5372d1d38590f"
   },
   {
    "id": "byd",
    "name": "BYD",
-   "revision": 4,
+   "revision": 5,
    "engine": ">=2.7",
    "makes": [
     "BYD",
@@ -622,14 +622,14 @@
     ]
    },
    "file": "byd.json",
-   "size": 58762,
-   "sha256": "212dd7cb443d82e0a61fd4d129df393032f8e2308fc247550e55de67976d1637"
+   "size": 81432,
+   "sha256": "6d2504613c0c766719a2807feab88667e62cbb9bd90790e69e1da7ad54478ee7"
   },
   {
    "id": "cadillac",
    "name": "Cadillac",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Cadillac"
    ],
@@ -652,14 +652,14 @@
     ]
    },
    "file": "cadillac.json",
-   "size": 14036,
-   "sha256": "29f0fd224f0825eb3716f64c5222ebdb55a0e662ee79763a2d710fddb56b2505"
+   "size": 21739,
+   "sha256": "25961f43e29e54937ce928871c1cc9f8cf994c1b73e0f0b540c08a40c63e0b6b"
   },
   {
    "id": "changan",
    "name": "Changan",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Changan",
     "Fiat"
@@ -716,14 +716,14 @@
     ]
    },
    "file": "changan.json",
-   "size": 62903,
-   "sha256": "15b3f78a4decaa5fb8e78229d5c264eb2b9f446dabe78d2f9fd1ce077249930b"
+   "size": 78863,
+   "sha256": "5fa0ae862ee12431102601da511b2724192ad656f107b0cb2b21d251b505ec4a"
   },
   {
    "id": "changhe",
    "name": "Changhe",
-   "revision": 1,
-   "engine": ">=2.0",
+   "revision": 2,
+   "engine": ">=2.1",
    "makes": [
     "Changhe"
    ],
@@ -735,14 +735,14 @@
     "Changhe": []
    },
    "file": "changhe.json",
-   "size": 4256,
-   "sha256": "1e2c4fcfc8807481f7f9c7f02239945785e2c824910fdfeb831a447c3b08d909"
+   "size": 7253,
+   "sha256": "f5ed38efa76c8cd8f0c78f0163e802512ef5ad594a907c659cfa058098f5e46a"
   },
   {
    "id": "chery",
    "name": "Chery",
-   "revision": 4,
-   "engine": ">=2.0",
+   "revision": 5,
+   "engine": ">=2.4",
    "makes": [
     "Chery",
     "Sinogold"
@@ -796,14 +796,14 @@
     ]
    },
    "file": "chery.json",
-   "size": 65236,
-   "sha256": "82fb361c4b501536e927ad0dfb75cf13426b7d98c6b152632c9de1dda8f1bcf2"
+   "size": 96906,
+   "sha256": "c81b5282a82fcbc9e9bff36c7fd04a0479b6ad6d0717cce6998779601c37a320"
   },
   {
    "id": "chevrolet",
    "name": "Chevrolet",
-   "revision": 4,
-   "engine": ">=2.0",
+   "revision": 5,
+   "engine": ">=2.1",
    "makes": [
     "Buick",
     "Cadillac",
@@ -926,14 +926,14 @@
     ]
    },
    "file": "chevrolet.json",
-   "size": 92334,
-   "sha256": "dbc039f2334de117a6c28ee4e32574dc17120632c7c39d0e070de2aabcb2eca9"
+   "size": 111693,
+   "sha256": "2df05f613f936daba99d82c645bedd8f71fba9397466e758fd6ae41abcf72ce9"
   },
   {
    "id": "chrysler",
    "name": "Chrysler",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Chrysler"
    ],
@@ -947,13 +947,13 @@
     ]
    },
    "file": "chrysler.json",
-   "size": 7622,
-   "sha256": "b4ce407a6280f6e45a8ac92f110e6309998eac51d997ce5ffb60b06079ce7c9d"
+   "size": 8408,
+   "sha256": "6cbaff2e299af3521fbad3cd9dd7fadf04a29759bb041cae7fc35920e1597384"
   },
   {
    "id": "cnhtc",
    "name": "Sinotruk",
-   "revision": 2,
+   "revision": 3,
    "engine": ">=2.0",
    "makes": [
     "Sinotruk"
@@ -969,14 +969,14 @@
     ]
    },
    "file": "cnhtc.json",
-   "size": 2994,
-   "sha256": "ba9484502b5f53102a9fd8b3f6431e4c51b726c458866807567117bf87f4c853"
+   "size": 3438,
+   "sha256": "f07f5cf2c59e266e0ca3a2fda450cc9f23d6575ee42ae83b687100ce715927d7"
   },
   {
    "id": "daihatsu",
    "name": "Daihatsu",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Daihatsu"
    ],
@@ -990,14 +990,14 @@
     ]
    },
    "file": "daihatsu.json",
-   "size": 3246,
-   "sha256": "c13d24ad111bf978404a27222195e83776744f0e837864c66d0aa539600b0c7e"
+   "size": 3857,
+   "sha256": "876aeee4f0639cbea209bf04d49c2bc26dc86693a824c00699bc74802ebe234a"
   },
   {
    "id": "dayun",
    "name": "Dayun",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Dayun"
    ],
@@ -1011,14 +1011,14 @@
     ]
    },
    "file": "dayun.json",
-   "size": 4679,
-   "sha256": "c166a019ad17ef1106b3c91a458e8db145a37aab86038878168864d1c504d958"
+   "size": 7382,
+   "sha256": "a2ca548658247695ab8fd092dab6bbd4f989fd40efd7099d594585b6951f03ae"
   },
   {
    "id": "dffd",
    "name": "Dongfeng Fengdu",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Dongfeng"
    ],
@@ -1037,14 +1037,14 @@
     ]
    },
    "file": "dffd.json",
-   "size": 8557,
-   "sha256": "0908b010ee0492685d17201a27260488a07651776fc60e70a9c2535ce22570e0"
+   "size": 11148,
+   "sha256": "af0cc16f198d1e091045b912a70a3b5ff18ab503f1d12202a275614043249699"
   },
   {
    "id": "dffg",
    "name": "Dongfeng Fengguang",
-   "revision": 4,
-   "engine": ">=2.0",
+   "revision": 5,
+   "engine": ">=2.1",
    "makes": [
     "Dongfeng"
    ],
@@ -1069,14 +1069,14 @@
     ]
    },
    "file": "dffg.json",
-   "size": 19289,
-   "sha256": "e0d63f658c3b5fdb99d8ca3651329e604630d2762251dc92e955f6a95bc72808"
+   "size": 29195,
+   "sha256": "9ac29cd2f1653cff9bab6c8181b70c2ade012ad9c9faeb8b34e548a08f5c1261"
   },
   {
    "id": "dffs",
    "name": "Dongfeng Aeolus",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Dongfeng"
    ],
@@ -1106,14 +1106,14 @@
     ]
    },
    "file": "dffs.json",
-   "size": 31067,
-   "sha256": "6a327ea87a585d79d72bc9fe7c0f6614a01578deb46b66d95deb8ed2b6ec23c9"
+   "size": 39681,
+   "sha256": "0f63e4f60858190b626e705b57ea923eed7820f07caa6e7cc89dd85346ca7d7d"
   },
   {
    "id": "dffx",
    "name": "Dongfeng Forthing",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Dongfeng"
    ],
@@ -1142,14 +1142,14 @@
     ]
    },
    "file": "dffx.json",
-   "size": 22676,
-   "sha256": "17bddc69e57c729ca97b01ee842159034a01e9a7e9fbdfd9b46a5f13776915ee"
+   "size": 36079,
+   "sha256": "ed2a21edcf1cdc4ae14e673ac9d9831e76e9f44bf154a4245644d8fc743292f6"
   },
   {
    "id": "dftl",
    "name": "Dongfeng Tianlong",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Dongfeng"
    ],
@@ -1163,14 +1163,14 @@
     ]
    },
    "file": "dftl.json",
-   "size": 4462,
-   "sha256": "2fd586c56cb3733cf1dafe68149425a19511d67fda43e109e730b63dd29ea311"
+   "size": 5295,
+   "sha256": "9cd6f8181c2edcdd51e750fc898d4f8783160dccfe422b5649b2141b6e8fb415"
   },
   {
    "id": "dodge",
    "name": "Dodge",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Dodge",
     "Fiat"
@@ -1193,8 +1193,8 @@
     ]
    },
    "file": "dodge.json",
-   "size": 19009,
-   "sha256": "21b6c412276a50ab0ff9f6c09f64a799630be0ca68e8f0c0d9e5c124fcf5933f"
+   "size": 23321,
+   "sha256": "16fe6fb98b50942438c855a1af3fe6bb4ed2a72406e6dad292571ebc09f8a45a"
   },
   {
    "id": "ferrari",
@@ -1218,8 +1218,8 @@
   {
    "id": "fiat",
    "name": "Fiat",
-   "revision": 4,
-   "engine": ">=2.0",
+   "revision": 5,
+   "engine": ">=2.1",
    "makes": [
     "Alfa",
     "Chrysler",
@@ -1303,13 +1303,13 @@
     ]
    },
    "file": "fiat.json",
-   "size": 57922,
-   "sha256": "0c1cb9bed8b24d76c68bc7d251ce87c2accf91298a00503bfe7eb3a93ed2ccf4"
+   "size": 74400,
+   "sha256": "03aa21ed9371968bedc789ca9a52b27432e1c122495ae9014ec98bdbc0206ddc"
   },
   {
    "id": "ford",
    "name": "Ford",
-   "revision": 5,
+   "revision": 6,
    "engine": ">=2.7",
    "makes": [
     "Ford",
@@ -1418,14 +1418,14 @@
     ]
    },
    "file": "ford.json",
-   "size": 173769,
-   "sha256": "0b76102f72e8bca9ba27795c4b459a390bd85878552bdc5e4d61c7dbaf231132"
+   "size": 251331,
+   "sha256": "72492ce7d40756e890d558dfe29d32c2c615f353afda6aee88dfc91f5248c8ac"
   },
   {
    "id": "foton",
    "name": "Foton",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Foton"
    ],
@@ -1449,14 +1449,14 @@
     ]
    },
    "file": "foton.json",
-   "size": 9498,
-   "sha256": "ad087048ad134a20c09a5baac4a818449e09c14e18319d67021b5813fed0784f"
+   "size": 13791,
+   "sha256": "10af5f70b32d0763c0ae2e968e7c677847c6af74cc0815d56fd070333675332c"
   },
   {
    "id": "geely",
    "name": "Geely",
-   "revision": 4,
-   "engine": ">=2.0",
+   "revision": 5,
+   "engine": ">=2.1",
    "makes": [
     "Geely",
     "Maple"
@@ -1525,13 +1525,13 @@
     ]
    },
    "file": "geely.json",
-   "size": 73280,
-   "sha256": "1829866089319cab6430e8205a0c68f263202a12c0c36e3151588618be11adb8"
+   "size": 92803,
+   "sha256": "c28dbd345a93d94170f55656173e00f1631e82b74bc876a07782afb13f5fc5fd"
   },
   {
    "id": "gmc",
    "name": "GMC",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.0",
    "makes": [
     "Buick",
@@ -1560,13 +1560,13 @@
     ]
    },
    "file": "gmc.json",
-   "size": 3348,
-   "sha256": "3792e36bc2e829f3b00cfa98bcbd0bddf1b1553c685e988581f56966e06ff1b2"
+   "size": 5177,
+   "sha256": "40174beb5e77faaf18740c0028d74aed5728257ff914cfda1db9d416328a2811"
   },
   {
    "id": "gpatton",
    "name": "George Patton",
-   "revision": 1,
+   "revision": 2,
    "engine": ">=2.0",
    "makes": [
     "George"
@@ -1581,14 +1581,14 @@
     ]
    },
    "file": "gpatton.json",
-   "size": 2734,
-   "sha256": "7b217e2471ba7598c5bb7595aa5f772dd95d8178565dd142872d2fe69d9865e2"
+   "size": 2727,
+   "sha256": "c8fef2888243a5bc917f4c7166afec87120487e726c72a5f4f60bc62bec0db98"
   },
   {
    "id": "greatwall",
    "name": "Great Wall",
-   "revision": 4,
-   "engine": ">=2.0",
+   "revision": 5,
+   "engine": ">=2.1",
    "makes": [
     "Great",
     "Haval"
@@ -1621,13 +1621,13 @@
     ]
    },
    "file": "greatwall.json",
-   "size": 19150,
-   "sha256": "feea39b3589e3da51e60c869f1cb6d2042e2c4db53a4779365c456151ae71b95"
+   "size": 26779,
+   "sha256": "a17c4ff94582a72d8d47ca1d1de0ab78d8b9cda5ae8daf6d05a9585156cbfda4"
   },
   {
    "id": "haima",
    "name": "Haima",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.7",
    "makes": [
     "BYD",
@@ -1667,14 +1667,14 @@
     ]
    },
    "file": "haima.json",
-   "size": 33875,
-   "sha256": "8e14e937b2a51be38cf6e87517c9c3f1355c6051729b0e8cc65c159f67e9064a"
+   "size": 40867,
+   "sha256": "3958c32847b5190d8492fbc7102506f145fb14948323376b0ff22212224d7907"
   },
   {
    "id": "hanteng",
    "name": "Hanteng",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Hanteng",
     "Mitsubishi"
@@ -1694,14 +1694,14 @@
     ]
    },
    "file": "hanteng.json",
-   "size": 11874,
-   "sha256": "108924e87a28833ae4abd4e6bf5c3bce096746a988467b3650f5feaded8142da"
+   "size": 16963,
+   "sha256": "36e908cd55a9c5de9e70bc7a25e7404482b83c095a87c10fb771e1e63cc06990"
   },
   {
    "id": "haval",
    "name": "Haval",
-   "revision": 4,
-   "engine": ">=2.0",
+   "revision": 5,
+   "engine": ">=2.1",
    "makes": [
     "Great",
     "Haval"
@@ -1752,14 +1752,14 @@
     ]
    },
    "file": "haval.json",
-   "size": 80332,
-   "sha256": "b982cd233a085566530c8a7760a5b8f44fe440cde552be2b118eaf65f7bacdc3"
+   "size": 119244,
+   "sha256": "dec7d6dda5539b34f2affe8ea3069be279a8e0739880c0e16d88702f07ae5276"
   },
   {
    "id": "hezhong",
    "name": "Neta",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Neta"
    ],
@@ -1773,14 +1773,14 @@
     ]
    },
    "file": "hezhong.json",
-   "size": 3879,
-   "sha256": "933a15749f844e3af5db58a37654ae0974c6a4154f67d310126f17e72bad2666"
+   "size": 4636,
+   "sha256": "0df91c06b4d27633c93ed487a27518064579a6384f773183a27b56349a297448"
   },
   {
    "id": "honda",
    "name": "Honda",
-   "revision": 5,
-   "engine": ">=2.0",
+   "revision": 6,
+   "engine": ">=2.1",
    "makes": [
     "Honda"
    ],
@@ -1858,14 +1858,14 @@
     ]
    },
    "file": "honda.json",
-   "size": 131508,
-   "sha256": "a85ff247ea286bf2fbae0325f4879f1ab9dd8e3e23203c4f29a770bbac3b7251"
+   "size": 178688,
+   "sha256": "483823a6007ae9cc7fd380430ede1e738f26eff12681a34da8d413902743bacc"
   },
   {
    "id": "hongqi",
    "name": "Hongqi",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Hongqi"
    ],
@@ -1884,13 +1884,13 @@
     ]
    },
    "file": "hongqi.json",
-   "size": 21581,
-   "sha256": "71b969dbaa834b0e01b8e7573d4fd5005fe92f6325ca43acc3188bb4c6ec28e2"
+   "size": 32993,
+   "sha256": "44fdd1b85501ff447d93affb5eb43616bca86c5b87950f09a46738733d6db7c6"
   },
   {
    "id": "hongyan",
    "name": "SAIC Hongyan",
-   "revision": 2,
+   "revision": 3,
    "engine": ">=2.0",
    "makes": [
     "SAIC"
@@ -1905,14 +1905,14 @@
     ]
    },
    "file": "hongyan.json",
-   "size": 5256,
-   "sha256": "5f2fddb2535a763cf669dd99546238a0c482b5fa53711bf67cfa0f3946109ef4"
+   "size": 5453,
+   "sha256": "b41741ce57ff07d1543b52800d92e8bc4b9e88321a5336b1ee946c2ec8a81ba5"
   },
   {
    "id": "huanghai",
    "name": "Huanghai",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Huanghai"
    ],
@@ -1926,8 +1926,8 @@
     ]
    },
    "file": "huanghai.json",
-   "size": 3874,
-   "sha256": "49d7cc1c3fc925433ecf0b525be490bba8a0c715fd37aa98ae7789270e3bbb37"
+   "size": 4642,
+   "sha256": "4178e9646e22b59f0150fcdbe13da4748eb1691fa34ea578be66a3bfb2f687b2"
   },
   {
    "id": "hummer",
@@ -1954,8 +1954,8 @@
   {
    "id": "hyundai-kia",
    "name": "Hyundai, Kia",
-   "revision": 5,
-   "engine": ">=2.0",
+   "revision": 6,
+   "engine": ">=2.1",
    "makes": [
     "Hyundai",
     "Kia",
@@ -2085,14 +2085,14 @@
     ]
    },
    "file": "hyundai-kia.json",
-   "size": 81891,
-   "sha256": "946df36e9aab410e633d58c43dae4ce45b5e4cc27e0ee995bb92e60fb96706ae"
+   "size": 98651,
+   "sha256": "6973117723aa8e3d6fc246e25cc5b9fd2c5d038613b9259681cf22d0e8b4c897"
   },
   {
    "id": "ikco",
    "name": "IKCO",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "AMICO",
     "IKCO",
@@ -2120,14 +2120,14 @@
     ]
    },
    "file": "ikco.json",
-   "size": 7108,
-   "sha256": "f4a68bbeae682480881fecf5be70f6547060fd7edb8e1f68a31f2fb857d68dce"
+   "size": 9607,
+   "sha256": "6a343afed40261443299d0a6435def2d4b17c9b0bbc0d0fdc57382e0af035257"
   },
   {
    "id": "isuzu",
    "name": "Isuzu",
-   "revision": 4,
-   "engine": ">=2.0",
+   "revision": 5,
+   "engine": ">=2.1",
    "makes": [
     "Isuzu"
    ],
@@ -2149,14 +2149,14 @@
     ]
    },
    "file": "isuzu.json",
-   "size": 19145,
-   "sha256": "a86006b638e2382a17c351e96abed9ec2798df39c1a7f04696e47622164c28ea"
+   "size": 26133,
+   "sha256": "888b18ea7f0342d12127ad285cc47930b109ec24cf4e7e232fd40c00d2f5a0fd"
   },
   {
    "id": "iveco",
    "name": "Iveco",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Iveco"
    ],
@@ -2172,14 +2172,14 @@
     ]
    },
    "file": "iveco.json",
-   "size": 8945,
-   "sha256": "334aef954d7496795357230b14e4874e46186f1a383b805cf8e8119d4d11de2f"
+   "size": 10598,
+   "sha256": "609498b98a11ffe054ff2b940c9364289cfa0d95ef7bfdecc309d2ca4436737f"
   },
   {
    "id": "jac",
    "name": "JAC",
-   "revision": 4,
-   "engine": ">=2.0",
+   "revision": 5,
+   "engine": ">=2.4",
    "makes": [
     "JAC"
    ],
@@ -2224,14 +2224,14 @@
     ]
    },
    "file": "jac.json",
-   "size": 53756,
-   "sha256": "ac6008240d86f412a7938f8f1487f96b3ab3d10bf81c9589073a2d5273f0741d"
+   "size": 69020,
+   "sha256": "d431b4ea2583e16c1028f40c48b467b1ab0d2e38b03912c8368563b22589deab"
   },
   {
    "id": "jaguar",
    "name": "Jaguar",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Jaguar"
    ],
@@ -2250,14 +2250,14 @@
     ]
    },
    "file": "jaguar.json",
-   "size": 16256,
-   "sha256": "efd6cab8b878c8385c86b8535ecf68017ea706bcf449bc0659a42eefd1e96914"
+   "size": 21899,
+   "sha256": "d98547b4ff333de26a4c9abfad2fcea35cf5d1e1c86684c8d007246b50102938"
   },
   {
    "id": "jeep",
    "name": "Jeep",
-   "revision": 4,
-   "engine": ">=2.0",
+   "revision": 5,
+   "engine": ">=2.1",
    "makes": [
     "Chrysler",
     "Dodge",
@@ -2343,14 +2343,14 @@
     ]
    },
    "file": "jeep.json",
-   "size": 85957,
-   "sha256": "8035595475b84ab640ce480c697461e2911fa90ce5a251f613d9f68db5fa25ec"
+   "size": 115968,
+   "sha256": "9b13c710eaa5b249eb8cb177c49197ed9611e00d0fbe354118d608576e6d3d12"
   },
   {
    "id": "jiefang",
    "name": "FAW Jiefang",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "FAW"
    ],
@@ -2366,14 +2366,14 @@
     ]
    },
    "file": "jiefang.json",
-   "size": 4795,
-   "sha256": "ac9b2449acffa440444e5b3338766168d7011814f234cb541ea31cefc63107b8"
+   "size": 5839,
+   "sha256": "72a891901b8fc09193394827dc553572948f8b4241c6bd305830fd1317a3d3d5"
   },
   {
    "id": "jinbei",
    "name": "Jinbei",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Jinbei"
    ],
@@ -2387,14 +2387,14 @@
     ]
    },
    "file": "jinbei.json",
-   "size": 6107,
-   "sha256": "72b40d73434fc42913f5e1f0c5d8945b0d89104ea99f80f216180b256aace61e"
+   "size": 9294,
+   "sha256": "67e6a065e3107fdfb6c20ddbd7a8edb9aafb6ef644286fce1cb65cf7064cc4be"
   },
   {
    "id": "jmc",
    "name": "JMC",
-   "revision": 4,
-   "engine": ">=2.0",
+   "revision": 5,
+   "engine": ">=2.1",
    "makes": [
     "JAC",
     "JMC"
@@ -2434,13 +2434,13 @@
     ]
    },
    "file": "jmc.json",
-   "size": 38710,
-   "sha256": "cb2d2a62400de070015132c985ae219c4dc9b5781db1589e7906322d54449c04"
+   "size": 51459,
+   "sha256": "f38c1b3f1e4fa52b4d9bf2dc2a8ff0ba936776f89595bd1446c90f3caba6b1b5"
   },
   {
    "id": "kawei",
    "name": "Kawei",
-   "revision": 2,
+   "revision": 3,
    "engine": ">=2.0",
    "makes": [
     "Kawei"
@@ -2455,13 +2455,13 @@
     ]
    },
    "file": "kawei.json",
-   "size": 2977,
-   "sha256": "f9610e1e796cf0da42e65e4dba939148a5d92737c576de6b809d2810571d11bf"
+   "size": 3470,
+   "sha256": "05d1f6f05870d3c9def192da2c5c54d960508729318968b098c0dd93f89d1c83"
   },
   {
    "id": "kinglong",
    "name": "King Long",
-   "revision": 2,
+   "revision": 3,
    "engine": ">=2.0",
    "makes": [
     "King"
@@ -2476,13 +2476,13 @@
     ]
    },
    "file": "kinglong.json",
-   "size": 2354,
-   "sha256": "2a6f2745f6081d95f54731d1a5cd9d6ca5261a785deedd3f5b7b74410db10152"
+   "size": 2495,
+   "sha256": "cdea24c3c1b04b173ea44387f7a25bd3e28b69717a459d9285a25c5e415f9e95"
   },
   {
    "id": "knowbeans",
    "name": "Zhidou",
-   "revision": 1,
+   "revision": 2,
    "engine": ">=2.0",
    "makes": [
     "Zhidou"
@@ -2498,14 +2498,14 @@
     ]
    },
    "file": "knowbeans.json",
-   "size": 3020,
-   "sha256": "88fc157f1805d11e8688d02ea95cae1b2d8f276bf4e9ff19de31114bea1b2cae"
+   "size": 3021,
+   "sha256": "92ec8f0d395ea5e325250915771b7eceb9858122ad55e5184c94eab205926149"
   },
   {
    "id": "lamborghini",
    "name": "Lamborghini",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Lamborghini"
    ],
@@ -2517,14 +2517,14 @@
     "Lamborghini": []
    },
    "file": "lamborghini.json",
-   "size": 4790,
-   "sha256": "8025b25b0977b1243a39bd6b50d1554e9b82881fc4cae48ec4e9a9e5233ee55d"
+   "size": 7119,
+   "sha256": "0ce12a3e95009c5a95e683ab884290eafc0a4f69b02787b868eff450e7de0446"
   },
   {
    "id": "landrover",
    "name": "Land Rover",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Land"
    ],
@@ -2547,14 +2547,14 @@
     ]
    },
    "file": "landrover.json",
-   "size": 30705,
-   "sha256": "b493a131d09d938a3581ef742a79e71cfa3d8a20e719ef34726bbca3f30e3919"
+   "size": 43171,
+   "sha256": "170ad94351254c64b4df1fc4be700c0d43d87027a62a301bd75f8cc63cbf8853"
   },
   {
    "id": "landwind",
    "name": "Landwind",
-   "revision": 1,
-   "engine": ">=2.0",
+   "revision": 2,
+   "engine": ">=2.1",
    "makes": [
     "Landwind"
    ],
@@ -2570,14 +2570,14 @@
     ]
    },
    "file": "landwind.json",
-   "size": 11018,
-   "sha256": "99688d4c8467a72bf174c7f9dde05c2bbed905d7b19acb7e8af2a2f8b64c2a13"
+   "size": 14322,
+   "sha256": "acecc617176e34a91792af3c33dda843bf4bdbbdfa8ef9a0afb52f078ef30143"
   },
   {
    "id": "leepmotor",
    "name": "Leapmotor",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Leapmotor"
    ],
@@ -2591,14 +2591,14 @@
     ]
    },
    "file": "leepmotor.json",
-   "size": 7182,
-   "sha256": "24a01e0702916387a128001e80d184e03d3bc4b2c2a137b5534a769553b8e1d2"
+   "size": 10567,
+   "sha256": "eba217c8fb629710b0b626b547bc388f382b184a102072741aa3d939a2f19bd9"
   },
   {
    "id": "leopaard",
    "name": "Leopaard",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Leopaard"
    ],
@@ -2617,14 +2617,14 @@
     ]
    },
    "file": "leopaard.json",
-   "size": 11827,
-   "sha256": "c2b98226fda77eb4bacd93993536978f041323c80c84339f1b04a1be4f039883"
+   "size": 13899,
+   "sha256": "be02589189c2e1c8455f93f1f255b9102d24cf418a456a0daa1f17f4a158614e"
   },
   {
    "id": "levdeo",
    "name": "Levdeo",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Levdeo"
    ],
@@ -2639,14 +2639,14 @@
     ]
    },
    "file": "levdeo.json",
-   "size": 6889,
-   "sha256": "c91378ea6a6ada40521049b91beafa9ea740a20f47ae342f02e3895b4ef88576"
+   "size": 8076,
+   "sha256": "6b5ded58debc14df986909589cca69ae03672c6b6b8d0da969b06d5d79c84a8e"
   },
   {
    "id": "lifan",
    "name": "Lifan",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.4",
    "makes": [
     "Lifan"
    ],
@@ -2665,8 +2665,8 @@
     ]
    },
    "file": "lifan.json",
-   "size": 14358,
-   "sha256": "cca890a7279e4a70fe2f7bb87d575dabbe752f2d3a8d17870867d0c1ed5f568f"
+   "size": 16062,
+   "sha256": "c44abe03d9f4866e37543d96aa6988315a8a4e041ccc8e28ebaf6ebf04916222"
   },
   {
    "id": "lincoln",
@@ -2692,8 +2692,8 @@
   {
    "id": "luxgen",
    "name": "Luxgen",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Luxgen"
    ],
@@ -2713,14 +2713,14 @@
     ]
    },
    "file": "luxgen.json",
-   "size": 12317,
-   "sha256": "234ef08cdba6dfc026e65dfac6d0df2bd08ba9cf11fac5d5c315c3d1a526706b"
+   "size": 15463,
+   "sha256": "9004a94dc0e56d01589878f398f94e96f952f176288e50c2958af1fa1675bca7"
   },
   {
    "id": "mahindra",
    "name": "Mahindra",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Mahindra",
     "Tata"
@@ -2746,14 +2746,14 @@
     ]
    },
    "file": "mahindra.json",
-   "size": 16117,
-   "sha256": "51264ffdd0801e064fe9dcb2f9f35cd0c6ede5713ba713b9d0876cc475c7efdb"
+   "size": 18730,
+   "sha256": "c00d3142ec76544a459a26a5fd29fa8fb076ec12c11830d9316259ef02702c05"
   },
   {
    "id": "maserati",
    "name": "Maserati",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Maserati"
    ],
@@ -2767,14 +2767,14 @@
     ]
    },
    "file": "maserati.json",
-   "size": 6277,
-   "sha256": "b763e784df6c4ca074cc207870da194a9fe20eac1ccb280a8a3263c982bd20a1"
+   "size": 7066,
+   "sha256": "bbc80f6ebd3fc3e14028ed0172998e3a1713e3a396dccffb0a6f2fd326a16236"
   },
   {
    "id": "maxus",
    "name": "Maxus",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Maxus"
    ],
@@ -2799,14 +2799,14 @@
     ]
    },
    "file": "maxus.json",
-   "size": 16896,
-   "sha256": "60a79f70be5c9b38e52d00c939c5460255c2f9a16c5392d7fbb4679d2254c07d"
+   "size": 24301,
+   "sha256": "924a0222dc4b53f9efc2422583b7e0657592def62ebfd8ffa7b7ebc813ebab83"
   },
   {
    "id": "mazda",
    "name": "Mazda",
-   "revision": 5,
-   "engine": ">=2.0",
+   "revision": 6,
+   "engine": ">=2.1",
    "makes": [
     "Mazda"
    ],
@@ -2856,14 +2856,14 @@
     ]
    },
    "file": "mazda.json",
-   "size": 59065,
-   "sha256": "b090644543c18f3c6d572afb8453f1bb0de07f8b1d885d2843c171ab528db937"
+   "size": 87149,
+   "sha256": "4ff5f980337a8ee2db0ae9aba409a8cb3a8e56308d413995155cdfab300cd2c6"
   },
   {
    "id": "mg",
    "name": "MG",
-   "revision": 4,
-   "engine": ">=2.0",
+   "revision": 5,
+   "engine": ">=2.1",
    "makes": [
     "MG",
     "Maxus",
@@ -2905,14 +2905,14 @@
     ]
    },
    "file": "mg.json",
-   "size": 31958,
-   "sha256": "56fb5ff18859cf46d3b9686ecec9ca4eea6d68be4c4f70bc51c215f9c9caeaf5"
+   "size": 45470,
+   "sha256": "77ee5432dc3a68807ad12f43bc677d19201c33ab91303a5b21134c0d6f30706b"
   },
   {
    "id": "mitsubishi",
    "name": "Mitsubishi",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Mitsubishi"
    ],
@@ -2953,14 +2953,14 @@
     ]
    },
    "file": "mitsubishi.json",
-   "size": 25508,
-   "sha256": "1cff58f8d6b5b81e663a085ff36096697437aa6893b4af271c1f22ef8e579da7"
+   "size": 36069,
+   "sha256": "52fe5ac51153c9563e740f0a4f67406860a584102cd8edc3fef008a011ff74b9"
   },
   {
    "id": "nissan",
    "name": "Nissan",
-   "revision": 3,
-   "engine": ">=2.0",
+   "revision": 4,
+   "engine": ">=2.4",
    "makes": [
     "Nissan",
     "Renault"
@@ -3065,14 +3065,14 @@
     ]
    },
    "file": "nissan.json",
-   "size": 181538,
-   "sha256": "0b6ebc2f71e6a72e3e116c61605ad66b5c92476c6f6ac96d2f2f5cd70219557d"
+   "size": 223015,
+   "sha256": "c1e3e1df4658c9a942b47be69a5c5e81985124dbcbafc85ff2d06e5cc3967b94"
   },
   {
    "id": "nlmmotor",
    "name": "New Longma",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "New"
    ],
@@ -3086,14 +3086,14 @@
     ]
    },
    "file": "nlmmotor.json",
-   "size": 5112,
-   "sha256": "6f323f64b2af801ce8a2528268d839be719b2ca06a7bf5bc074067ab1c1d3864"
+   "size": 9787,
+   "sha256": "ad412f8ef3c94d9110459a881ee254451c2aafca177c39c934cb331626acc32e"
   },
   {
    "id": "opel",
    "name": "Opel",
-   "revision": 4,
-   "engine": ">=2.0",
+   "revision": 5,
+   "engine": ">=2.1",
    "makes": [
     "Opel"
    ],
@@ -3130,14 +3130,14 @@
     ]
    },
    "file": "opel.json",
-   "size": 22069,
-   "sha256": "9415a9a4c49e0a43c2fe00ddcfa58706cc0091e7ae6c9e02cdd9b86021b33972"
+   "size": 31065,
+   "sha256": "74bf4d1569a2ac2bc19653efe8fb7f2adef51225c6fc2acd8da4f5410b7e0c72"
   },
   {
    "id": "oushang",
    "name": "Changan Oshan",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Changan"
    ],
@@ -3162,14 +3162,14 @@
     ]
    },
    "file": "oushang.json",
-   "size": 32294,
-   "sha256": "8abe0fd2cc770d5811f22526629108776e046d3683951ca816015f58811cdc60"
+   "size": 38327,
+   "sha256": "78f88e686f56f9215320e59f16ae645103f0f941ad80c2f6eee623a65a460140"
   },
   {
    "id": "perodua",
    "name": "Perodua",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Perodua"
    ],
@@ -3189,14 +3189,14 @@
     ]
    },
    "file": "perodua.json",
-   "size": 9465,
-   "sha256": "4b9ea7c6d0053b258625393146e918553416a90f3942ed0ef5002e5d7cbdf5ae"
+   "size": 11733,
+   "sha256": "b26936fa7e30ae3a2c626a92b4a456df3895035be9e33449c3de59d47136410b"
   },
   {
    "id": "phantom",
    "name": "BAIC Huansu",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "BAIC"
    ],
@@ -3212,14 +3212,14 @@
     ]
    },
    "file": "phantom.json",
-   "size": 9105,
-   "sha256": "245216a035c99c56da7eeed39f30491a2805ec3bc5d479e732b7ce76a7303690"
+   "size": 14990,
+   "sha256": "48d0df798bf46b9cb5cea619362ae7e5b469a7ad9864f463f6e29027657326e7"
   },
   {
    "id": "porsche",
    "name": "Porsche",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Porsche"
    ],
@@ -3241,14 +3241,14 @@
     ]
    },
    "file": "porsche.json",
-   "size": 17845,
-   "sha256": "cb687e59400b4be2ac1c8503a11c87a3a7bdc76e530c9ba0587baaf486a6dc6f"
+   "size": 31655,
+   "sha256": "6e1f05140023e4aad8633645f31a928671dab8385396b6b6d690103584031b6a"
   },
   {
    "id": "psa",
    "name": "Peugeot, Citroën, DS",
-   "revision": 5,
-   "engine": ">=2.0",
+   "revision": 6,
+   "engine": ">=2.1",
    "makes": [
     "Citroën",
     "DS",
@@ -3340,14 +3340,14 @@
     ]
    },
    "file": "psa.json",
-   "size": 69781,
-   "sha256": "5c347b9ea7c5fe45824ee26fc898279da407860be131a827411f97c51906a689"
+   "size": 80444,
+   "sha256": "21b2c8c262ed0a1ce32145b023bed50f47974a3191b7ce1e05b97c4219dac3bb"
   },
   {
    "id": "qoros",
    "name": "Qoros",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Qoros"
    ],
@@ -3364,14 +3364,14 @@
     ]
    },
    "file": "qoros.json",
-   "size": 8690,
-   "sha256": "26416c2310a16e3a103b45394a243e9b984fab1003f662b94791bc86bb884215"
+   "size": 10822,
+   "sha256": "8017e54eb0d11492c1a4449e3133b7f03f0ebb76a07c7c0a154943f76a4e3f78"
   },
   {
    "id": "racing",
    "name": "Ruichi",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Ruichi"
    ],
@@ -3386,14 +3386,14 @@
     ]
    },
    "file": "racing.json",
-   "size": 11691,
-   "sha256": "6781b569dea39fe37f4cd173d46fe88464018d0f6990bb8ed3f7571423fae9b9"
+   "size": 16683,
+   "sha256": "20c64b5eec1e32a8fbc20e4cd5b5be8117155bcb562fdee44af77fa99311d714"
   },
   {
    "id": "renault",
    "name": "Renault",
-   "revision": 5,
-   "engine": ">=2.0",
+   "revision": 6,
+   "engine": ">=2.1",
    "makes": [
     "Dacia",
     "LADA",
@@ -3526,14 +3526,14 @@
     "VinFast": []
    },
    "file": "renault.json",
-   "size": 69629,
-   "sha256": "adf0046ca6849e5510d67913e7344c1f4c1ee1652e5f447715760aef998572d9"
+   "size": 97327,
+   "sha256": "5ee3b1618f538db814b127bd9f172600cdc7dd91dca846f2817cf6f51136c7a4"
   },
   {
    "id": "roewe",
    "name": "Roewe",
-   "revision": 4,
-   "engine": ">=2.0",
+   "revision": 5,
+   "engine": ">=2.1",
    "makes": [
     "MG",
     "Maxus",
@@ -3581,13 +3581,13 @@
     ]
    },
    "file": "roewe.json",
-   "size": 51158,
-   "sha256": "a6414e825b3e0aa66e565c43a89208b1badad3079a8a0770c6ad7c2020bf42d0"
+   "size": 66931,
+   "sha256": "5ee893e95f410a8d72eb746a51901dcd1564628c62019004999cbba158badf29"
   },
   {
    "id": "saab",
    "name": "Saab",
-   "revision": 2,
+   "revision": 3,
    "engine": ">=2.0",
    "makes": [
     "Saab"
@@ -3604,14 +3604,14 @@
     ]
    },
    "file": "saab.json",
-   "size": 6504,
-   "sha256": "8a748ca828f2dc491c37928b553eb179bf08c301e4414a9fa64d608354dcbbab"
+   "size": 7074,
+   "sha256": "8655aaa545c3c39fedc8bde580e31c0236f313cd50ab124978f5aa06943bfe41"
   },
   {
    "id": "senova",
    "name": "BAIC Senova",
-   "revision": 4,
-   "engine": ">=2.0",
+   "revision": 5,
+   "engine": ">=2.1",
    "makes": [
     "BAIC",
     "Changhe"
@@ -3639,14 +3639,14 @@
     "Changhe": []
    },
    "file": "senova.json",
-   "size": 14579,
-   "sha256": "2eab09d561ebc9daf61bc68713c3f8af5e653fefeb52a9dc36ed0950451f19c0"
+   "size": 20054,
+   "sha256": "978e118dd62b782da8e69abeb330b34ce40e8fecd871c35c3eb3e49f9f44a56d"
   },
   {
    "id": "shacman",
    "name": "Shacman",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Shacman",
     "Sinotruk"
@@ -3671,14 +3671,14 @@
     ]
    },
    "file": "shacman.json",
-   "size": 9725,
-   "sha256": "46c73dc4081437767d8c08611146e26f9f3d83864a538c98477cc3e07e1ef49a"
+   "size": 11361,
+   "sha256": "aa53aff1b9abed21a8a9d9f87865451669d51ecf699fb773bd87340b846e5c5e"
   },
   {
    "id": "sitech",
    "name": "Sitech",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Sitech"
    ],
@@ -3690,14 +3690,14 @@
     "Sitech": []
    },
    "file": "sitech.json",
-   "size": 3884,
-   "sha256": "3a83c4096df86b5aa23b6a41f414ccd3033b5b0155cea4f36fd387e50d8e1168"
+   "size": 6985,
+   "sha256": "9aa0a41c65bbead67188fa17fda078ece8a5c3f32bebb802287df37df02ac445"
   },
   {
    "id": "skyworth",
    "name": "Skyworth",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Skyworth"
    ],
@@ -3713,14 +3713,14 @@
     ]
    },
    "file": "skyworth.json",
-   "size": 16369,
-   "sha256": "f11c6c27debb669e96aa9e3f1fefd68639223180a5ecf54dfe2369f885f5660a"
+   "size": 24798,
+   "sha256": "843df10adf121ad8e492a82bbe5e08fef0668ed10239b185e74b50bd4ce498c9"
   },
   {
    "id": "southeast",
    "name": "Soueast",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Soueast"
    ],
@@ -3742,13 +3742,13 @@
     ]
    },
    "file": "southeast.json",
-   "size": 20271,
-   "sha256": "43ccf7dcc7ca04571c009685cdff54316440314551a7b80bd688125daab6791b"
+   "size": 28309,
+   "sha256": "b15d64864f751c084b953b74a5edb3a638411f379703a2fa9d4ef239158472b4"
   },
   {
    "id": "ssangyong",
    "name": "SsangYong",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.0",
    "makes": [
     "SsangYong"
@@ -3763,14 +3763,14 @@
     ]
    },
    "file": "ssangyong.json",
-   "size": 2106,
-   "sha256": "5b3912f9f83634f67d86e233d4c3b7bfca82f56e5aab98901a861bae3fc4c65b"
+   "size": 2110,
+   "sha256": "5f2198e4dcfb439ec52839c4b46a87eb5051f7a8ec4dd9c88e2e20131455fbd5"
   },
   {
    "id": "subaru",
    "name": "Subaru",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Subaru"
    ],
@@ -3803,14 +3803,14 @@
     ]
    },
    "file": "subaru.json",
-   "size": 32199,
-   "sha256": "79bbcb40dd5b6182859d954d5825131210d6d5ac9441872aa83eea4f17bc87d4"
+   "size": 40706,
+   "sha256": "0a6d481ce7ad66b7f9c3007a264979723ebf72f46287d3b8a9bc4cd7c8d12234"
   },
   {
    "id": "suzuki",
    "name": "Suzuki",
-   "revision": 4,
-   "engine": ">=2.0",
+   "revision": 5,
+   "engine": ">=2.1",
    "makes": [
     "Suzuki"
    ],
@@ -3832,14 +3832,14 @@
     ]
    },
    "file": "suzuki.json",
-   "size": 17380,
-   "sha256": "f55c08b0f934d70c16a2df4a6c9a305c7f92c6011b6f0510e884ba9924a72c96"
+   "size": 22733,
+   "sha256": "caaa30cd4c3d51ac2cc3ed5bb2dbf249d626ddc1859f165b6bc46de6534ca20d"
   },
   {
    "id": "swm",
    "name": "SWM",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "SWM"
    ],
@@ -3861,14 +3861,14 @@
     ]
    },
    "file": "swm.json",
-   "size": 22800,
-   "sha256": "8ea7f3f427215ea84c5f810976a1416f90722da1fd9fc31a488e13de35424da6"
+   "size": 31653,
+   "sha256": "1c2f8df6386a7508b209f1e6fbba742b03212a4692f2a27e6429fd52d3dea3e6"
   },
   {
    "id": "tata",
    "name": "Tata",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Tata"
    ],
@@ -3887,14 +3887,14 @@
     ]
    },
    "file": "tata.json",
-   "size": 9761,
-   "sha256": "11ef4d1a17cae2be8b034f9bdf6c0618f609e968fca20d97059c71e7576de24a"
+   "size": 14398,
+   "sha256": "8fbd595878b770d5d88ba18c3140490be3b8b9f9f2e1f12b569b8b4bbf062396"
   },
   {
    "id": "toyota",
    "name": "Toyota",
-   "revision": 5,
-   "engine": ">=2.0",
+   "revision": 6,
+   "engine": ">=2.4",
    "makes": [
     "Toyota"
    ],
@@ -4030,14 +4030,14 @@
     ]
    },
    "file": "toyota.json",
-   "size": 163841,
-   "sha256": "63d3101616f8dbd6029f757064e1187b1f6af4cc0fd6f39516b3eb183a489c8b"
+   "size": 208609,
+   "sha256": "47a0069e707a88ade8d3cebca1e84ccc41e907041296dd264f26150817e13a48"
   },
   {
    "id": "trumpchi",
    "name": "GAC Trumpchi",
-   "revision": 4,
-   "engine": ">=2.0",
+   "revision": 5,
+   "engine": ">=2.1",
    "makes": [
     "GAC"
    ],
@@ -4077,14 +4077,14 @@
     ]
    },
    "file": "trumpchi.json",
-   "size": 34987,
-   "sha256": "1abbe0689c2a8bd9ad3ad66fb1e3638350e94b1833a119e76929c983ac764cac"
+   "size": 39673,
+   "sha256": "882c0ce53db7634472dc711eb46aada1d23013f79bfb296d66404bbf5a14dd38"
   },
   {
    "id": "uaz",
    "name": "UAZ",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "UAZ"
    ],
@@ -4098,14 +4098,14 @@
     ]
    },
    "file": "uaz.json",
-   "size": 5089,
-   "sha256": "4c75abc2c96d469b394c5ef8a783750db2f4359a7cab344cb001c112a18fc0b0"
+   "size": 6416,
+   "sha256": "217f4482fe3ee0acceeab5af3203200ed06693e48eac0508bab940c300b1424f"
   },
   {
    "id": "venucia",
    "name": "Venucia",
-   "revision": 4,
-   "engine": ">=2.0",
+   "revision": 5,
+   "engine": ">=2.1",
    "makes": [
     "Venucia"
    ],
@@ -4129,13 +4129,13 @@
     ]
    },
    "file": "venucia.json",
-   "size": 22582,
-   "sha256": "f7952e7e84a89a8b085e9b28321d7c728df7a46244597abd3c2c45dc73a4b802"
+   "size": 34336,
+   "sha256": "8f09022d0126bac778df47694ce1d9c1c4fc920579346e79e44cabd3243793bb"
   },
   {
    "id": "volkswagen",
    "name": "Volkswagen group",
-   "revision": 5,
+   "revision": 6,
    "engine": ">=2.1",
    "makes": [
     "Mercedes-Benz",
@@ -4278,14 +4278,14 @@
     ]
    },
    "file": "volkswagen.json",
-   "size": 100183,
-   "sha256": "92c96bd748b25f56dc3604901944b5dcb88e7e39bb59c776d6ef5379562444ff"
+   "size": 129021,
+   "sha256": "9d9332d134356377e33a401474e58c1567f732e925e0c623c5de29845d4d4b0f"
   },
   {
    "id": "volvo",
    "name": "Volvo",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Volvo"
    ],
@@ -4318,14 +4318,14 @@
     ]
    },
    "file": "volvo.json",
-   "size": 38657,
-   "sha256": "5de6aa743b845de39c4745a20b99aacc2fd04a68857fa6104237b3663ea18100"
+   "size": 61057,
+   "sha256": "824f0119555f3a5d74d17ee5ae99f7ddb5101545da1834d623c3368d24412b19"
   },
   {
    "id": "weichai",
    "name": "Weichai",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Weichai"
    ],
@@ -4343,14 +4343,14 @@
     ]
    },
    "file": "weichai.json",
-   "size": 15215,
-   "sha256": "4efc49ffea379e6b234e86fce8d30749a303917695bd594cb3871be58b50ffea"
+   "size": 19508,
+   "sha256": "2679b9ac7fd9026427c851b0aa14eb9e21b306d185a6042c0195d04cc284dd8f"
   },
   {
    "id": "weiwang",
    "name": "BAIC Weiwang",
-   "revision": 3,
-   "engine": ">=2.0",
+   "revision": 4,
+   "engine": ">=2.1",
    "makes": [
     "BAIC"
    ],
@@ -4370,14 +4370,14 @@
     ]
    },
    "file": "weiwang.json",
-   "size": 5567,
-   "sha256": "a1e35fcb4140e82142306bd2f413b604219d6aa8d77dace746fbc3f087a42576"
+   "size": 9227,
+   "sha256": "1fa497bf9886f10bcfcf41456f389580411c5894179c65f116c9dc19bb003778"
   },
   {
    "id": "weltmeister",
    "name": "WM Motor",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "WM"
    ],
@@ -4391,14 +4391,14 @@
     ]
    },
    "file": "weltmeister.json",
-   "size": 4578,
-   "sha256": "a92fdcb732272b2954bd0229cb00e3fb33a6e5ac43b3860ae9a1ffec9443bdc2"
+   "size": 5775,
+   "sha256": "dfd68629f74f75eb67641dadb1a9183184b84c3c18385b7ffc0b60b7e02ee442"
   },
   {
    "id": "wuling",
    "name": "Wuling",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Wuling"
    ],
@@ -4416,14 +4416,14 @@
     ]
    },
    "file": "wuling.json",
-   "size": 10864,
-   "sha256": "59262bbcffa142910a2fb1df20d2680d8aaedf42f88f4791902ec842647056a3"
+   "size": 15188,
+   "sha256": "6d24131b9b6a46b9f89294c30b819228f72590073165152165db7e74e5b2f35a"
   },
   {
    "id": "yema",
    "name": "Yema",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Yema"
    ],
@@ -4440,13 +4440,13 @@
     ]
    },
    "file": "yema.json",
-   "size": 9298,
-   "sha256": "fea1bdebd9d6cee0eefcb0a5cf9e54b73cf60b517b976d8277f2d5627fb8c4e1"
+   "size": 14216,
+   "sha256": "b9214adb3e7184eaa4b02812363ceca85d74b7cc8bddde47989431febbf112dc"
   },
   {
    "id": "yutong",
    "name": "Yutong",
-   "revision": 2,
+   "revision": 3,
    "engine": ">=2.0",
    "makes": [
     "Yutong"
@@ -4463,14 +4463,14 @@
     ]
    },
    "file": "yutong.json",
-   "size": 5351,
-   "sha256": "ff3e33028597ba7c55f614fa7fc1c5e933eec249973970f6cd0f39928b5f7489"
+   "size": 5548,
+   "sha256": "c24beb34627525f1fc8fb7a3fea88678e69dcdee8a4f7c7dde59e2cfd04b7344"
   },
   {
    "id": "zhonghua",
    "name": "Brilliance",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Brilliance"
    ],
@@ -4491,14 +4491,14 @@
     ]
    },
    "file": "zhonghua.json",
-   "size": 14829,
-   "sha256": "2c65be789581479d07960f3d8c5b6c264c238c3217484ce3ae10bd99da722b39"
+   "size": 22050,
+   "sha256": "0de2c416f7ad7241be6c6d829bfab61b5f2358538b936f1bd89d1d80d6f17d6c"
   },
   {
    "id": "zotye",
    "name": "Zotye",
-   "revision": 4,
-   "engine": ">=2.0",
+   "revision": 5,
+   "engine": ">=2.1",
    "makes": [
     "Zotye"
    ],
@@ -4528,8 +4528,8 @@
     ]
    },
    "file": "zotye.json",
-   "size": 44697,
-   "sha256": "bf5071383799a913f333bd1308392d01dd3194b2cee5b9323607496e3b0d8789"
+   "size": 58364,
+   "sha256": "c3ecac2ed271d979efb67d0076fc6443e47c8b40a5c4d9c09ff1746f28fff280"
   }
  ],
  "coverage": {

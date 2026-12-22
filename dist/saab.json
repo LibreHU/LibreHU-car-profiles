@@ -3,7 +3,7 @@
  "version": 1,
  "id": "saab",
  "name": "Saab",
- "revision": 2,
+ "revision": 3,
  "engine": ">=2.0",
  "profiles": [
   {
@@ -31,6 +31,15 @@
     "0x11": {
      "name": "Message 0x11",
      "signals": {
+      "steering_angle": {
+       "start_byte": 6,
+       "size": 2,
+       "factor": -1.0,
+       "signed": true,
+       "role": "steering.angle",
+       "unit": "°",
+       "label": "eps"
+      },
       "ignition_acc": {
        "start_byte": 0,
        "bits": {
@@ -49,15 +58,6 @@
         }
        }
       },
-      "gear_park": {
-       "start_byte": 0,
-       "bits": {
-        "park": {
-         "bit": 3,
-         "role": "gear.park"
-        }
-       }
-      },
       "handbrake": {
        "start_byte": 0,
        "bits": {
@@ -67,20 +67,20 @@
         }
        }
       },
+      "gear_park": {
+       "start_byte": 0,
+       "bits": {
+        "park": {
+         "bit": 3,
+         "role": "gear.park"
+        }
+       }
+      },
       "vehicle_speed": {
        "start_byte": 1,
        "role": "vehicle.speed",
        "unit": "km/h",
        "label": "speed"
-      },
-      "steering_angle": {
-       "start_byte": 6,
-       "size": 2,
-       "factor": -1.0,
-       "signed": true,
-       "role": "steering.angle",
-       "unit": "°",
-       "label": "eps"
       },
       "wheel_key": {
        "start_byte": 2,
@@ -90,12 +90,11 @@
         "2": "volume -",
         "3": "mute",
         "4": "voice",
-        "5": "phone pickhang",
-        "6": "",
+        "5": "answer / hang up",
         "8": "next",
         "9": "previous",
         "10": "mode",
-        "12": ""
+        "11": "mode"
        }
       }
      }
@@ -112,12 +111,21 @@
         }
        }
       },
-      "door_trunk": {
+      "door_rear_left": {
        "start_byte": 2,
        "bits": {
-        "tail box door": {
-         "bit": 3,
-         "role": "door.trunk"
+        "left back door": {
+         "bit": 5,
+         "role": "door.rear_left"
+        }
+       }
+      },
+      "door_front_left": {
+       "start_byte": 2,
+       "bits": {
+        "left front door": {
+         "bit": 7,
+         "role": "door.front_left"
         }
        }
       },
@@ -130,15 +138,6 @@
         }
        }
       },
-      "door_rear_left": {
-       "start_byte": 2,
-       "bits": {
-        "left back door": {
-         "bit": 5,
-         "role": "door.rear_left"
-        }
-       }
-      },
       "door_front_right": {
        "start_byte": 2,
        "bits": {
@@ -148,12 +147,12 @@
         }
        }
       },
-      "door_front_left": {
+      "door_trunk": {
        "start_byte": 2,
        "bits": {
-        "left front door": {
-         "bit": 7,
-         "role": "door.front_left"
+        "tail box door": {
+         "bit": 3,
+         "role": "door.trunk"
         }
        }
       }
@@ -168,20 +167,19 @@
      "2": "volume -",
      "3": "mute",
      "4": "voice",
-     "5": "phone pickhang",
-     "6": "",
+     "5": "answer / hang up",
      "8": "next",
      "9": "previous",
      "10": "mode",
-     "12": ""
+     "11": "mode"
     }
    },
    "examples": [
     {
      "cmd": "0x11",
-     "data": "01",
+     "data": "00 00 00 00 00 00 01 23",
      "expect": {
-      "acc": true
+      "steering_angle": -291.0
      }
     },
     {
@@ -226,21 +224,21 @@
     "0x24": {
      "name": "Message 0x24",
      "signals": {
+      "gear_reverse": {
+       "start_byte": 1,
+       "bits": {
+        "back car state": {
+         "bit": 0,
+         "role": "gear.reverse"
+        }
+       }
+      },
       "door_hood": {
        "start_byte": 0,
        "bits": {
         "front box door": {
          "bit": 2,
          "role": "door.hood"
-        }
-       }
-      },
-      "door_trunk": {
-       "start_byte": 0,
-       "bits": {
-        "tail box door": {
-         "bit": 3,
-         "role": "door.trunk"
         }
        }
       },
@@ -253,21 +251,30 @@
         }
        }
       },
-      "door_rear_right": {
-       "start_byte": 0,
-       "bits": {
-        "right back door": {
-         "bit": 5,
-         "role": "door.rear_right"
-        }
-       }
-      },
       "door_front_left": {
        "start_byte": 0,
        "bits": {
         "left front door": {
          "bit": 6,
          "role": "door.front_left"
+        }
+       }
+      },
+      "handbrake": {
+       "start_byte": 1,
+       "bits": {
+        "pstop block state": {
+         "bit": 1,
+         "role": "handbrake"
+        }
+       }
+      },
+      "door_rear_right": {
+       "start_byte": 0,
+       "bits": {
+        "right back door": {
+         "bit": 5,
+         "role": "door.rear_right"
         }
        }
       },
@@ -280,21 +287,12 @@
         }
        }
       },
-      "gear_reverse": {
-       "start_byte": 1,
+      "door_trunk": {
+       "start_byte": 0,
        "bits": {
-        "back car state": {
-         "bit": 0,
-         "role": "gear.reverse"
-        }
-       }
-      },
-      "handbrake": {
-       "start_byte": 1,
-       "bits": {
-        "pstop block state": {
-         "bit": 1,
-         "role": "handbrake"
+        "tail box door": {
+         "bit": 3,
+         "role": "door.trunk"
         }
        }
       }
@@ -305,28 +303,54 @@
      "signals": {
       "wheel_key": {
        "start_byte": 0,
-       "label": "wheel key"
+       "label": "wheel key",
+       "values": {
+        "1": "volume +",
+        "2": "volume -",
+        "7": "mode",
+        "8": "mute",
+        "9": "answer",
+        "10": "hang up",
+        "11": "AUX",
+        "18": "play / pause",
+        "19": "previous",
+        "20": "next",
+        "24": "settings"
+       }
       }
      }
     }
    },
    "wheel_keys": {
     "cmd": "0x20",
-    "code_byte": 0
+    "code_byte": 0,
+    "names": {
+     "1": "volume +",
+     "2": "volume -",
+     "7": "mode",
+     "8": "mute",
+     "9": "answer",
+     "10": "hang up",
+     "11": "AUX",
+     "18": "play / pause",
+     "19": "previous",
+     "20": "next",
+     "24": "settings"
+    }
    },
    "examples": [
     {
      "cmd": "0x24",
-     "data": "04",
+     "data": "00 01",
      "expect": {
-      "front box door": true
+      "back car state": true
      }
     },
     {
      "cmd": "0x20",
-     "data": "12",
+     "data": "01",
      "expect": {
-      "wheel_key": 18.0
+      "wheel_key": "volume +"
      }
     }
    ]

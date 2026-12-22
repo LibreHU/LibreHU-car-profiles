@@ -3,8 +3,8 @@
  "version": 1,
  "id": "zotye",
  "name": "Zotye",
- "revision": 4,
- "engine": ">=2.0",
+ "revision": 5,
+ "engine": ">=2.1",
  "profiles": [
   {
    "format": "librehu-can-vehicle",
@@ -45,15 +45,6 @@
     "0x11": {
      "name": "Message 0x11",
      "signals": {
-      "lights_parking": {
-       "start_byte": 0,
-       "bits": {
-        "illlight": {
-         "bit": 1,
-         "role": "lights.parking"
-        }
-       }
-      },
       "gear_reverse": {
        "start_byte": 0,
        "bits": {
@@ -63,12 +54,12 @@
         }
        }
       },
-      "gear_park": {
+      "lights_parking": {
        "start_byte": 0,
        "bits": {
-        "park": {
-         "bit": 3,
-         "role": "gear.park"
+        "illlight": {
+         "bit": 1,
+         "role": "lights.parking"
         }
        }
       },
@@ -81,9 +72,25 @@
         }
        }
       },
+      "gear_park": {
+       "start_byte": 0,
+       "bits": {
+        "park": {
+         "bit": 3,
+         "role": "gear.park"
+        }
+       }
+      },
       "wheel_key": {
        "start_byte": 2,
-       "label": "wheel key"
+       "label": "wheel key",
+       "values": {
+        "1": "volume +",
+        "2": "volume -",
+        "8": "previous",
+        "9": "next",
+        "12": "mode"
+       }
       }
      }
     },
@@ -99,12 +106,21 @@
         }
        }
       },
-      "door_trunk": {
+      "door_rear_left": {
        "start_byte": 2,
        "bits": {
-        "tail box door": {
-         "bit": 3,
-         "role": "door.trunk"
+        "left back door": {
+         "bit": 5,
+         "role": "door.rear_left"
+        }
+       }
+      },
+      "door_front_left": {
+       "start_byte": 2,
+       "bits": {
+        "left front door": {
+         "bit": 7,
+         "role": "door.front_left"
         }
        }
       },
@@ -117,15 +133,6 @@
         }
        }
       },
-      "door_rear_left": {
-       "start_byte": 2,
-       "bits": {
-        "left back door": {
-         "bit": 5,
-         "role": "door.rear_left"
-        }
-       }
-      },
       "door_front_right": {
        "start_byte": 2,
        "bits": {
@@ -135,12 +142,12 @@
         }
        }
       },
-      "door_front_left": {
+      "door_trunk": {
        "start_byte": 2,
        "bits": {
-        "left front door": {
-         "bit": 7,
-         "role": "door.front_left"
+        "tail box door": {
+         "bit": 3,
+         "role": "door.trunk"
         }
        }
       }
@@ -149,11 +156,25 @@
     "0x38": {
      "name": "Message 0x38",
      "signals": {
+      "tpms_front_left_pressure": {
+       "start_byte": 4,
+       "factor": 0.1,
+       "max_value": 25.4,
+       "role": "tpms.front_left.pressure",
+       "label": "front left tire pre value"
+      },
       "tpms_front_left_temperature": {
        "start_byte": 0,
        "max_value": 254,
        "role": "tpms.front_left.temperature",
        "label": "front left tire temp value"
+      },
+      "tpms_front_right_pressure": {
+       "start_byte": 5,
+       "factor": 0.1,
+       "max_value": 25.4,
+       "role": "tpms.front_right.pressure",
+       "label": "front right tire pre value"
       },
       "tpms_front_right_temperature": {
        "start_byte": 1,
@@ -161,59 +182,52 @@
        "role": "tpms.front_right.temperature",
        "label": "front right tire temp value"
       },
+      "tpms_rear_left_pressure": {
+       "start_byte": 6,
+       "factor": 0.1,
+       "max_value": 25.4,
+       "role": "tpms.rear_left.pressure",
+       "label": "rear left tire pre value"
+      },
       "tpms_rear_left_temperature": {
        "start_byte": 2,
        "max_value": 254,
        "role": "tpms.rear_left.temperature",
        "label": "rear left tire temp value"
       },
+      "tpms_rear_right_pressure": {
+       "start_byte": 7,
+       "factor": 0.1,
+       "max_value": 25.4,
+       "role": "tpms.rear_right.pressure",
+       "label": "rear right tire pre value"
+      },
       "tpms_rear_right_temperature": {
        "start_byte": 3,
        "max_value": 254,
        "role": "tpms.rear_right.temperature",
        "label": "rear right tire temp value"
-      },
-      "tpms_front_left_pressure": {
-       "start_byte": 4,
-       "factor": 0.1,
-       "max_value": 254,
-       "role": "tpms.front_left.pressure",
-       "label": "front left tire pre value"
-      },
-      "tpms_front_right_pressure": {
-       "start_byte": 5,
-       "factor": 0.1,
-       "max_value": 254,
-       "role": "tpms.front_right.pressure",
-       "label": "front right tire pre value"
-      },
-      "tpms_rear_left_pressure": {
-       "start_byte": 6,
-       "factor": 0.1,
-       "max_value": 254,
-       "role": "tpms.rear_left.pressure",
-       "label": "rear left tire pre value"
-      },
-      "tpms_rear_right_pressure": {
-       "start_byte": 7,
-       "factor": 0.1,
-       "max_value": 254,
-       "role": "tpms.rear_right.pressure",
-       "label": "rear right tire pre value"
       }
      }
     }
    },
    "wheel_keys": {
     "cmd": "0x11",
-    "code_byte": 2
+    "code_byte": 2,
+    "names": {
+     "1": "volume +",
+     "2": "volume -",
+     "8": "previous",
+     "9": "next",
+     "12": "mode"
+    }
    },
    "examples": [
     {
      "cmd": "0x11",
-     "data": "02",
+     "data": "04",
      "expect": {
-      "illlight": true
+      "back car state": true
      }
     },
     {
@@ -225,9 +239,9 @@
     },
     {
      "cmd": "0x38",
-     "data": "12",
+     "data": "00 00 00 00 12",
      "expect": {
-      "tpms_front_left_temperature": 18.0
+      "tpms_front_left_pressure": 1.8
      }
     }
    ]
@@ -265,14 +279,14 @@
     "0x11": {
      "name": "Message 0x11",
      "signals": {
-      "lights_parking": {
-       "start_byte": 0,
-       "bits": {
-        "illlight": {
-         "bit": 1,
-         "role": "lights.parking"
-        }
-       }
+      "steering_angle": {
+       "start_byte": 6,
+       "size": 2,
+       "factor": -1.0,
+       "signed": true,
+       "role": "steering.angle",
+       "unit": "°",
+       "label": "eps"
       },
       "gear_reverse": {
        "start_byte": 0,
@@ -280,6 +294,15 @@
         "back car state": {
          "bit": 2,
          "role": "gear.reverse"
+        }
+       }
+      },
+      "lights_parking": {
+       "start_byte": 0,
+       "bits": {
+        "illlight": {
+         "bit": 1,
+         "role": "lights.parking"
         }
        }
       },
@@ -292,57 +315,31 @@
         }
        }
       },
-      "steering_angle": {
-       "start_byte": 6,
-       "size": 2,
-       "factor": -1.0,
-       "signed": true,
-       "role": "steering.angle",
-       "unit": "°",
-       "label": "eps"
-      },
       "wheel_key": {
        "start_byte": 2,
-       "label": "wheel key"
+       "label": "wheel key",
+       "values": {
+        "1": "volume +",
+        "2": "volume -",
+        "3": "mute",
+        "5": "answer",
+        "6": "hang up",
+        "8": "previous",
+        "9": "next",
+        "12": "mode"
+       }
       }
      }
     },
     "0x12": {
      "name": "Message 0x12",
      "signals": {
-      "seatbelt_driver": {
-       "start_byte": 2,
-       "bits": {
-        "left safety belt": {
-         "bit": 1,
-         "role": "seatbelt.driver"
-        }
-       }
-      },
       "door_hood": {
        "start_byte": 2,
        "bits": {
         "front box door": {
          "bit": 2,
          "role": "door.hood"
-        }
-       }
-      },
-      "door_trunk": {
-       "start_byte": 2,
-       "bits": {
-        "tail box door": {
-         "bit": 3,
-         "role": "door.trunk"
-        }
-       }
-      },
-      "door_rear_right": {
-       "start_byte": 2,
-       "bits": {
-        "right back door": {
-         "bit": 4,
-         "role": "door.rear_right"
         }
        }
       },
@@ -355,6 +352,33 @@
         }
        }
       },
+      "door_front_left": {
+       "start_byte": 2,
+       "bits": {
+        "left front door": {
+         "bit": 7,
+         "role": "door.front_left"
+        }
+       }
+      },
+      "seatbelt_driver": {
+       "start_byte": 2,
+       "bits": {
+        "left safety belt": {
+         "bit": 1,
+         "role": "seatbelt.driver"
+        }
+       }
+      },
+      "door_rear_right": {
+       "start_byte": 2,
+       "bits": {
+        "right back door": {
+         "bit": 4,
+         "role": "door.rear_right"
+        }
+       }
+      },
       "door_front_right": {
        "start_byte": 2,
        "bits": {
@@ -364,12 +388,12 @@
         }
        }
       },
-      "door_front_left": {
+      "door_trunk": {
        "start_byte": 2,
        "bits": {
-        "left front door": {
-         "bit": 7,
-         "role": "door.front_left"
+        "tail box door": {
+         "bit": 3,
+         "role": "door.trunk"
         }
        }
       }
@@ -378,6 +402,15 @@
     "0x31": {
      "name": "Message 0x31",
      "signals": {
+      "hvac_ac": {
+       "start_byte": 1,
+       "bits": {
+        "ac on off": {
+         "bit": 6,
+         "role": "hvac.ac"
+        }
+       }
+      },
       "hvac_power": {
        "start_byte": 0,
        "bits": {
@@ -396,30 +429,12 @@
         }
        }
       },
-      "hvac_ac": {
-       "start_byte": 1,
-       "bits": {
-        "ac on off": {
-         "bit": 6,
-         "role": "hvac.ac"
-        }
-       }
-      },
       "hvac_defrost_front": {
        "start_byte": 2,
        "bits": {
         "front defrost on off": {
          "bit": 4,
          "role": "hvac.defrost_front"
-        }
-       }
-      },
-      "hvac_defrost_rear": {
-       "start_byte": 2,
-       "bits": {
-        "rear defrost on off": {
-         "bit": 5,
-         "role": "hvac.defrost_rear"
         }
        }
       },
@@ -433,9 +448,23 @@
        "start_byte": 11,
        "factor": 0.5,
        "offset": -40.0,
+       "min_value": -50,
+       "max_value": 70,
+       "invalid": [
+        0
+       ],
        "role": "outside.temp",
        "unit": "°C",
        "label": "outside temp"
+      },
+      "hvac_defrost_rear": {
+       "start_byte": 2,
+       "bits": {
+        "rear defrost on off": {
+         "bit": 5,
+         "role": "hvac.defrost_rear"
+        }
+       }
       }
      }
     },
@@ -453,28 +482,38 @@
    },
    "wheel_keys": {
     "cmd": "0x11",
-    "code_byte": 2
+    "code_byte": 2,
+    "names": {
+     "1": "volume +",
+     "2": "volume -",
+     "3": "mute",
+     "5": "answer",
+     "6": "hang up",
+     "8": "previous",
+     "9": "next",
+     "12": "mode"
+    }
    },
    "examples": [
     {
      "cmd": "0x11",
-     "data": "02",
+     "data": "00 00 00 00 00 00 01 23",
      "expect": {
-      "illlight": true
+      "steering_angle": -291.0
      }
     },
     {
      "cmd": "0x12",
-     "data": "00 00 02",
+     "data": "00 00 04",
      "expect": {
-      "left safety belt": true
+      "front box door": true
      }
     },
     {
      "cmd": "0x31",
-     "data": "40",
+     "data": "00 40",
      "expect": {
-      "air on off": true
+      "ac on off": true
      }
     },
     {
@@ -489,7 +528,7 @@
   {
    "format": "librehu-can-vehicle",
    "version": 2,
-   "engine": ">=2.0",
+   "engine": ">=2.1",
    "id": "zotye-lzzotyet600",
    "name": "Zotye (LzZotyeT600Protocol)",
    "description": "Generated by LibreHU-car-profiles tools/carinfo from the decoder LzZotyeT600Protocol of Car Info 1.0.3991 (com.can.activity), replayed without running the app. NEVER TRIED ON A CAR: check every value before relying on it. Box: raise. Cars marked « (same protocol) » have no decoder in Car Info: their box maker's protocol document is the one this decoder implements.",
@@ -522,51 +561,6 @@
     "0x21": {
      "name": "Message 0x21",
      "signals": {
-      "hvac_defrost_front": {
-       "start_byte": 0,
-       "bits": {
-        "front defrost on off": {
-         "bit": 0,
-         "role": "hvac.defrost_front"
-        }
-       }
-      },
-      "hvac_defrost_rear": {
-       "start_byte": 0,
-       "bits": {
-        "rear defrost on off": {
-         "bit": 1,
-         "role": "hvac.defrost_rear"
-        }
-       }
-      },
-      "hvac_dual": {
-       "start_byte": 0,
-       "bits": {
-        "dual on off": {
-         "bit": 2,
-         "role": "hvac.dual"
-        }
-       }
-      },
-      "hvac_auto": {
-       "start_byte": 0,
-       "bits": {
-        "auto light1": {
-         "bit": 3,
-         "role": "hvac.auto"
-        }
-       }
-      },
-      "hvac_recirculation": {
-       "start_byte": 0,
-       "bits": {
-        "air recirc on off": {
-         "bit": 5,
-         "role": "hvac.recirculation"
-        }
-       }
-      },
       "hvac_ac": {
        "start_byte": 0,
        "bits": {
@@ -584,6 +578,84 @@
          "role": "hvac.power"
         }
        }
+      },
+      "hvac_recirculation": {
+       "start_byte": 0,
+       "bits": {
+        "air recirc on off": {
+         "bit": 5,
+         "role": "hvac.recirculation"
+        }
+       }
+      },
+      "hvac_auto": {
+       "start_byte": 0,
+       "bits": {
+        "auto light1": {
+         "bit": 3,
+         "role": "hvac.auto"
+        }
+       }
+      },
+      "hvac_dual": {
+       "start_byte": 0,
+       "bits": {
+        "dual on off": {
+         "bit": 2,
+         "role": "hvac.dual"
+        }
+       }
+      },
+      "hvac_seat_heat_left": {
+       "start_byte": 4,
+       "start_bit": 2,
+       "bit_length": 2,
+       "role": "hvac.seat_heat_left",
+       "label": "fl seat warmer level"
+      },
+      "hvac_seat_heat_right": {
+       "start_byte": 4,
+       "start_bit": 0,
+       "bit_length": 2,
+       "role": "hvac.seat_heat_right",
+       "label": "fr seat warmer level"
+      },
+      "hvac_defrost_front": {
+       "start_byte": 0,
+       "bits": {
+        "front defrost on off": {
+         "bit": 0,
+         "role": "hvac.defrost_front"
+        }
+       }
+      },
+      "hvac_temp_left": {
+       "start_byte": 2,
+       "expr": "raw == 0 ? 28 : raw == 127 ? 66 : raw",
+       "factor": 0.5,
+       "min_value": 14,
+       "max_value": 33,
+       "values": {
+        "28": "LO",
+        "66": "HI"
+       },
+       "role": "hvac.temp_left",
+       "unit": "°C",
+       "label": "front left temp"
+      },
+      "hvac_temp_right": {
+       "start_byte": 3,
+       "expr": "raw == 0 ? 28 : raw == 127 ? 66 : raw",
+       "factor": 0.5,
+       "min_value": 14,
+       "max_value": 33,
+       "values": {
+        "28": "LO",
+        "66": "HI"
+       },
+       "role": "hvac.temp_right",
+       "unit": "°C",
+       "label": "front right temp"
       },
       "hvac_fan": {
        "start_byte": 1,
@@ -606,20 +678,6 @@
        },
        "label": "front wind mode"
       },
-      "hvac_seat_heat_right": {
-       "start_byte": 4,
-       "start_bit": 0,
-       "bit_length": 2,
-       "role": "hvac.seat_heat_right",
-       "label": "fr seat warmer level"
-      },
-      "hvac_seat_heat_left": {
-       "start_byte": 4,
-       "start_bit": 2,
-       "bit_length": 2,
-       "role": "hvac.seat_heat_left",
-       "label": "fl seat warmer level"
-      },
       "max_acon_off": {
        "start_byte": 4,
        "bits": {
@@ -629,9 +687,20 @@
       "outside_temp": {
        "start_byte": 5,
        "signed": true,
+       "min_value": -50,
+       "max_value": 70,
        "role": "outside.temp",
        "unit": "°C",
        "label": "outside temp"
+      },
+      "hvac_defrost_rear": {
+       "start_byte": 0,
+       "bits": {
+        "rear defrost on off": {
+         "bit": 1,
+         "role": "hvac.defrost_rear"
+        }
+       }
       }
      }
     },
@@ -649,12 +718,12 @@
     "0x24": {
      "name": "Message 0x24",
      "signals": {
-      "seatbelt_driver": {
-       "start_byte": 0,
+      "gear_reverse": {
+       "start_byte": 1,
        "bits": {
-        "left safety belt": {
-         "bit": 1,
-         "role": "seatbelt.driver"
+        "back car state": {
+         "bit": 0,
+         "role": "gear.reverse"
         }
        }
       },
@@ -667,21 +736,12 @@
         }
        }
       },
-      "door_trunk": {
-       "start_byte": 0,
+      "lights_parking": {
+       "start_byte": 1,
        "bits": {
-        "tail box door": {
-         "bit": 3,
-         "role": "door.trunk"
-        }
-       }
-      },
-      "door_rear_right": {
-       "start_byte": 0,
-       "bits": {
-        "right back door": {
-         "bit": 4,
-         "role": "door.rear_right"
+        "illlight": {
+         "bit": 2,
+         "role": "lights.parking"
         }
        }
       },
@@ -694,15 +754,6 @@
         }
        }
       },
-      "door_front_right": {
-       "start_byte": 0,
-       "bits": {
-        "right front door": {
-         "bit": 6,
-         "role": "door.front_right"
-        }
-       }
-      },
       "door_front_left": {
        "start_byte": 0,
        "bits": {
@@ -712,12 +763,12 @@
         }
        }
       },
-      "gear_reverse": {
-       "start_byte": 1,
+      "seatbelt_driver": {
+       "start_byte": 0,
        "bits": {
-        "back car state": {
-         "bit": 0,
-         "role": "gear.reverse"
+        "left safety belt": {
+         "bit": 1,
+         "role": "seatbelt.driver"
         }
        }
       },
@@ -730,12 +781,30 @@
         }
        }
       },
-      "lights_parking": {
-       "start_byte": 1,
+      "door_rear_right": {
+       "start_byte": 0,
        "bits": {
-        "illlight": {
-         "bit": 2,
-         "role": "lights.parking"
+        "right back door": {
+         "bit": 4,
+         "role": "door.rear_right"
+        }
+       }
+      },
+      "door_front_right": {
+       "start_byte": 0,
+       "bits": {
+        "right front door": {
+         "bit": 6,
+         "role": "door.front_right"
+        }
+       }
+      },
+      "door_trunk": {
+       "start_byte": 0,
+       "bits": {
+        "tail box door": {
+         "bit": 3,
+         "role": "door.trunk"
         }
        }
       }
@@ -750,29 +819,17 @@
        "role": "tpms.front_left.pressure",
        "label": "front left tire pre value"
       },
-      "tpms_front_right_pressure": {
-       "start_byte": 2,
-       "signed": true,
-       "role": "tpms.front_right.pressure",
-       "label": "front right tire pre value"
-      },
-      "tpms_rear_right_pressure": {
-       "start_byte": 3,
-       "signed": true,
-       "role": "tpms.rear_right.pressure",
-       "label": "rear right tire pre value"
-      },
-      "tpms_rear_left_pressure": {
-       "start_byte": 4,
-       "signed": true,
-       "role": "tpms.rear_left.pressure",
-       "label": "rear left tire pre value"
-      },
       "tpms_front_left_temperature": {
        "start_byte": 5,
        "signed": true,
        "role": "tpms.front_left.temperature",
        "label": "front left tire temp value"
+      },
+      "tpms_front_right_pressure": {
+       "start_byte": 2,
+       "signed": true,
+       "role": "tpms.front_right.pressure",
+       "label": "front right tire pre value"
       },
       "tpms_front_right_temperature": {
        "start_byte": 6,
@@ -780,17 +837,29 @@
        "role": "tpms.front_right.temperature",
        "label": "front right tire temp value"
       },
-      "tpms_rear_right_temperature": {
-       "start_byte": 7,
+      "tpms_rear_left_pressure": {
+       "start_byte": 4,
        "signed": true,
-       "role": "tpms.rear_right.temperature",
-       "label": "rear right tire temp value"
+       "role": "tpms.rear_left.pressure",
+       "label": "rear left tire pre value"
       },
       "tpms_rear_left_temperature": {
        "start_byte": 8,
        "signed": true,
        "role": "tpms.rear_left.temperature",
        "label": "rear left tire temp value"
+      },
+      "tpms_rear_right_pressure": {
+       "start_byte": 3,
+       "signed": true,
+       "role": "tpms.rear_right.pressure",
+       "label": "rear right tire pre value"
+      },
+      "tpms_rear_right_temperature": {
+       "start_byte": 7,
+       "signed": true,
+       "role": "tpms.rear_right.temperature",
+       "label": "rear right tire temp value"
       }
      }
     },
@@ -847,9 +916,9 @@
    "examples": [
     {
      "cmd": "0x21",
-     "data": "01",
+     "data": "40",
      "expect": {
-      "front defrost on off": true
+      "ac on off": true
      }
     },
     {
@@ -861,9 +930,9 @@
     },
     {
      "cmd": "0x24",
-     "data": "02",
+     "data": "00 01",
      "expect": {
-      "left safety belt": true
+      "back car state": true
      }
     },
     {
@@ -872,13 +941,20 @@
      "expect": {
       "tpms_front_left_pressure": 18.0
      }
+    },
+    {
+     "cmd": "0x21",
+     "data": "00 00 2F",
+     "expect": {
+      "hvac_temp_left": 23.5
+     }
     }
    ]
   },
   {
    "format": "librehu-can-vehicle",
    "version": 2,
-   "engine": ">=2.0",
+   "engine": ">=2.1",
    "id": "zotye-odzotyee200",
    "name": "Zotye (OdZotyeE200Protocol)",
    "description": "Generated by LibreHU-car-profiles tools/carinfo from the decoder OdZotyeE200Protocol of Car Info 1.0.3991 (com.can.activity), replayed without running the app. NEVER TRIED ON A CAR: check every value before relying on it. Box: raise.",
@@ -902,45 +978,75 @@
     }
    ],
    "messages": {
+    "0x22": {
+     "name": "Message 0x22",
+     "signals": {
+      "radar_rear_left": {
+       "start_byte": 0,
+       "expr": "raw >= 1 && raw <= 4 ? 125 - raw * 25 : 0",
+       "role": "radar.rear.left",
+       "unit": "%",
+       "label": "rear left distance"
+      },
+      "radar_rear_left_center": {
+       "start_byte": 1,
+       "expr": "raw >= 1 && raw <= 4 ? 125 - raw * 25 : 0",
+       "role": "radar.rear.left_center",
+       "unit": "%",
+       "label": "rear left mid distance"
+      },
+      "radar_rear_right": {
+       "start_byte": 3,
+       "expr": "raw >= 1 && raw <= 4 ? 125 - raw * 25 : 0",
+       "role": "radar.rear.right",
+       "unit": "%",
+       "label": "rear right distance"
+      },
+      "radar_rear_right_center": {
+       "start_byte": 2,
+       "expr": "raw >= 1 && raw <= 4 ? 125 - raw * 25 : 0",
+       "role": "radar.rear.right_center",
+       "unit": "%",
+       "label": "rear right mid distance"
+      }
+     }
+    },
+    "0x23": {
+     "name": "Message 0x23",
+     "signals": {
+      "radar_front_left": {
+       "start_byte": 0,
+       "expr": "raw >= 1 && raw <= 4 ? 125 - raw * 25 : 0",
+       "role": "radar.front.left",
+       "unit": "%",
+       "label": "front left distance"
+      },
+      "radar_front_left_center": {
+       "start_byte": 1,
+       "expr": "raw >= 1 && raw <= 4 ? 125 - raw * 25 : 0",
+       "role": "radar.front.left_center",
+       "unit": "%",
+       "label": "front left mid distance"
+      },
+      "radar_front_right": {
+       "start_byte": 3,
+       "expr": "raw >= 1 && raw <= 4 ? 125 - raw * 25 : 0",
+       "role": "radar.front.right",
+       "unit": "%",
+       "label": "front right distance"
+      },
+      "radar_front_right_center": {
+       "start_byte": 2,
+       "expr": "raw >= 1 && raw <= 4 ? 125 - raw * 25 : 0",
+       "role": "radar.front.right_center",
+       "unit": "%",
+       "label": "front right mid distance"
+      }
+     }
+    },
     "0x24": {
      "name": "Message 0x24",
      "signals": {
-      "hvac_defrost_front": {
-       "start_byte": 0,
-       "bits": {
-        "front defrost on off": {
-         "bit": 0,
-         "role": "hvac.defrost_front"
-        }
-       }
-      },
-      "hvac_defrost_rear": {
-       "start_byte": 0,
-       "bits": {
-        "rear defrost on off": {
-         "bit": 1,
-         "role": "hvac.defrost_rear"
-        }
-       }
-      },
-      "hvac_auto": {
-       "start_byte": 0,
-       "bits": {
-        "auto light1": {
-         "bit": 3,
-         "role": "hvac.auto"
-        }
-       }
-      },
-      "hvac_recirculation": {
-       "start_byte": 0,
-       "bits": {
-        "air recirc on off": {
-         "bit": 5,
-         "role": "hvac.recirculation"
-        }
-       }
-      },
       "hvac_ac": {
        "start_byte": 0,
        "bits": {
@@ -959,42 +1065,86 @@
         }
        }
       },
+      "hvac_recirculation": {
+       "start_byte": 0,
+       "bits": {
+        "air recirc on off": {
+         "bit": 5,
+         "role": "hvac.recirculation"
+        }
+       }
+      },
+      "hvac_auto": {
+       "start_byte": 0,
+       "bits": {
+        "auto light1": {
+         "bit": 3,
+         "role": "hvac.auto"
+        }
+       }
+      },
+      "hvac_defrost_front": {
+       "start_byte": 0,
+       "bits": {
+        "front defrost on off": {
+         "bit": 0,
+         "role": "hvac.defrost_front"
+        }
+       }
+      },
+      "hvac_temp_left": {
+       "start_byte": 3,
+       "factor": 0.5,
+       "min_value": 17.5,
+       "max_value": 32.5,
+       "invalid": [
+        36,
+        64
+       ],
+       "role": "hvac.temp_left",
+       "unit": "°C",
+       "label": "front left temp"
+      },
+      "hvac_temp_right": {
+       "start_byte": 4,
+       "factor": 0.5,
+       "min_value": 17.5,
+       "max_value": 32.5,
+       "invalid": [
+        36,
+        64
+       ],
+       "role": "hvac.temp_right",
+       "unit": "°C",
+       "label": "front right temp"
+      },
       "hvac_fan": {
        "start_byte": 2,
        "start_bit": 0,
        "bit_length": 4,
        "role": "hvac.fan",
        "label": "front wind level"
+      },
+      "hvac_defrost_rear": {
+       "start_byte": 0,
+       "bits": {
+        "rear defrost on off": {
+         "bit": 1,
+         "role": "hvac.defrost_rear"
+        }
+       }
       }
      }
     },
     "0x28": {
      "name": "Message 0x28",
      "signals": {
-      "door_trunk": {
-       "start_byte": 0,
-       "bits": {
-        "tail box door": {
-         "bit": 3,
-         "role": "door.trunk"
-        }
-       }
-      },
       "door_rear_left": {
        "start_byte": 0,
        "bits": {
         "left back door": {
          "bit": 4,
          "role": "door.rear_left"
-        }
-       }
-      },
-      "door_rear_right": {
-       "start_byte": 0,
-       "bits": {
-        "right back door": {
-         "bit": 5,
-         "role": "door.rear_right"
         }
        }
       },
@@ -1007,12 +1157,30 @@
         }
        }
       },
+      "door_rear_right": {
+       "start_byte": 0,
+       "bits": {
+        "right back door": {
+         "bit": 5,
+         "role": "door.rear_right"
+        }
+       }
+      },
       "door_front_right": {
        "start_byte": 0,
        "bits": {
         "right front door": {
          "bit": 7,
          "role": "door.front_right"
+        }
+       }
+      },
+      "door_trunk": {
+       "start_byte": 0,
+       "bits": {
+        "tail box door": {
+         "bit": 3,
+         "role": "door.trunk"
         }
        }
       }
@@ -1057,7 +1225,7 @@
         "4": "previous",
         "6": "mute",
         "7": "mode",
-        "9": "phone hold",
+        "9": "hold call",
         "10": "hang up",
         "11": "voice"
        }
@@ -1075,7 +1243,7 @@
      "4": "previous",
      "6": "mute",
      "7": "mode",
-     "9": "phone hold",
+     "9": "hold call",
      "10": "hang up",
      "11": "voice"
     }
@@ -1083,16 +1251,16 @@
    "examples": [
     {
      "cmd": "0x24",
-     "data": "01",
+     "data": "40",
      "expect": {
-      "front defrost on off": true
+      "ac on off": true
      }
     },
     {
      "cmd": "0x28",
-     "data": "08",
+     "data": "10",
      "expect": {
-      "tail box door": true
+      "left back door": true
      }
     },
     {
@@ -1108,13 +1276,27 @@
      "expect": {
       "engine_rpm": 291.0
      }
+    },
+    {
+     "cmd": "0x22",
+     "data": "01",
+     "expect": {
+      "radar_rear_left": 100
+     }
+    },
+    {
+     "cmd": "0x24",
+     "data": "00 00 00 32",
+     "expect": {
+      "hvac_temp_left": 25
+     }
     }
    ]
   },
   {
    "format": "librehu-can-vehicle",
    "version": 2,
-   "engine": ">=2.0",
+   "engine": ">=2.1",
    "id": "zotye-odzotyet",
    "name": "Zotye (OdZotyeTProtocol)",
    "description": "Generated by LibreHU-car-profiles tools/carinfo from the decoder OdZotyeTProtocol of Car Info 1.0.3991 (com.can.activity), replayed without running the app. NEVER TRIED ON A CAR: check every value before relying on it. Box: raise.",
@@ -1156,36 +1338,6 @@
     "0x21": {
      "name": "Message 0x21",
      "signals": {
-      "max_defrost_on_off": {
-       "start_byte": 0,
-       "bits": {
-        "max defrost on off": 1
-       }
-      },
-      "sync_on_off": {
-       "start_byte": 0,
-       "bits": {
-        "sync on off": 2
-       }
-      },
-      "hvac_auto": {
-       "start_byte": 0,
-       "bits": {
-        "auto light1": {
-         "bit": 3,
-         "role": "hvac.auto"
-        }
-       }
-      },
-      "hvac_recirculation": {
-       "start_byte": 0,
-       "bits": {
-        "air recirc on off": {
-         "bit": 5,
-         "role": "hvac.recirculation"
-        }
-       }
-      },
       "hvac_ac": {
        "start_byte": 0,
        "bits": {
@@ -1203,6 +1355,73 @@
          "role": "hvac.power"
         }
        }
+      },
+      "hvac_recirculation": {
+       "start_byte": 0,
+       "bits": {
+        "air recirc on off": {
+         "bit": 5,
+         "role": "hvac.recirculation"
+        }
+       }
+      },
+      "hvac_auto": {
+       "start_byte": 0,
+       "bits": {
+        "auto light1": {
+         "bit": 3,
+         "role": "hvac.auto"
+        }
+       }
+      },
+      "auto_recirc_on_off": {
+       "start_byte": 4,
+       "bits": {
+        "auto recirc on off": 5
+       }
+      },
+      "eco_on_off": {
+       "start_byte": 4,
+       "bits": {
+        "eco on off": 4
+       }
+      },
+      "hvac_defrost_front": {
+       "start_byte": 4,
+       "bits": {
+        "front defrost on off": {
+         "bit": 7,
+         "role": "hvac.defrost_front"
+        }
+       }
+      },
+      "hvac_temp_left": {
+       "start_byte": 2,
+       "expr": "(raw & 127) == 31 ? 16 : (raw & 127)",
+       "when": "(D3 & 128) == 128",
+       "offset": 17,
+       "min_value": 17,
+       "max_value": 33,
+       "values": {
+        "16": "HI"
+       },
+       "role": "hvac.temp_left",
+       "unit": "°C",
+       "label": "front left temp"
+      },
+      "hvac_temp_right": {
+       "start_byte": 3,
+       "expr": "(raw & 127) == 31 ? 16 : (raw & 127)",
+       "when": "(D2 & 128) == 128",
+       "offset": 17,
+       "min_value": 17,
+       "max_value": 33,
+       "values": {
+        "16": "HI"
+       },
+       "role": "hvac.temp_right",
+       "unit": "°C",
+       "label": "front right temp"
       },
       "hvac_fan": {
        "start_byte": 1,
@@ -1231,16 +1450,10 @@
         "max acon off": 3
        }
       },
-      "eco_on_off": {
-       "start_byte": 4,
+      "max_defrost_on_off": {
+       "start_byte": 0,
        "bits": {
-        "eco on off": 4
-       }
-      },
-      "auto_recirc_on_off": {
-       "start_byte": 4,
-       "bits": {
-        "auto recirc on off": 5
+        "max defrost on off": 1
        }
       },
       "hvac_defrost_rear": {
@@ -1252,20 +1465,92 @@
         }
        }
       },
-      "hvac_defrost_front": {
-       "start_byte": 4,
+      "sync_on_off": {
+       "start_byte": 0,
        "bits": {
-        "front defrost on off": {
-         "bit": 7,
-         "role": "hvac.defrost_front"
-        }
+        "sync on off": 2
        }
+      }
+     }
+    },
+    "0x22": {
+     "name": "Message 0x22",
+     "signals": {
+      "radar_rear_left": {
+       "start_byte": 0,
+       "expr": "raw >= 1 && raw <= 3 ? 100 - (raw - 1) * 100 / 3 : 0",
+       "role": "radar.rear.left",
+       "unit": "%",
+       "label": "rear left distance"
+      },
+      "radar_rear_left_center": {
+       "start_byte": 1,
+       "expr": "raw >= 1 && raw <= 3 ? 100 - (raw - 1) * 100 / 3 : 0",
+       "role": "radar.rear.left_center",
+       "unit": "%",
+       "label": "rear left mid distance"
+      },
+      "radar_rear_right": {
+       "start_byte": 3,
+       "expr": "raw >= 1 && raw <= 3 ? 100 - (raw - 1) * 100 / 3 : 0",
+       "role": "radar.rear.right",
+       "unit": "%",
+       "label": "rear right distance"
+      },
+      "radar_rear_right_center": {
+       "start_byte": 2,
+       "expr": "raw >= 1 && raw <= 3 ? 100 - (raw - 1) * 100 / 3 : 0",
+       "role": "radar.rear.right_center",
+       "unit": "%",
+       "label": "rear right mid distance"
+      }
+     }
+    },
+    "0x23": {
+     "name": "Message 0x23",
+     "signals": {
+      "radar_front_left": {
+       "start_byte": 0,
+       "expr": "raw >= 1 && raw <= 3 ? 100 - (raw - 1) * 100 / 3 : 0",
+       "role": "radar.front.left",
+       "unit": "%",
+       "label": "front left distance"
+      },
+      "radar_front_left_center": {
+       "start_byte": 1,
+       "expr": "raw >= 1 && raw <= 3 ? 100 - (raw - 1) * 100 / 3 : 0",
+       "role": "radar.front.left_center",
+       "unit": "%",
+       "label": "front left mid distance"
+      },
+      "radar_front_right": {
+       "start_byte": 3,
+       "expr": "raw >= 1 && raw <= 3 ? 100 - (raw - 1) * 100 / 3 : 0",
+       "role": "radar.front.right",
+       "unit": "%",
+       "label": "front right distance"
+      },
+      "radar_front_right_center": {
+       "start_byte": 2,
+       "expr": "raw >= 1 && raw <= 3 ? 100 - (raw - 1) * 100 / 3 : 0",
+       "role": "radar.front.right_center",
+       "unit": "%",
+       "label": "front right mid distance"
       }
      }
     },
     "0x24": {
      "name": "Message 0x24",
      "signals": {
+      "gear_reverse": {
+       "start_byte": 1,
+       "bits": {
+        "back car state": {
+         "bit": 0,
+         "role": "gear.reverse"
+        }
+       }
+      },
       "door_hood": {
        "start_byte": 0,
        "bits": {
@@ -1275,12 +1560,12 @@
         }
        }
       },
-      "door_trunk": {
-       "start_byte": 0,
+      "handbrake": {
+       "start_byte": 1,
        "bits": {
-        "tail box door": {
-         "bit": 3,
-         "role": "door.trunk"
+        "handbrake": {
+         "bit": 1,
+         "role": "handbrake"
         }
        }
       },
@@ -1293,21 +1578,21 @@
         }
        }
       },
-      "door_rear_right": {
-       "start_byte": 0,
-       "bits": {
-        "right back door": {
-         "bit": 5,
-         "role": "door.rear_right"
-        }
-       }
-      },
       "door_front_left": {
        "start_byte": 0,
        "bits": {
         "left front door": {
          "bit": 6,
          "role": "door.front_left"
+        }
+       }
+      },
+      "door_rear_right": {
+       "start_byte": 0,
+       "bits": {
+        "right back door": {
+         "bit": 5,
+         "role": "door.rear_right"
         }
        }
       },
@@ -1320,21 +1605,12 @@
         }
        }
       },
-      "gear_reverse": {
-       "start_byte": 1,
+      "door_trunk": {
+       "start_byte": 0,
        "bits": {
-        "back car state": {
-         "bit": 0,
-         "role": "gear.reverse"
-        }
-       }
-      },
-      "handbrake": {
-       "start_byte": 1,
-       "bits": {
-        "pstop block state": {
-         "bit": 1,
-         "role": "handbrake"
+        "tail box door": {
+         "bit": 3,
+         "role": "door.trunk"
         }
        }
       }
@@ -1347,10 +1623,11 @@
        "start_byte": 1,
        "factor": 0.5,
        "offset": -75.0,
-       "signed": true,
+       "min_value": -50,
+       "max_value": 70,
        "role": "outside.temp",
        "unit": "°C",
-       "label": "outside temp"
+       "label": "ambient temp"
       }
      }
     },
@@ -1399,7 +1676,7 @@
       "tpms_front_left_temperature": {
        "start_byte": 2,
        "offset": -40.0,
-       "max_value": 254,
+       "max_value": 214,
        "role": "tpms.front_left.temperature",
        "label": "front left tire temp value"
       }
@@ -1442,23 +1719,16 @@
    "examples": [
     {
      "cmd": "0x21",
-     "data": "02",
+     "data": "40",
      "expect": {
-      "max defrost on off": true
+      "ac on off": true
      }
     },
     {
      "cmd": "0x24",
-     "data": "04",
+     "data": "00 01",
      "expect": {
-      "front box door": true
-     }
-    },
-    {
-     "cmd": "0x27",
-     "data": "00 12",
-     "expect": {
-      "outside_temp": -66.0
+      "back car state": true
      }
     },
     {
@@ -1467,13 +1737,27 @@
      "expect": {
       "tpms_front_left_temperature": -22.0
      }
+    },
+    {
+     "cmd": "0x40",
+     "data": "00 12",
+     "expect": {
+      "tpms_front_left_pressure": 18.0
+     }
+    },
+    {
+     "cmd": "0x22",
+     "data": "01",
+     "expect": {
+      "radar_rear_left": 100
+     }
     }
    ]
   },
   {
    "format": "librehu-can-vehicle",
    "version": 2,
-   "engine": ">=2.0",
+   "engine": ">=2.1",
    "id": "zotye-odzotyet700",
    "name": "Zotye (OdZotyeT700Protocol)",
    "description": "Generated by LibreHU-car-profiles tools/carinfo from the decoder OdZotyeT700Protocol of Car Info 1.0.3991 (com.can.activity), replayed without running the app. NEVER TRIED ON A CAR: check every value before relying on it. Box: raise.",
@@ -1500,39 +1784,6 @@
     "0x21": {
      "name": "Message 0x21",
      "signals": {
-      "hvac_defrost_rear": {
-       "start_byte": 0,
-       "bits": {
-        "rear defrost on off": {
-         "bit": 0,
-         "role": "hvac.defrost_rear"
-        }
-       }
-      },
-      "max_defrost_on_off": {
-       "start_byte": 0,
-       "bits": {
-        "max defrost on off": 1
-       }
-      },
-      "hvac_dual": {
-       "start_byte": 0,
-       "bits": {
-        "dual on off": {
-         "bit": 2,
-         "role": "hvac.dual"
-        }
-       }
-      },
-      "hvac_recirculation": {
-       "start_byte": 0,
-       "bits": {
-        "air recirc on off": {
-         "bit": 5,
-         "role": "hvac.recirculation"
-        }
-       }
-      },
       "hvac_ac": {
        "start_byte": 0,
        "bits": {
@@ -1550,6 +1801,66 @@
          "role": "hvac.power"
         }
        }
+      },
+      "hvac_recirculation": {
+       "start_byte": 0,
+       "bits": {
+        "air recirc on off": {
+         "bit": 5,
+         "role": "hvac.recirculation"
+        }
+       }
+      },
+      "hvac_dual": {
+       "start_byte": 0,
+       "bits": {
+        "dual on off": {
+         "bit": 2,
+         "role": "hvac.dual"
+        }
+       }
+      },
+      "hvac_seat_heat_left": {
+       "start_byte": 5,
+       "start_bit": 4,
+       "bit_length": 3,
+       "role": "hvac.seat_heat_left",
+       "label": "fl seat warmer level"
+      },
+      "hvac_seat_heat_right": {
+       "start_byte": 5,
+       "start_bit": 0,
+       "bit_length": 3,
+       "role": "hvac.seat_heat_right",
+       "label": "fr seat warmer level"
+      },
+      "hvac_temp_left": {
+       "start_byte": 2,
+       "expr": "raw == 0 ? -1 : raw",
+       "factor": 0.5,
+       "offset": 17.5,
+       "min_value": 17,
+       "max_value": 33,
+       "values": {
+        "-1": "LO"
+       },
+       "role": "hvac.temp_left",
+       "unit": "°C",
+       "label": "front left temp"
+      },
+      "hvac_temp_right": {
+       "start_byte": 3,
+       "expr": "raw == 0 ? -1 : raw",
+       "factor": 0.5,
+       "offset": 17.5,
+       "min_value": 17,
+       "max_value": 33,
+       "values": {
+        "-1": "LO"
+       },
+       "role": "hvac.temp_right",
+       "unit": "°C",
+       "label": "front right temp"
       },
       "hvac_fan": {
        "start_byte": 1,
@@ -1579,40 +1890,107 @@
        "signed": true,
        "label": "max acon off"
       },
-      "hvac_seat_heat_right": {
-       "start_byte": 5,
-       "start_bit": 0,
-       "bit_length": 3,
-       "role": "hvac.seat_heat_right",
-       "label": "fr seat warmer level"
+      "max_defrost_on_off": {
+       "start_byte": 0,
+       "bits": {
+        "max defrost on off": 1
+       }
       },
-      "hvac_seat_heat_left": {
-       "start_byte": 5,
-       "start_bit": 4,
-       "bit_length": 3,
-       "role": "hvac.seat_heat_left",
-       "label": "fl seat warmer level"
+      "hvac_defrost_rear": {
+       "start_byte": 0,
+       "bits": {
+        "rear defrost on off": {
+         "bit": 0,
+         "role": "hvac.defrost_rear"
+        }
+       }
+      }
+     }
+    },
+    "0x22": {
+     "name": "Message 0x22",
+     "signals": {
+      "radar_rear_left": {
+       "start_byte": 0,
+       "expr": "raw >= 1 && raw <= 4 ? 125 - raw * 25 : 0",
+       "role": "radar.rear.left",
+       "unit": "%",
+       "label": "rear left distance"
+      },
+      "radar_rear_left_center": {
+       "start_byte": 1,
+       "expr": "raw >= 1 && raw <= 4 ? 125 - raw * 25 : 0",
+       "role": "radar.rear.left_center",
+       "unit": "%",
+       "label": "rear left mid distance"
+      },
+      "radar_rear_right": {
+       "start_byte": 3,
+       "expr": "raw >= 1 && raw <= 4 ? 125 - raw * 25 : 0",
+       "role": "radar.rear.right",
+       "unit": "%",
+       "label": "rear right distance"
+      },
+      "radar_rear_right_center": {
+       "start_byte": 2,
+       "expr": "raw >= 1 && raw <= 4 ? 125 - raw * 25 : 0",
+       "role": "radar.rear.right_center",
+       "unit": "%",
+       "label": "rear right mid distance"
+      }
+     }
+    },
+    "0x23": {
+     "name": "Message 0x23",
+     "signals": {
+      "radar_front_left": {
+       "start_byte": 0,
+       "expr": "raw >= 1 && raw <= 4 ? 125 - raw * 25 : 0",
+       "role": "radar.front.left",
+       "unit": "%",
+       "label": "front left distance"
+      },
+      "radar_front_left_center": {
+       "start_byte": 1,
+       "expr": "raw >= 1 && raw <= 4 ? 125 - raw * 25 : 0",
+       "role": "radar.front.left_center",
+       "unit": "%",
+       "label": "front left mid distance"
+      },
+      "radar_front_right": {
+       "start_byte": 3,
+       "expr": "raw >= 1 && raw <= 4 ? 125 - raw * 25 : 0",
+       "role": "radar.front.right",
+       "unit": "%",
+       "label": "front right distance"
+      },
+      "radar_front_right_center": {
+       "start_byte": 2,
+       "expr": "raw >= 1 && raw <= 4 ? 125 - raw * 25 : 0",
+       "role": "radar.front.right_center",
+       "unit": "%",
+       "label": "front right mid distance"
       }
      }
     },
     "0x24": {
      "name": "Message 0x24",
      "signals": {
+      "gear_reverse": {
+       "start_byte": 1,
+       "bits": {
+        "back car state": {
+         "bit": 0,
+         "role": "gear.reverse"
+        }
+       }
+      },
       "door_hood": {
        "start_byte": 0,
        "bits": {
         "front box door": {
          "bit": 2,
          "role": "door.hood"
-        }
-       }
-      },
-      "door_trunk": {
-       "start_byte": 0,
-       "bits": {
-        "tail box door": {
-         "bit": 3,
-         "role": "door.trunk"
         }
        }
       },
@@ -1625,21 +2003,30 @@
         }
        }
       },
-      "door_rear_right": {
-       "start_byte": 0,
-       "bits": {
-        "right back door": {
-         "bit": 5,
-         "role": "door.rear_right"
-        }
-       }
-      },
       "door_front_left": {
        "start_byte": 0,
        "bits": {
         "left front door": {
          "bit": 6,
          "role": "door.front_left"
+        }
+       }
+      },
+      "handbrake": {
+       "start_byte": 1,
+       "bits": {
+        "pstop block state": {
+         "bit": 1,
+         "role": "handbrake"
+        }
+       }
+      },
+      "door_rear_right": {
+       "start_byte": 0,
+       "bits": {
+        "right back door": {
+         "bit": 5,
+         "role": "door.rear_right"
         }
        }
       },
@@ -1652,21 +2039,12 @@
         }
        }
       },
-      "gear_reverse": {
-       "start_byte": 1,
+      "door_trunk": {
+       "start_byte": 0,
        "bits": {
-        "back car state": {
-         "bit": 0,
-         "role": "gear.reverse"
-        }
-       }
-      },
-      "handbrake": {
-       "start_byte": 1,
-       "bits": {
-        "pstop block state": {
-         "bit": 1,
-         "role": "handbrake"
+        "tail box door": {
+         "bit": 3,
+         "role": "door.trunk"
         }
        }
       }
@@ -1679,7 +2057,8 @@
        "start_byte": 1,
        "factor": 0.5,
        "offset": -35.0,
-       "signed": true,
+       "min_value": -50,
+       "max_value": 70,
        "role": "outside.temp",
        "unit": "°C",
        "label": "outside temp"
@@ -1737,13 +2116,13 @@
         "9": "power",
         "10": "navigation",
         "11": "back",
-        "12": "radio fm",
+        "12": "FM",
         "13": "play / pause",
         "14": "home",
-        "15": "src set",
+        "15": "settings",
         "16": "home",
         "17": "mode",
-        "18": "src info",
+        "18": "info",
         "19": "home",
         "20": "voice"
        }
@@ -1766,13 +2145,13 @@
      "9": "power",
      "10": "navigation",
      "11": "back",
-     "12": "radio fm",
+     "12": "FM",
      "13": "play / pause",
      "14": "home",
-     "15": "src set",
+     "15": "settings",
      "16": "home",
      "17": "mode",
-     "18": "src info",
+     "18": "info",
      "19": "home",
      "20": "voice"
     }
@@ -1780,16 +2159,16 @@
    "examples": [
     {
      "cmd": "0x21",
-     "data": "01",
+     "data": "40",
      "expect": {
-      "rear defrost on off": true
+      "ac on off": true
      }
     },
     {
      "cmd": "0x24",
-     "data": "04",
+     "data": "00 01",
      "expect": {
-      "front box door": true
+      "back car state": true
      }
     },
     {
@@ -1805,13 +2184,27 @@
      "expect": {
       "tpms_front_left_temperature": -22.0
      }
+    },
+    {
+     "cmd": "0x21",
+     "data": "00 00 0F",
+     "expect": {
+      "hvac_temp_left": 25
+     }
+    },
+    {
+     "cmd": "0x22",
+     "data": "01",
+     "expect": {
+      "radar_rear_left": 100
+     }
     }
    ]
   },
   {
    "format": "librehu-can-vehicle",
    "version": 2,
-   "engine": ">=2.0",
+   "engine": ">=2.1",
    "id": "zotye-rezotyet",
    "name": "Zotye (ReZotyeTProtocol)",
    "description": "Generated by LibreHU-car-profiles tools/carinfo from the decoder ReZotyeTProtocol of Car Info 1.0.3991 (com.can.activity), replayed without running the app. NEVER TRIED ON A CAR: check every value before relying on it. Box: raise.",
@@ -1871,36 +2264,6 @@
     "0x21": {
      "name": "Message 0x21",
      "signals": {
-      "max_defrost_on_off": {
-       "start_byte": 0,
-       "bits": {
-        "max defrost on off": 1
-       }
-      },
-      "sync_on_off": {
-       "start_byte": 0,
-       "bits": {
-        "sync on off": 2
-       }
-      },
-      "hvac_auto": {
-       "start_byte": 0,
-       "bits": {
-        "auto light1": {
-         "bit": 3,
-         "role": "hvac.auto"
-        }
-       }
-      },
-      "hvac_recirculation": {
-       "start_byte": 0,
-       "bits": {
-        "air recirc on off": {
-         "bit": 5,
-         "role": "hvac.recirculation"
-        }
-       }
-      },
       "hvac_ac": {
        "start_byte": 0,
        "bits": {
@@ -1918,6 +2281,65 @@
          "role": "hvac.power"
         }
        }
+      },
+      "hvac_recirculation": {
+       "start_byte": 0,
+       "bits": {
+        "air recirc on off": {
+         "bit": 5,
+         "role": "hvac.recirculation"
+        }
+       }
+      },
+      "hvac_auto": {
+       "start_byte": 0,
+       "bits": {
+        "auto light1": {
+         "bit": 3,
+         "role": "hvac.auto"
+        }
+       }
+      },
+      "auto_recirc_on_off": {
+       "start_byte": 4,
+       "bits": {
+        "auto recirc on off": 5
+       }
+      },
+      "eco_on_off": {
+       "start_byte": 4,
+       "bits": {
+        "eco on off": 4
+       }
+      },
+      "hvac_defrost_front": {
+       "start_byte": 4,
+       "bits": {
+        "front defrost on off": {
+         "bit": 7,
+         "role": "hvac.defrost_front"
+        }
+       }
+      },
+      "hvac_temp_left": {
+       "start_byte": 2,
+       "expr": "raw <= 127 ? 0 : raw <= 129 ? raw * 2 - 222 : raw <= 133 ? raw - 93 : 0",
+       "factor": 0.5,
+       "min_value": 17,
+       "max_value": 20,
+       "role": "hvac.temp_left",
+       "unit": "°C",
+       "label": "front left temp"
+      },
+      "hvac_temp_right": {
+       "start_byte": 3,
+       "factor": 0.5,
+       "offset": -46.5,
+       "min_value": 18,
+       "max_value": 33,
+       "role": "hvac.temp_right",
+       "unit": "°C",
+       "label": "front right temp"
       },
       "hvac_fan": {
        "start_byte": 1,
@@ -1946,16 +2368,10 @@
         "max acon off": 3
        }
       },
-      "eco_on_off": {
-       "start_byte": 4,
+      "max_defrost_on_off": {
+       "start_byte": 0,
        "bits": {
-        "eco on off": 4
-       }
-      },
-      "auto_recirc_on_off": {
-       "start_byte": 4,
-       "bits": {
-        "auto recirc on off": 5
+        "max defrost on off": 1
        }
       },
       "hvac_defrost_rear": {
@@ -1967,35 +2383,98 @@
         }
        }
       },
-      "hvac_defrost_front": {
-       "start_byte": 4,
+      "sync_on_off": {
+       "start_byte": 0,
        "bits": {
-        "front defrost on off": {
-         "bit": 7,
-         "role": "hvac.defrost_front"
-        }
+        "sync on off": 2
        }
+      }
+     }
+    },
+    "0x22": {
+     "name": "Message 0x22",
+     "signals": {
+      "radar_rear_left": {
+       "start_byte": 0,
+       "expr": "raw >= 1 && raw <= 3 ? 100 - (raw - 1) * 100 / 3 : 0",
+       "role": "radar.rear.left",
+       "unit": "%",
+       "label": "rear left distance"
+      },
+      "radar_rear_left_center": {
+       "start_byte": 1,
+       "expr": "raw >= 1 && raw <= 3 ? 100 - (raw - 1) * 100 / 3 : 0",
+       "role": "radar.rear.left_center",
+       "unit": "%",
+       "label": "rear left mid distance"
+      },
+      "radar_rear_right": {
+       "start_byte": 3,
+       "expr": "raw >= 1 && raw <= 3 ? 100 - (raw - 1) * 100 / 3 : 0",
+       "role": "radar.rear.right",
+       "unit": "%",
+       "label": "rear right distance"
+      },
+      "radar_rear_right_center": {
+       "start_byte": 2,
+       "expr": "raw >= 1 && raw <= 3 ? 100 - (raw - 1) * 100 / 3 : 0",
+       "role": "radar.rear.right_center",
+       "unit": "%",
+       "label": "rear right mid distance"
+      }
+     }
+    },
+    "0x23": {
+     "name": "Message 0x23",
+     "signals": {
+      "radar_front_left": {
+       "start_byte": 0,
+       "expr": "raw >= 1 && raw <= 3 ? 100 - (raw - 1) * 100 / 3 : 0",
+       "role": "radar.front.left",
+       "unit": "%",
+       "label": "front left distance"
+      },
+      "radar_front_left_center": {
+       "start_byte": 1,
+       "expr": "raw >= 1 && raw <= 3 ? 100 - (raw - 1) * 100 / 3 : 0",
+       "role": "radar.front.left_center",
+       "unit": "%",
+       "label": "front left mid distance"
+      },
+      "radar_front_right": {
+       "start_byte": 3,
+       "expr": "raw >= 1 && raw <= 3 ? 100 - (raw - 1) * 100 / 3 : 0",
+       "role": "radar.front.right",
+       "unit": "%",
+       "label": "front right distance"
+      },
+      "radar_front_right_center": {
+       "start_byte": 2,
+       "expr": "raw >= 1 && raw <= 3 ? 100 - (raw - 1) * 100 / 3 : 0",
+       "role": "radar.front.right_center",
+       "unit": "%",
+       "label": "front right mid distance"
       }
      }
     },
     "0x24": {
      "name": "Message 0x24",
      "signals": {
+      "gear_reverse": {
+       "start_byte": 1,
+       "bits": {
+        "back car state": {
+         "bit": 0,
+         "role": "gear.reverse"
+        }
+       }
+      },
       "door_hood": {
        "start_byte": 0,
        "bits": {
         "front box door": {
          "bit": 2,
          "role": "door.hood"
-        }
-       }
-      },
-      "door_trunk": {
-       "start_byte": 0,
-       "bits": {
-        "tail box door": {
-         "bit": 3,
-         "role": "door.trunk"
         }
        }
       },
@@ -2008,15 +2487,6 @@
         }
        }
       },
-      "door_rear_right": {
-       "start_byte": 0,
-       "bits": {
-        "right back door": {
-         "bit": 5,
-         "role": "door.rear_right"
-        }
-       }
-      },
       "door_front_left": {
        "start_byte": 0,
        "bits": {
@@ -2026,21 +2496,12 @@
         }
        }
       },
-      "door_front_right": {
-       "start_byte": 0,
-       "bits": {
-        "right front door": {
-         "bit": 7,
-         "role": "door.front_right"
-        }
-       }
-      },
-      "gear_reverse": {
+      "seatbelt_driver": {
        "start_byte": 1,
        "bits": {
-        "back car state": {
-         "bit": 0,
-         "role": "gear.reverse"
+        "left safety belt": {
+         "bit": 6,
+         "role": "seatbelt.driver"
         }
        }
       },
@@ -2053,12 +2514,30 @@
         }
        }
       },
-      "seatbelt_driver": {
-       "start_byte": 1,
+      "door_rear_right": {
+       "start_byte": 0,
        "bits": {
-        "left safety belt": {
-         "bit": 6,
-         "role": "seatbelt.driver"
+        "right back door": {
+         "bit": 5,
+         "role": "door.rear_right"
+        }
+       }
+      },
+      "door_front_right": {
+       "start_byte": 0,
+       "bits": {
+        "right front door": {
+         "bit": 7,
+         "role": "door.front_right"
+        }
+       }
+      },
+      "door_trunk": {
+       "start_byte": 0,
+       "bits": {
+        "tail box door": {
+         "bit": 3,
+         "role": "door.trunk"
         }
        }
       }
@@ -2071,6 +2550,8 @@
        "start_byte": 1,
        "factor": 0.5,
        "offset": -75.0,
+       "min_value": -50,
+       "max_value": 70,
        "role": "outside.temp",
        "unit": "°C",
        "label": "ambient temp"
@@ -2122,7 +2603,7 @@
       "tpms_front_left_temperature": {
        "start_byte": 2,
        "offset": -40.0,
-       "max_value": 254,
+       "max_value": 214,
        "role": "tpms.front_left.temperature",
        "label": "front left tire temp value"
       }
@@ -2133,35 +2614,68 @@
      "signals": {
       "wheel_key": {
        "start_byte": 0,
-       "label": "wheel key"
+       "label": "wheel key",
+       "values": {
+        "1": "volume +",
+        "2": "volume -",
+        "3": "next",
+        "4": "previous",
+        "5": "answer",
+        "6": "mute",
+        "7": "mode",
+        "8": "hang up",
+        "9": "power",
+        "16": "navigation",
+        "17": "home",
+        "18": "FM",
+        "19": "climate",
+        "20": "music",
+        "21": "voice",
+        "22": "answer",
+        "23": "back",
+        "24": "radio"
+       }
       }
      }
     }
    },
    "wheel_keys": {
     "cmd": "0x20",
-    "code_byte": 0
+    "code_byte": 0,
+    "names": {
+     "1": "volume +",
+     "2": "volume -",
+     "3": "next",
+     "4": "previous",
+     "5": "answer",
+     "6": "mute",
+     "7": "mode",
+     "8": "hang up",
+     "9": "power",
+     "16": "navigation",
+     "17": "home",
+     "18": "FM",
+     "19": "climate",
+     "20": "music",
+     "21": "voice",
+     "22": "answer",
+     "23": "back",
+     "24": "radio"
+    }
    },
    "examples": [
     {
      "cmd": "0x21",
-     "data": "02",
+     "data": "40",
      "expect": {
-      "max defrost on off": true
+      "ac on off": true
      }
     },
     {
      "cmd": "0x24",
-     "data": "04",
+     "data": "00 01",
      "expect": {
-      "front box door": true
-     }
-    },
-    {
-     "cmd": "0x27",
-     "data": "00 12",
-     "expect": {
-      "outside_temp": -66.0
+      "back car state": true
      }
     },
     {
@@ -2169,6 +2683,27 @@
      "data": "12",
      "expect": {
       "tpms_front_left_temperature": -22.0
+     }
+    },
+    {
+     "cmd": "0x40",
+     "data": "00 12",
+     "expect": {
+      "tpms_front_left_pressure": 18.0
+     }
+    },
+    {
+     "cmd": "0x21",
+     "data": "00 00 83",
+     "expect": {
+      "hvac_temp_left": 19
+     }
+    },
+    {
+     "cmd": "0x22",
+     "data": "01",
+     "expect": {
+      "radar_rear_left": 100
      }
     }
    ]

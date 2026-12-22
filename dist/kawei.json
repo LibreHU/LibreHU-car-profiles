@@ -3,7 +3,7 @@
  "version": 1,
  "id": "kawei",
  "name": "Kawei",
- "revision": 2,
+ "revision": 3,
  "engine": ">=2.0",
  "profiles": [
   {
@@ -42,19 +42,29 @@
       },
       "wheel_key": {
        "start_byte": 2,
-       "label": "wheel key"
+       "label": "wheel key",
+       "values": {
+        "1": "volume +",
+        "2": "volume -",
+        "3": "mute",
+        "5": "hold call",
+        "6": "hang up",
+        "8": "previous",
+        "9": "next",
+        "12": "mode"
+       }
       }
      }
     },
     "0x31": {
      "name": "Message 0x31",
      "signals": {
-      "hvac_auto": {
-       "start_byte": 0,
+      "hvac_ac": {
+       "start_byte": 1,
        "bits": {
-        "auto light1": {
-         "bit": 3,
-         "role": "hvac.auto"
+        "ac on off": {
+         "bit": 6,
+         "role": "hvac.ac"
         }
        }
       },
@@ -76,12 +86,12 @@
         }
        }
       },
-      "hvac_ac": {
-       "start_byte": 1,
+      "hvac_auto": {
+       "start_byte": 0,
        "bits": {
-        "ac on off": {
-         "bit": 6,
-         "role": "hvac.ac"
+        "auto light1": {
+         "bit": 3,
+         "role": "hvac.auto"
         }
        }
       },
@@ -104,6 +114,11 @@
        "start_byte": 11,
        "factor": 0.5,
        "offset": -40.0,
+       "min_value": -50,
+       "max_value": 70,
+       "invalid": [
+        0
+       ],
        "role": "outside.temp",
        "unit": "°C",
        "label": "outside temp"
@@ -123,7 +138,17 @@
    },
    "wheel_keys": {
     "cmd": "0x11",
-    "code_byte": 2
+    "code_byte": 2,
+    "names": {
+     "1": "volume +",
+     "2": "volume -",
+     "3": "mute",
+     "5": "hold call",
+     "6": "hang up",
+     "8": "previous",
+     "9": "next",
+     "12": "mode"
+    }
    },
    "examples": [
     {
@@ -135,9 +160,9 @@
     },
     {
      "cmd": "0x31",
-     "data": "08",
+     "data": "00 40",
      "expect": {
-      "auto light1": true
+      "ac on off": true
      }
     },
     {

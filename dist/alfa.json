@@ -3,7 +3,7 @@
  "version": 1,
  "id": "alfa",
  "name": "Alfa Romeo",
- "revision": 1,
+ "revision": 2,
  "engine": ">=2.0",
  "profiles": [
   {
@@ -36,12 +36,21 @@
     "0x04": {
      "name": "Message 0x04",
      "signals": {
-      "door_trunk": {
+      "door_rear_left": {
        "start_byte": 0,
        "bits": {
-        "tail box door": {
-         "bit": 3,
-         "role": "door.trunk"
+        "left back door": {
+         "bit": 5,
+         "role": "door.rear_left"
+        }
+       }
+      },
+      "door_front_left": {
+       "start_byte": 0,
+       "bits": {
+        "left front door": {
+         "bit": 7,
+         "role": "door.front_left"
         }
        }
       },
@@ -54,15 +63,6 @@
         }
        }
       },
-      "door_rear_left": {
-       "start_byte": 0,
-       "bits": {
-        "left back door": {
-         "bit": 5,
-         "role": "door.rear_left"
-        }
-       }
-      },
       "door_front_right": {
        "start_byte": 0,
        "bits": {
@@ -72,12 +72,12 @@
         }
        }
       },
-      "door_front_left": {
+      "door_trunk": {
        "start_byte": 0,
        "bits": {
-        "left front door": {
-         "bit": 7,
-         "role": "door.front_left"
+        "tail box door": {
+         "bit": 3,
+         "role": "door.trunk"
         }
        }
       }
@@ -124,9 +124,9 @@
    "examples": [
     {
      "cmd": "0x04",
-     "data": "08",
+     "data": "20",
      "expect": {
-      "tail box door": true
+      "left back door": true
      }
     },
     {
