@@ -3,7 +3,7 @@
  "version": 1,
  "id": "renault",
  "name": "Renault",
- "revision": 6,
+ "revision": 7,
  "engine": ">=2.1",
  "profiles": [
   {
@@ -1126,6 +1126,7 @@
      "4": "navigation",
      "5": "previous / answer",
      "6": "next / hang up",
+     "7": "voice",
      "8": "right",
      "9": "left",
      "10": "mode",
@@ -1133,6 +1134,7 @@
      "14": "next",
      "15": "OK",
      "16": "phone",
+     "17": "mode",
      "18": "mute",
      "19": "answer",
      "20": "hang up",
@@ -1178,6 +1180,7 @@
         "4": "navigation",
         "5": "previous / answer",
         "6": "next / hang up",
+        "7": "voice",
         "8": "right",
         "9": "left",
         "10": "mode",
@@ -1185,6 +1188,7 @@
         "14": "next",
         "15": "OK",
         "16": "phone",
+        "17": "mode",
         "18": "mute",
         "19": "answer",
         "20": "hang up",
@@ -1685,6 +1689,20 @@
       "lights.on": false,
       "steering.angle": -12.5,
       "wheel_key": "volume -"
+     }
+    },
+    {
+     "cmd": "0x11",
+     "data": "00 08 07 01 00 00 00 00",
+     "expect": {
+      "wheel_key": "voice"
+     }
+    },
+    {
+     "cmd": "0x11",
+     "data": "00 08 11 01 00 00 00 00",
+     "expect": {
+      "wheel_key": "mode"
      }
     },
     {

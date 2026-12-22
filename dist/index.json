@@ -3392,7 +3392,7 @@
   {
    "id": "renault",
    "name": "Renault",
-   "revision": 6,
+   "revision": 7,
    "engine": ">=2.1",
    "makes": [
     "Dacia",
@@ -3526,8 +3526,8 @@
     "VinFast": []
    },
    "file": "renault.json",
-   "size": 97327,
-   "sha256": "5ee3b1618f538db814b127bd9f172600cdc7dd91dca846f2817cf6f51136c7a4"
+   "size": 97656,
+   "sha256": "7283a0984cddac34db171daec7ec00b070e95d10828a1779dc2258bc8e4a5b64"
   },
   {
    "id": "roewe",
