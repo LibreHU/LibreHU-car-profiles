@@ -31,21 +31,21 @@
   "0x01": {
    "name": "Message 0x01",
    "signals": {
-    "lights_parking": {
-     "start_byte": 0,
-     "bits": {
-      "illlight": {
-       "bit": 1,
-       "role": "lights.parking"
-      }
-     }
-    },
     "gear_reverse": {
      "start_byte": 0,
      "bits": {
       "back car state": {
        "bit": 2,
        "role": "gear.reverse"
+      }
+     }
+    },
+    "lights_parking": {
+     "start_byte": 0,
+     "bits": {
+      "illlight": {
+       "bit": 1,
+       "role": "lights.parking"
       }
      }
     },
@@ -63,39 +63,12 @@
   "0x06": {
    "name": "Message 0x06",
    "signals": {
-    "seatbelt_driver": {
-     "start_byte": 0,
-     "bits": {
-      "left safety belt": {
-       "bit": 0,
-       "role": "seatbelt.driver"
-      }
-     }
-    },
-    "door_trunk": {
-     "start_byte": 0,
-     "bits": {
-      "tail box door": {
-       "bit": 3,
-       "role": "door.trunk"
-      }
-     }
-    },
     "door_rear_left": {
      "start_byte": 0,
      "bits": {
       "left back door": {
        "bit": 4,
        "role": "door.rear_left"
-      }
-     }
-    },
-    "door_rear_right": {
-     "start_byte": 0,
-     "bits": {
-      "right back door": {
-       "bit": 5,
-       "role": "door.rear_right"
       }
      }
     },
@@ -108,12 +81,39 @@
       }
      }
     },
+    "seatbelt_driver": {
+     "start_byte": 0,
+     "bits": {
+      "left safety belt": {
+       "bit": 0,
+       "role": "seatbelt.driver"
+      }
+     }
+    },
+    "door_rear_right": {
+     "start_byte": 0,
+     "bits": {
+      "right back door": {
+       "bit": 5,
+       "role": "door.rear_right"
+      }
+     }
+    },
     "door_front_right": {
      "start_byte": 0,
      "bits": {
       "right front door": {
        "bit": 7,
        "role": "door.front_right"
+      }
+     }
+    },
+    "door_trunk": {
+     "start_byte": 0,
+     "bits": {
+      "tail box door": {
+       "bit": 3,
+       "role": "door.trunk"
       }
      }
     }
@@ -141,7 +141,7 @@
      "signed": true,
      "role": "vehicle.odometer",
      "unit": "km",
-     "label": "odo"
+     "label": "total mileage"
     }
    }
   },
@@ -161,8 +161,8 @@
       "7": "bluetooth",
       "8": "answer",
       "9": "hang up",
-      "10": "seek pre",
-      "11": "seek next",
+      "10": "seek down",
+      "11": "seek up",
       "13": "enter",
       "25": "voice"
      }
@@ -183,8 +183,8 @@
    "7": "bluetooth",
    "8": "answer",
    "9": "hang up",
-   "10": "seek pre",
-   "11": "seek next",
+   "10": "seek down",
+   "11": "seek up",
    "13": "enter",
    "25": "voice"
   }
@@ -192,16 +192,16 @@
  "examples": [
   {
    "cmd": "0x01",
-   "data": "02",
+   "data": "04",
    "expect": {
-    "illlight": true
+    "back car state": true
    }
   },
   {
    "cmd": "0x06",
-   "data": "01",
+   "data": "10",
    "expect": {
-    "left safety belt": true
+    "left back door": true
    }
   },
   {

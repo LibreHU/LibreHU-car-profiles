@@ -40,68 +40,9 @@
   }
  ],
  "messages": {
-  "0x32": {
-   "name": "Message 0x32",
-   "signals": {
-    "rear_left_mid_distance": {
-     "start_byte": 0,
-     "size": 4,
-     "endian": "little",
-     "factor": 0.0,
-     "label": "rear left mid distance"
-    },
-    "rear_left_distance": {
-     "start_byte": 0,
-     "size": 3,
-     "endian": "little",
-     "factor": 0.0,
-     "offset": -0.4554,
-     "label": "rear left distance"
-    }
-   }
-  },
   "0xFD": {
    "name": "Message 0xFD",
    "signals": {
-    "hvac_fan": {
-     "start_byte": 0,
-     "mask": "0x8F",
-     "values": {
-      "0": "0",
-      "1": "1",
-      "2": "2",
-      "3": "3",
-      "4": "4",
-      "5": "5",
-      "6": "6",
-      "7": "7",
-      "8": "8",
-      "9": "9",
-      "10": "10",
-      "11": "11",
-      "12": "12",
-      "13": "13",
-      "14": "14",
-      "15": "15",
-      "128": "15",
-      "129": "15",
-      "130": "15",
-      "131": "15",
-      "132": "15",
-      "133": "15",
-      "134": "15",
-      "135": "15",
-      "136": "15",
-      "137": "15",
-      "138": "15",
-      "139": "15",
-      "140": "15",
-      "141": "15",
-      "142": "15",
-      "143": "15"
-     },
-     "label": "front wind level"
-    },
     "hvac_power": {
      "start_byte": 0,
      "mask": "0x8F",
@@ -140,6 +81,45 @@
       "143": "1"
      },
      "label": "air on off"
+    },
+    "hvac_fan": {
+     "start_byte": 0,
+     "mask": "0x8F",
+     "values": {
+      "0": "0",
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "8",
+      "9": "9",
+      "10": "10",
+      "11": "11",
+      "12": "12",
+      "13": "13",
+      "14": "14",
+      "15": "15",
+      "128": "15",
+      "129": "15",
+      "130": "15",
+      "131": "15",
+      "132": "15",
+      "133": "15",
+      "134": "15",
+      "135": "15",
+      "136": "15",
+      "137": "15",
+      "138": "15",
+      "139": "15",
+      "140": "15",
+      "141": "15",
+      "142": "15",
+      "143": "15"
+     },
+     "label": "front wind level"
     }
    }
   },
@@ -150,14 +130,13 @@
      "start_byte": 0,
      "label": "wheel key",
      "values": {
-      "1": "seek next",
+      "1": "seek up",
       "2": "radio",
       "3": "home",
-      "4": "radio as",
-      "5": "src eq",
+      "4": "store stations",
+      "5": "EQ",
       "6": "eject",
       "7": "power",
-      "8": "",
       "17": "mode",
       "18": "next",
       "19": "previous",
@@ -166,10 +145,8 @@
       "22": "mute",
       "23": "answer",
       "24": "hang up",
-      "25": "",
       "48": "answer",
-      "49": "hang up",
-      "50": ""
+      "49": "hang up"
      }
     }
    }
@@ -206,14 +183,13 @@
   "cmd": "0x12",
   "code_byte": 0,
   "names": {
-   "1": "seek next",
+   "1": "seek up",
    "2": "radio",
    "3": "home",
-   "4": "radio as",
-   "5": "src eq",
+   "4": "store stations",
+   "5": "EQ",
    "6": "eject",
    "7": "power",
-   "8": "",
    "17": "mode",
    "18": "next",
    "19": "previous",
@@ -222,25 +198,16 @@
    "22": "mute",
    "23": "answer",
    "24": "hang up",
-   "25": "",
    "48": "answer",
-   "49": "hang up",
-   "50": ""
+   "49": "hang up"
   }
  },
  "examples": [
   {
-   "cmd": "0x32",
-   "data": "23 01 00 00",
-   "expect": {
-    "rear_left_mid_distance": 0.0
-   }
-  },
-  {
    "cmd": "0x12",
    "data": "01",
    "expect": {
-    "wheel_key": "seek next"
+    "wheel_key": "seek up"
    }
   }
  ]

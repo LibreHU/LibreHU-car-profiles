@@ -40,21 +40,21 @@
   "0x01": {
    "name": "Message 0x01",
    "signals": {
-    "lights_parking": {
-     "start_byte": 0,
-     "bits": {
-      "illlight": {
-       "bit": 1,
-       "role": "lights.parking"
-      }
-     }
-    },
     "gear_reverse": {
      "start_byte": 0,
      "bits": {
       "back car state": {
        "bit": 2,
        "role": "gear.reverse"
+      }
+     }
+    },
+    "lights_parking": {
+     "start_byte": 0,
+     "bits": {
+      "illlight": {
+       "bit": 1,
+       "role": "lights.parking"
       }
      }
     },
@@ -81,30 +81,12 @@
       }
      }
     },
-    "door_trunk": {
-     "start_byte": 0,
-     "bits": {
-      "tail box door": {
-       "bit": 3,
-       "role": "door.trunk"
-      }
-     }
-    },
     "door_rear_left": {
      "start_byte": 0,
      "bits": {
       "left back door": {
        "bit": 4,
        "role": "door.rear_left"
-      }
-     }
-    },
-    "door_rear_right": {
-     "start_byte": 0,
-     "bits": {
-      "right back door": {
-       "bit": 5,
-       "role": "door.rear_right"
       }
      }
     },
@@ -117,12 +99,30 @@
       }
      }
     },
+    "door_rear_right": {
+     "start_byte": 0,
+     "bits": {
+      "right back door": {
+       "bit": 5,
+       "role": "door.rear_right"
+      }
+     }
+    },
     "door_front_right": {
      "start_byte": 0,
      "bits": {
       "right front door": {
        "bit": 7,
        "role": "door.front_right"
+      }
+     }
+    },
+    "door_trunk": {
+     "start_byte": 0,
+     "bits": {
+      "tail box door": {
+       "bit": 3,
+       "role": "door.trunk"
       }
      }
     }
@@ -144,7 +144,7 @@
      "signed": true,
      "role": "vehicle.odometer",
      "unit": "km",
-     "label": "odo"
+     "label": "total mileage"
     }
    }
   },
@@ -209,9 +209,9 @@
  "examples": [
   {
    "cmd": "0x01",
-   "data": "02",
+   "data": "04",
    "expect": {
-    "illlight": true
+    "back car state": true
    }
   },
   {

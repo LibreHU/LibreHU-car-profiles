@@ -57,7 +57,16 @@
     },
     "wheel_key": {
      "start_byte": 2,
-     "label": "wheel key"
+     "label": "wheel key",
+     "values": {
+      "1": "volume +",
+      "2": "volume -",
+      "4": "voice",
+      "5": "answer",
+      "8": "previous",
+      "9": "next",
+      "11": "mode"
+     }
     }
    }
   },
@@ -73,12 +82,21 @@
       }
      }
     },
-    "door_trunk": {
+    "door_rear_left": {
      "start_byte": 2,
      "bits": {
-      "tail box door": {
-       "bit": 3,
-       "role": "door.trunk"
+      "left back door": {
+       "bit": 5,
+       "role": "door.rear_left"
+      }
+     }
+    },
+    "door_front_left": {
+     "start_byte": 2,
+     "bits": {
+      "left front door": {
+       "bit": 7,
+       "role": "door.front_left"
       }
      }
     },
@@ -91,15 +109,6 @@
       }
      }
     },
-    "door_rear_left": {
-     "start_byte": 2,
-     "bits": {
-      "left back door": {
-       "bit": 5,
-       "role": "door.rear_left"
-      }
-     }
-    },
     "door_front_right": {
      "start_byte": 2,
      "bits": {
@@ -109,12 +118,12 @@
       }
      }
     },
-    "door_front_left": {
+    "door_trunk": {
      "start_byte": 2,
      "bits": {
-      "left front door": {
-       "bit": 7,
-       "role": "door.front_left"
+      "tail box door": {
+       "bit": 3,
+       "role": "door.trunk"
       }
      }
     }
@@ -128,21 +137,22 @@
      "signed": true,
      "role": "radar.shown",
      "label": "radar show on off"
-    },
-    "front_right_distance": {
-     "start_byte": 7,
-     "size": 4,
-     "factor": -0.0,
-     "offset": 4.0953,
-     "signed": true,
-     "label": "front right distance"
     }
    }
   }
  },
  "wheel_keys": {
   "cmd": "0x11",
-  "code_byte": 2
+  "code_byte": 2,
+  "names": {
+   "1": "volume +",
+   "2": "volume -",
+   "4": "voice",
+   "5": "answer",
+   "8": "previous",
+   "9": "next",
+   "11": "mode"
+  }
  },
  "examples": [
   {

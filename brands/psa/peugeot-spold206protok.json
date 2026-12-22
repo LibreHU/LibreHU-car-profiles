@@ -37,30 +37,12 @@
       }
      }
     },
-    "door_trunk": {
-     "start_byte": 10,
-     "bits": {
-      "tail box door": {
-       "bit": 3,
-       "role": "door.trunk"
-      }
-     }
-    },
     "door_rear_left": {
      "start_byte": 10,
      "bits": {
       "left back door": {
        "bit": 4,
        "role": "door.rear_left"
-      }
-     }
-    },
-    "door_rear_right": {
-     "start_byte": 10,
-     "bits": {
-      "right back door": {
-       "bit": 5,
-       "role": "door.rear_right"
       }
      }
     },
@@ -73,12 +55,30 @@
       }
      }
     },
+    "door_rear_right": {
+     "start_byte": 10,
+     "bits": {
+      "right back door": {
+       "bit": 5,
+       "role": "door.rear_right"
+      }
+     }
+    },
     "door_front_right": {
      "start_byte": 10,
      "bits": {
       "right front door": {
        "bit": 7,
        "role": "door.front_right"
+      }
+     }
+    },
+    "door_trunk": {
+     "start_byte": 10,
+     "bits": {
+      "tail box door": {
+       "bit": 3,
+       "role": "door.trunk"
       }
      }
     }
@@ -89,14 +89,34 @@
    "signals": {
     "wheel_key": {
      "start_byte": 0,
-     "label": "wheel key"
+     "label": "wheel key",
+     "values": {
+      "1": "volume +",
+      "2": "volume -",
+      "3": "previous",
+      "4": "next",
+      "5": "mode",
+      "6": "tune up",
+      "7": "tune down",
+      "128": "home"
+     }
     }
    }
   }
  },
  "wheel_keys": {
   "cmd": "0x20",
-  "code_byte": 0
+  "code_byte": 0,
+  "names": {
+   "1": "volume +",
+   "2": "volume -",
+   "3": "previous",
+   "4": "next",
+   "5": "mode",
+   "6": "tune up",
+   "7": "tune down",
+   "128": "home"
+  }
  },
  "examples": [
   {
@@ -108,9 +128,9 @@
   },
   {
    "cmd": "0x20",
-   "data": "12",
+   "data": "01",
    "expect": {
-    "wheel_key": 18.0
+    "wheel_key": "volume +"
    }
   }
  ]

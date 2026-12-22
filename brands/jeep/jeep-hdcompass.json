@@ -29,12 +29,21 @@
   "0x12": {
    "name": "Message 0x12",
    "signals": {
-    "door_trunk": {
+    "door_rear_left": {
      "start_byte": 2,
      "bits": {
-      "tail box door": {
-       "bit": 3,
-       "role": "door.trunk"
+      "left back door": {
+       "bit": 5,
+       "role": "door.rear_left"
+      }
+     }
+    },
+    "door_front_left": {
+     "start_byte": 2,
+     "bits": {
+      "left front door": {
+       "bit": 7,
+       "role": "door.front_left"
       }
      }
     },
@@ -47,15 +56,6 @@
       }
      }
     },
-    "door_rear_left": {
-     "start_byte": 2,
-     "bits": {
-      "left back door": {
-       "bit": 5,
-       "role": "door.rear_left"
-      }
-     }
-    },
     "door_front_right": {
      "start_byte": 2,
      "bits": {
@@ -65,12 +65,12 @@
       }
      }
     },
-    "door_front_left": {
+    "door_trunk": {
      "start_byte": 2,
      "bits": {
-      "left front door": {
-       "bit": 7,
-       "role": "door.front_left"
+      "tail box door": {
+       "bit": 3,
+       "role": "door.trunk"
       }
      }
     }
@@ -91,6 +91,15 @@
   "0x72": {
    "name": "Message 0x72",
    "signals": {
+    "steering_angle": {
+     "start_byte": 4,
+     "size": 2,
+     "factor": -1.0,
+     "signed": true,
+     "role": "steering.angle",
+     "unit": "°",
+     "label": "eps"
+    },
     "lights_parking": {
      "start_byte": 0,
      "bits": {
@@ -109,15 +118,6 @@
       }
      }
     },
-    "steering_angle": {
-     "start_byte": 4,
-     "size": 2,
-     "factor": -1.0,
-     "signed": true,
-     "role": "steering.angle",
-     "unit": "°",
-     "label": "eps"
-    },
     "wheel_key": {
      "start_byte": 2,
      "label": "wheel key",
@@ -125,15 +125,12 @@
       "1": "volume +",
       "2": "volume -",
       "3": "mute",
-      "4": "",
       "5": "answer",
       "6": "hang up",
       "7": "bluetooth",
       "8": "next",
       "9": "previous",
-      "10": "",
-      "11": "mode",
-      "12": ""
+      "11": "mode"
      }
     }
    }
@@ -146,23 +143,20 @@
    "1": "volume +",
    "2": "volume -",
    "3": "mute",
-   "4": "",
    "5": "answer",
    "6": "hang up",
    "7": "bluetooth",
    "8": "next",
    "9": "previous",
-   "10": "",
-   "11": "mode",
-   "12": ""
+   "11": "mode"
   }
  },
  "examples": [
   {
    "cmd": "0x12",
-   "data": "00 00 08",
+   "data": "00 00 20",
    "expect": {
-    "tail box door": true
+    "left back door": true
    }
   },
   {
@@ -174,9 +168,9 @@
   },
   {
    "cmd": "0x72",
-   "data": "02",
+   "data": "00 00 00 00 01 23",
    "expect": {
-    "illlight": true
+    "steering_angle": -291.0
    }
   }
  ]

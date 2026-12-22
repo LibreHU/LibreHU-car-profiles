@@ -1125,6 +1125,11 @@
      "start_byte": 11,
      "factor": 0.5,
      "offset": -40,
+     "min_value": -50,
+     "max_value": 70,
+     "invalid": [
+      0
+     ],
      "unit": "°C",
      "label": "outside",
      "role": "outside.temp"

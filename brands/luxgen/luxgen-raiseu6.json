@@ -33,21 +33,43 @@
    "signals": {
     "wheel_key": {
      "start_byte": 0,
-     "label": "wheel key"
+     "label": "wheel key",
+     "values": {
+      "1": "volume +",
+      "2": "volume -",
+      "3": "previous",
+      "4": "next",
+      "5": "mute",
+      "6": "mode",
+      "7": "answer",
+      "8": "hang up",
+      "9": "voice"
+     }
     }
    }
   }
  },
  "wheel_keys": {
   "cmd": "0x20",
-  "code_byte": 0
+  "code_byte": 0,
+  "names": {
+   "1": "volume +",
+   "2": "volume -",
+   "3": "previous",
+   "4": "next",
+   "5": "mute",
+   "6": "mode",
+   "7": "answer",
+   "8": "hang up",
+   "9": "voice"
+  }
  },
  "examples": [
   {
    "cmd": "0x20",
-   "data": "12",
+   "data": "01",
    "expect": {
-    "wheel_key": 18.0
+    "wheel_key": "volume +"
    }
   }
  ]

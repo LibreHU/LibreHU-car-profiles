@@ -28,21 +28,21 @@
   "0x24": {
    "name": "Message 0x24",
    "signals": {
+    "gear_reverse": {
+     "start_byte": 1,
+     "bits": {
+      "back car state": {
+       "bit": 1,
+       "role": "gear.reverse"
+      }
+     }
+    },
     "door_hood": {
      "start_byte": 0,
      "bits": {
       "front box door": {
        "bit": 0,
        "role": "door.hood"
-      }
-     }
-    },
-    "door_trunk": {
-     "start_byte": 0,
-     "bits": {
-      "tail box door": {
-       "bit": 3,
-       "role": "door.trunk"
       }
      }
     },
@@ -55,21 +55,21 @@
       }
      }
     },
-    "door_rear_right": {
-     "start_byte": 0,
-     "bits": {
-      "right back door": {
-       "bit": 5,
-       "role": "door.rear_right"
-      }
-     }
-    },
     "door_front_left": {
      "start_byte": 0,
      "bits": {
       "left front door": {
        "bit": 6,
        "role": "door.front_left"
+      }
+     }
+    },
+    "door_rear_right": {
+     "start_byte": 0,
+     "bits": {
+      "right back door": {
+       "bit": 5,
+       "role": "door.rear_right"
       }
      }
     },
@@ -82,12 +82,12 @@
       }
      }
     },
-    "gear_reverse": {
-     "start_byte": 1,
+    "door_trunk": {
+     "start_byte": 0,
      "bits": {
-      "back car state": {
-       "bit": 1,
-       "role": "gear.reverse"
+      "tail box door": {
+       "bit": 3,
+       "role": "door.trunk"
       }
      }
     }
@@ -96,48 +96,6 @@
   "0x28": {
    "name": "Message 0x28",
    "signals": {
-    "hvac_defrost_rear": {
-     "start_byte": 0,
-     "bits": {
-      "rear defrost on off": {
-       "bit": 0,
-       "role": "hvac.defrost_rear"
-      }
-     }
-    },
-    "hvac_defrost_front": {
-     "start_byte": 0,
-     "bits": {
-      "front defrost on off": {
-       "bit": 1,
-       "role": "hvac.defrost_front"
-      }
-     }
-    },
-    "sync_on_off": {
-     "start_byte": 0,
-     "bits": {
-      "sync on off": 3
-     }
-    },
-    "hvac_auto": {
-     "start_byte": 0,
-     "bits": {
-      "auto light1": {
-       "bit": 3,
-       "role": "hvac.auto"
-      }
-     }
-    },
-    "hvac_recirculation": {
-     "start_byte": 0,
-     "bits": {
-      "air recirc on off": {
-       "bit": 5,
-       "role": "hvac.recirculation"
-      }
-     }
-    },
     "hvac_ac": {
      "start_byte": 0,
      "bits": {
@@ -155,6 +113,51 @@
        "role": "hvac.power"
       }
      }
+    },
+    "hvac_recirculation": {
+     "start_byte": 0,
+     "bits": {
+      "air recirc on off": {
+       "bit": 5,
+       "role": "hvac.recirculation"
+      }
+     }
+    },
+    "hvac_auto": {
+     "start_byte": 0,
+     "bits": {
+      "auto light1": {
+       "bit": 3,
+       "role": "hvac.auto"
+      }
+     }
+    },
+    "hvac_defrost_front": {
+     "start_byte": 0,
+     "bits": {
+      "front defrost on off": {
+       "bit": 1,
+       "role": "hvac.defrost_front"
+      }
+     }
+    },
+    "hvac_temp_left": {
+     "start_byte": 2,
+     "factor": 0.5,
+     "min_value": 14,
+     "max_value": 33,
+     "role": "hvac.temp_left",
+     "unit": "°C",
+     "label": "front left temp"
+    },
+    "hvac_temp_right": {
+     "start_byte": 1,
+     "factor": 0.5,
+     "min_value": 14,
+     "max_value": 33,
+     "role": "hvac.temp_right",
+     "unit": "°C",
+     "label": "front right temp"
     },
     "hvac_fan": {
      "start_byte": 1,
@@ -176,24 +179,39 @@
       "7": "7"
      },
      "label": "front wind mode"
+    },
+    "hvac_defrost_rear": {
+     "start_byte": 0,
+     "bits": {
+      "rear defrost on off": {
+       "bit": 0,
+       "role": "hvac.defrost_rear"
+      }
+     }
+    },
+    "sync_on_off": {
+     "start_byte": 0,
+     "bits": {
+      "sync on off": 3
+     }
     }
    }
   },
   "0x35": {
    "name": "Message 0x35",
    "signals": {
+    "vehicle_speed": {
+     "start_byte": 2,
+     "role": "vehicle.speed",
+     "unit": "km/h",
+     "label": "current speed"
+    },
     "engine_rpm": {
      "start_byte": 0,
      "size": 2,
      "role": "engine.rpm",
      "unit": "rpm",
      "label": "rotationl speed"
-    },
-    "vehicle_speed": {
-     "start_byte": 2,
-     "role": "vehicle.speed",
-     "unit": "km/h",
-     "label": "current speed"
     }
    }
   },
@@ -232,23 +250,23 @@
  "examples": [
   {
    "cmd": "0x24",
-   "data": "01",
+   "data": "00 02",
    "expect": {
-    "front box door": true
+    "back car state": true
    }
   },
   {
    "cmd": "0x28",
-   "data": "01",
+   "data": "40",
    "expect": {
-    "rear defrost on off": true
+    "ac on off": true
    }
   },
   {
    "cmd": "0x35",
-   "data": "01 23",
+   "data": "00 00 12",
    "expect": {
-    "engine_rpm": 291.0
+    "vehicle_speed": 18.0
    }
   },
   {
@@ -256,6 +274,13 @@
    "data": "01",
    "expect": {
     "wheel_key": "volume +"
+   }
+  },
+  {
+   "cmd": "0x28",
+   "data": "00 00 2F",
+   "expect": {
+    "hvac_temp_left": 23.5
    }
   }
  ]

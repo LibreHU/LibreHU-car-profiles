@@ -28,22 +28,6 @@
   "0x10": {
    "name": "Message 0x10",
    "signals": {
-    "hvac_fan": {
-     "start_byte": 2,
-     "start_bit": 0,
-     "bit_length": 4,
-     "role": "hvac.fan",
-     "label": "front wind level"
-    },
-    "hvac_dual": {
-     "start_byte": 2,
-     "bits": {
-      "dual on off": {
-       "bit": 5,
-       "role": "hvac.dual"
-      }
-     }
-    },
     "hvac_ac": {
      "start_byte": 1,
      "bits": {
@@ -53,10 +37,13 @@
       }
      }
     },
-    "eco_on_off": {
+    "hvac_recirculation": {
      "start_byte": 1,
      "bits": {
-      "eco on off": 1
+      "air recirc on off": {
+       "bit": 7,
+       "role": "hvac.recirculation"
+      }
      }
     },
     "hvac_auto": {
@@ -67,6 +54,45 @@
        "role": "hvac.auto"
       }
      }
+    },
+    "hvac_dual": {
+     "start_byte": 2,
+     "bits": {
+      "dual on off": {
+       "bit": 5,
+       "role": "hvac.dual"
+      }
+     }
+    },
+    "eco_on_off": {
+     "start_byte": 1,
+     "bits": {
+      "eco on off": 1
+     }
+    },
+    "hvac_defrost_front": {
+     "start_byte": 1,
+     "bits": {
+      "front defrost on off": {
+       "bit": 6,
+       "role": "hvac.defrost_front"
+      }
+     }
+    },
+    "hvac_temp_right": {
+     "start_byte": 5,
+     "min_value": 16,
+     "max_value": 32,
+     "role": "hvac.temp_right",
+     "unit": "°C",
+     "label": "front right temp"
+    },
+    "hvac_fan": {
+     "start_byte": 2,
+     "start_bit": 0,
+     "bit_length": 4,
+     "role": "hvac.fan",
+     "label": "front wind level"
     },
     "front_wind_mode": {
      "start_byte": 1,
@@ -83,47 +109,6 @@
        "role": "hvac.defrost_rear"
       }
      }
-    },
-    "hvac_defrost_front": {
-     "start_byte": 1,
-     "bits": {
-      "front defrost on off": {
-       "bit": 6,
-       "role": "hvac.defrost_front"
-      }
-     }
-    },
-    "hvac_recirculation": {
-     "start_byte": 1,
-     "bits": {
-      "air recirc on off": {
-       "bit": 7,
-       "role": "hvac.recirculation"
-      }
-     }
-    }
-   }
-  },
-  "0x32": {
-   "name": "Message 0x32",
-   "signals": {
-    "rear_right_mid_distance": {
-     "start_byte": 1,
-     "size": 4,
-     "endian": "little",
-     "factor": 0.0,
-     "offset": 0.1095,
-     "signed": true,
-     "label": "rear right mid distance"
-    },
-    "rear_left_mid_distance": {
-     "start_byte": 1,
-     "size": 3,
-     "endian": "little",
-     "factor": 0.0,
-     "offset": 0.7472,
-     "signed": true,
-     "label": "rear left mid distance"
     }
    }
   }
@@ -158,16 +143,16 @@
  "examples": [
   {
    "cmd": "0x10",
-   "data": "00 00 01",
+   "data": "00 01",
    "expect": {
-    "hvac_fan": 1.0
+    "ac on off": true
    }
   },
   {
-   "cmd": "0x32",
-   "data": "00 23 01 00 00",
+   "cmd": "0x10",
+   "data": "00 00 00 00 00 18",
    "expect": {
-    "rear_right_mid_distance": 0.11
+    "hvac_temp_right": 24
    }
   }
  ]

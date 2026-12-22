@@ -55,47 +55,12 @@
   "0x73": {
    "name": "Message 0x73",
    "signals": {
-    "outside_temp": {
-     "start_byte": 6,
-     "factor": 0.5,
-     "offset": -40.0,
-     "role": "outside.temp",
-     "unit": "°C",
-     "label": "outside temp"
-    },
-    "seatbelt_driver": {
-     "start_byte": 7,
-     "bits": {
-      "left safety belt": {
-       "bit": 1,
-       "role": "seatbelt.driver"
-      }
-     }
-    },
     "door_hood": {
      "start_byte": 7,
      "bits": {
       "front box door": {
        "bit": 2,
        "role": "door.hood"
-      }
-     }
-    },
-    "door_trunk": {
-     "start_byte": 7,
-     "bits": {
-      "tail box door": {
-       "bit": 3,
-       "role": "door.trunk"
-      }
-     }
-    },
-    "door_rear_right": {
-     "start_byte": 7,
-     "bits": {
-      "right back door": {
-       "bit": 4,
-       "role": "door.rear_right"
       }
      }
     },
@@ -117,6 +82,24 @@
       }
      }
     },
+    "seatbelt_driver": {
+     "start_byte": 7,
+     "bits": {
+      "left safety belt": {
+       "bit": 1,
+       "role": "seatbelt.driver"
+      }
+     }
+    },
+    "door_rear_right": {
+     "start_byte": 7,
+     "bits": {
+      "right back door": {
+       "bit": 4,
+       "role": "door.rear_right"
+      }
+     }
+    },
     "door_front_right": {
      "start_byte": 7,
      "bits": {
@@ -125,6 +108,28 @@
        "role": "door.front_right"
       }
      }
+    },
+    "door_trunk": {
+     "start_byte": 7,
+     "bits": {
+      "tail box door": {
+       "bit": 3,
+       "role": "door.trunk"
+      }
+     }
+    },
+    "outside_temp": {
+     "start_byte": 6,
+     "factor": 0.5,
+     "offset": -40.0,
+     "min_value": -50,
+     "max_value": 70,
+     "invalid": [
+      0
+     ],
+     "role": "outside.temp",
+     "unit": "°C",
+     "label": "outside temp"
     }
    }
   },
@@ -138,19 +143,14 @@
       "1": "volume +",
       "2": "volume -",
       "3": "mute",
-      "4": "",
       "5": "answer",
       "6": "hang up",
-      "7": "",
       "8": "previous",
       "9": "next",
       "10": "mode",
-      "11": "",
       "15": "bluetooth",
       "16": "back",
-      "17": "",
-      "23": "navigation",
-      "24": ""
+      "23": "navigation"
      }
     }
    }
@@ -163,27 +163,22 @@
    "1": "volume +",
    "2": "volume -",
    "3": "mute",
-   "4": "",
    "5": "answer",
    "6": "hang up",
-   "7": "",
    "8": "previous",
    "9": "next",
    "10": "mode",
-   "11": "",
    "15": "bluetooth",
    "16": "back",
-   "17": "",
-   "23": "navigation",
-   "24": ""
+   "23": "navigation"
   }
  },
  "examples": [
   {
    "cmd": "0x73",
-   "data": "00 00 00 00 00 00 12",
+   "data": "00 00 00 00 00 00 00 04",
    "expect": {
-    "outside_temp": -31.0
+    "front box door": true
    }
   },
   {

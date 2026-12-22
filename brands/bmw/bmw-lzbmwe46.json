@@ -46,66 +46,21 @@
   "0x24": {
    "name": "Message 0x24",
    "signals": {
-    "door_hood": {
-     "start_byte": 0,
-     "bits": {
-      "front box door": {
-       "bit": 2,
-       "role": "door.hood"
-      }
-     }
-    },
-    "door_trunk": {
-     "start_byte": 0,
-     "bits": {
-      "tail box door": {
-       "bit": 3,
-       "role": "door.trunk"
-      }
-     }
-    },
-    "door_rear_left": {
-     "start_byte": 0,
-     "bits": {
-      "left back door": {
-       "bit": 4,
-       "role": "door.rear_left"
-      }
-     }
-    },
-    "door_rear_right": {
-     "start_byte": 0,
-     "bits": {
-      "right back door": {
-       "bit": 5,
-       "role": "door.rear_right"
-      }
-     }
-    },
-    "door_front_left": {
-     "start_byte": 0,
-     "bits": {
-      "left front door": {
-       "bit": 6,
-       "role": "door.front_left"
-      }
-     }
-    },
-    "door_front_right": {
-     "start_byte": 0,
-     "bits": {
-      "right front door": {
-       "bit": 7,
-       "role": "door.front_right"
-      }
-     }
-    },
     "gear_reverse": {
      "start_byte": 1,
      "bits": {
       "back car state": {
        "bit": 0,
        "role": "gear.reverse"
+      }
+     }
+    },
+    "door_hood": {
+     "start_byte": 0,
+     "bits": {
+      "front box door": {
+       "bit": 2,
+       "role": "door.hood"
       }
      }
     },
@@ -118,6 +73,24 @@
       }
      }
     },
+    "door_rear_left": {
+     "start_byte": 0,
+     "bits": {
+      "left back door": {
+       "bit": 4,
+       "role": "door.rear_left"
+      }
+     }
+    },
+    "door_front_left": {
+     "start_byte": 0,
+     "bits": {
+      "left front door": {
+       "bit": 6,
+       "role": "door.front_left"
+      }
+     }
+    },
     "turn_left": {
      "start_byte": 1,
      "bits": {
@@ -127,12 +100,39 @@
       }
      }
     },
+    "door_rear_right": {
+     "start_byte": 0,
+     "bits": {
+      "right back door": {
+       "bit": 5,
+       "role": "door.rear_right"
+      }
+     }
+    },
+    "door_front_right": {
+     "start_byte": 0,
+     "bits": {
+      "right front door": {
+       "bit": 7,
+       "role": "door.front_right"
+      }
+     }
+    },
     "turn_right": {
      "start_byte": 1,
      "bits": {
       "right turn light": {
        "bit": 5,
        "role": "turn.right"
+      }
+     }
+    },
+    "door_trunk": {
+     "start_byte": 0,
+     "bits": {
+      "tail box door": {
+       "bit": 3,
+       "role": "door.trunk"
       }
      }
     }
@@ -184,9 +184,9 @@
       "34": "navigation",
       "35": "band",
       "36": "play / pause",
-      "37": "src eq",
-      "38": "seek next",
-      "39": "seek pre"
+      "37": "EQ",
+      "38": "seek up",
+      "39": "seek down"
      }
     }
    }
@@ -210,17 +210,17 @@
    "34": "navigation",
    "35": "band",
    "36": "play / pause",
-   "37": "src eq",
-   "38": "seek next",
-   "39": "seek pre"
+   "37": "EQ",
+   "38": "seek up",
+   "39": "seek down"
   }
  },
  "examples": [
   {
    "cmd": "0x24",
-   "data": "04",
+   "data": "00 01",
    "expect": {
-    "front box door": true
+    "back car state": true
    }
   },
   {

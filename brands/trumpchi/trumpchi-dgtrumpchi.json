@@ -55,6 +55,24 @@
       }
      }
     },
+    "hvac_power": {
+     "start_byte": 2,
+     "bits": {
+      "air on off": {
+       "bit": 0,
+       "role": "hvac.power"
+      }
+     }
+    },
+    "hvac_recirculation": {
+     "start_byte": 1,
+     "bits": {
+      "air recirc on off": {
+       "bit": 7,
+       "role": "hvac.recirculation"
+      }
+     }
+    },
     "hvac_auto": {
      "start_byte": 1,
      "bits": {
@@ -63,6 +81,43 @@
        "role": "hvac.auto"
       }
      }
+    },
+    "hvac_dual": {
+     "start_byte": 2,
+     "bits": {
+      "dual on off": {
+       "bit": 6,
+       "role": "hvac.dual"
+      }
+     }
+    },
+    "hvac_defrost_front": {
+     "start_byte": 1,
+     "bits": {
+      "front defrost on off": {
+       "bit": 6,
+       "role": "hvac.defrost_front"
+      }
+     }
+    },
+    "front_left_temp_step": {
+     "start_byte": 0,
+     "min_value": 1,
+     "max_value": 7,
+     "label": "front left temp step"
+    },
+    "front_right_temp_step": {
+     "start_byte": 0,
+     "min_value": 1,
+     "max_value": 7,
+     "label": "front right temp step"
+    },
+    "hvac_fan": {
+     "start_byte": 2,
+     "start_bit": 0,
+     "bit_length": 4,
+     "role": "hvac.fan",
+     "label": "front wind level"
     },
     "front_wind_mode": {
      "start_byte": 1,
@@ -79,6 +134,12 @@
      },
      "label": "front wind mode"
     },
+    "max_acon_off": {
+     "start_byte": 2,
+     "bits": {
+      "max acon off": 7
+     }
+    },
     "hvac_defrost_rear": {
      "start_byte": 1,
      "bits": {
@@ -86,55 +147,6 @@
        "bit": 5,
        "role": "hvac.defrost_rear"
       }
-     }
-    },
-    "hvac_defrost_front": {
-     "start_byte": 1,
-     "bits": {
-      "front defrost on off": {
-       "bit": 6,
-       "role": "hvac.defrost_front"
-      }
-     }
-    },
-    "hvac_recirculation": {
-     "start_byte": 1,
-     "bits": {
-      "air recirc on off": {
-       "bit": 7,
-       "role": "hvac.recirculation"
-      }
-     }
-    },
-    "hvac_fan": {
-     "start_byte": 2,
-     "start_bit": 0,
-     "bit_length": 4,
-     "role": "hvac.fan",
-     "label": "front wind level"
-    },
-    "hvac_power": {
-     "start_byte": 2,
-     "bits": {
-      "air on off": {
-       "bit": 0,
-       "role": "hvac.power"
-      }
-     }
-    },
-    "hvac_dual": {
-     "start_byte": 2,
-     "bits": {
-      "dual on off": {
-       "bit": 6,
-       "role": "hvac.dual"
-      }
-     }
-    },
-    "max_acon_off": {
-     "start_byte": 2,
-     "bits": {
-      "max acon off": 7
      }
     }
    }
@@ -151,30 +163,12 @@
       }
      }
     },
-    "door_trunk": {
-     "start_byte": 0,
-     "bits": {
-      "tail box door": {
-       "bit": 3,
-       "role": "door.trunk"
-      }
-     }
-    },
     "door_rear_left": {
      "start_byte": 0,
      "bits": {
       "left back door": {
        "bit": 4,
        "role": "door.rear_left"
-      }
-     }
-    },
-    "door_rear_right": {
-     "start_byte": 0,
-     "bits": {
-      "right back door": {
-       "bit": 5,
-       "role": "door.rear_right"
       }
      }
     },
@@ -187,6 +181,15 @@
       }
      }
     },
+    "door_rear_right": {
+     "start_byte": 0,
+     "bits": {
+      "right back door": {
+       "bit": 5,
+       "role": "door.rear_right"
+      }
+     }
+    },
     "door_front_right": {
      "start_byte": 0,
      "bits": {
@@ -195,27 +198,15 @@
        "role": "door.front_right"
       }
      }
-    }
-   }
-  },
-  "0x32": {
-   "name": "Message 0x32",
-   "signals": {
-    "rear_left_distance": {
-     "start_byte": 0,
-     "size": 3,
-     "factor": -0.0,
-     "offset": 0.169,
-     "label": "rear left distance"
     },
-    "rear_left_mid_distance": {
+    "door_trunk": {
      "start_byte": 0,
-     "size": 4,
-     "endian": "little",
-     "factor": 0.0,
-     "offset": 0.7078,
-     "signed": true,
-     "label": "rear left mid distance"
+     "bits": {
+      "tail box door": {
+       "bit": 3,
+       "role": "door.trunk"
+      }
+     }
     }
    }
   },
@@ -224,14 +215,36 @@
    "signals": {
     "wheel_key": {
      "start_byte": 0,
-     "label": "wheel key"
+     "label": "wheel key",
+     "values": {
+      "17": "mode",
+      "18": "next",
+      "19": "previous",
+      "20": "volume +",
+      "21": "volume -",
+      "22": "mute",
+      "48": "answer",
+      "49": "hang up",
+      "50": "voice"
+     }
     }
    }
   }
  },
  "wheel_keys": {
   "cmd": "0x12",
-  "code_byte": 0
+  "code_byte": 0,
+  "names": {
+   "17": "mode",
+   "18": "next",
+   "19": "previous",
+   "20": "volume +",
+   "21": "volume -",
+   "22": "mute",
+   "48": "answer",
+   "49": "hang up",
+   "50": "voice"
+  }
  },
  "examples": [
   {
@@ -249,17 +262,17 @@
    }
   },
   {
-   "cmd": "0x32",
-   "data": "00 01 23",
+   "cmd": "0x12",
+   "data": "11",
    "expect": {
-    "rear_left_distance": 0.17
+    "wheel_key": "mode"
    }
   },
   {
-   "cmd": "0x12",
-   "data": "12",
+   "cmd": "0x10",
+   "data": "04",
    "expect": {
-    "wheel_key": 18.0
+    "front_left_temp_step": 4
    }
   }
  ]

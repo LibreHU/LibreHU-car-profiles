@@ -301,6 +301,11 @@
      "start_byte": 6,
      "factor": 0.5,
      "offset": -40,
+     "min_value": -50,
+     "max_value": 70,
+     "invalid": [
+      0
+     ],
      "unit": "°C",
      "label": "outside temperature (0 = none)",
      "role": "outside.temp"

@@ -69,12 +69,12 @@
   "0x24": {
    "name": "Message 0x24",
    "signals": {
-    "gear_reverse": {
+    "lights_parking": {
      "start_byte": 1,
      "bits": {
-      "rev": {
-       "bit": 0,
-       "role": "gear.reverse"
+      "illlight": {
+       "bit": 2,
+       "role": "lights.parking"
       }
      }
     },
@@ -87,12 +87,12 @@
       }
      }
     },
-    "lights_parking": {
+    "gear_reverse": {
      "start_byte": 1,
      "bits": {
-      "illlight": {
-       "bit": 2,
-       "role": "lights.parking"
+      "rev": {
+       "bit": 0,
+       "role": "gear.reverse"
       }
      }
     }
@@ -118,14 +118,100 @@
    "signals": {
     "wheel_key": {
      "start_byte": 0,
-     "label": "wheel key"
+     "label": "wheel key",
+     "values": {
+      "1": "volume +",
+      "2": "volume -",
+      "7": "mode",
+      "9": "answer",
+      "18": "play / pause",
+      "19": "previous",
+      "20": "next",
+      "24": "voice",
+      "32": "0",
+      "33": "1",
+      "34": "2",
+      "35": "3",
+      "36": "4",
+      "37": "5",
+      "38": "6",
+      "39": "7",
+      "40": "8",
+      "41": "9",
+      "49": "settings",
+      "50": "navigation",
+      "51": "navigation",
+      "52": "navigation",
+      "53": "info",
+      "54": "answer",
+      "55": "climate",
+      "56": "eject",
+      "57": "radio",
+      "58": "music",
+      "59": "mute",
+      "61": "seek down",
+      "62": "repeat",
+      "63": "home",
+      "64": "EQ",
+      "65": "volume -",
+      "66": "volume +",
+      "67": "previous",
+      "68": "next",
+      "69": "back",
+      "70": "home",
+      "71": "mode",
+      "72": "play / pause"
+     }
     }
    }
   }
  },
  "wheel_keys": {
   "cmd": "0x20",
-  "code_byte": 0
+  "code_byte": 0,
+  "names": {
+   "1": "volume +",
+   "2": "volume -",
+   "7": "mode",
+   "9": "answer",
+   "18": "play / pause",
+   "19": "previous",
+   "20": "next",
+   "24": "voice",
+   "32": "0",
+   "33": "1",
+   "34": "2",
+   "35": "3",
+   "36": "4",
+   "37": "5",
+   "38": "6",
+   "39": "7",
+   "40": "8",
+   "41": "9",
+   "49": "settings",
+   "50": "navigation",
+   "51": "navigation",
+   "52": "navigation",
+   "53": "info",
+   "54": "answer",
+   "55": "climate",
+   "56": "eject",
+   "57": "radio",
+   "58": "music",
+   "59": "mute",
+   "61": "seek down",
+   "62": "repeat",
+   "63": "home",
+   "64": "EQ",
+   "65": "volume -",
+   "66": "volume +",
+   "67": "previous",
+   "68": "next",
+   "69": "back",
+   "70": "home",
+   "71": "mode",
+   "72": "play / pause"
+  }
  },
  "examples": [
   {
@@ -137,9 +223,9 @@
   },
   {
    "cmd": "0x24",
-   "data": "00 01",
+   "data": "00 04",
    "expect": {
-    "rev": true
+    "illlight": true
    }
   },
   {
@@ -151,9 +237,9 @@
   },
   {
    "cmd": "0x20",
-   "data": "12",
+   "data": "01",
    "expect": {
-    "wheel_key": 18.0
+    "wheel_key": "volume +"
    }
   }
  ]

@@ -32,12 +32,21 @@
       }
      }
     },
-    "door_trunk": {
+    "door_rear_left": {
      "start_byte": 2,
      "bits": {
-      "tail box door": {
-       "bit": 3,
-       "role": "door.trunk"
+      "left back door": {
+       "bit": 5,
+       "role": "door.rear_left"
+      }
+     }
+    },
+    "door_front_left": {
+     "start_byte": 2,
+     "bits": {
+      "left front door": {
+       "bit": 7,
+       "role": "door.front_left"
       }
      }
     },
@@ -50,15 +59,6 @@
       }
      }
     },
-    "door_rear_left": {
-     "start_byte": 2,
-     "bits": {
-      "left back door": {
-       "bit": 5,
-       "role": "door.rear_left"
-      }
-     }
-    },
     "door_front_right": {
      "start_byte": 2,
      "bits": {
@@ -68,12 +68,12 @@
       }
      }
     },
-    "door_front_left": {
+    "door_trunk": {
      "start_byte": 2,
      "bits": {
-      "left front door": {
-       "bit": 7,
-       "role": "door.front_left"
+      "tail box door": {
+       "bit": 3,
+       "role": "door.trunk"
       }
      }
     }
@@ -103,14 +103,11 @@
      "values": {
       "1": "volume +",
       "2": "volume -",
-      "3": "",
       "5": "answer",
-      "7": "",
       "8": "next",
       "9": "previous",
       "10": "mode",
-      "11": "voice",
-      "12": ""
+      "11": "voice"
      }
     }
    }
@@ -122,14 +119,11 @@
   "names": {
    "1": "volume +",
    "2": "volume -",
-   "3": "",
    "5": "answer",
-   "7": "",
    "8": "next",
    "9": "previous",
    "10": "mode",
-   "11": "voice",
-   "12": ""
+   "11": "voice"
   }
  },
  "examples": [

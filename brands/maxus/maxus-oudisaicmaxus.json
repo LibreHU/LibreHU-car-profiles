@@ -30,21 +30,69 @@
    "signals": {
     "wheel_key": {
      "start_byte": 0,
-     "label": "wheel key"
+     "label": "wheel key",
+     "values": {
+      "1": "volume +",
+      "2": "volume -",
+      "3": "previous",
+      "4": "next",
+      "16": "home",
+      "17": "back",
+      "18": "music",
+      "19": "mute",
+      "20": "previous",
+      "21": "next",
+      "22": "radio",
+      "23": "power",
+      "24": "navigation",
+      "25": "music",
+      "26": "answer",
+      "27": "settings",
+      "28": "EQ",
+      "29": "AUX",
+      "30": "volume +",
+      "31": "volume -",
+      "34": "next",
+      "35": "previous"
+     }
     }
    }
   }
  },
  "wheel_keys": {
   "cmd": "0x21",
-  "code_byte": 0
+  "code_byte": 0,
+  "names": {
+   "1": "volume +",
+   "2": "volume -",
+   "3": "previous",
+   "4": "next",
+   "16": "home",
+   "17": "back",
+   "18": "music",
+   "19": "mute",
+   "20": "previous",
+   "21": "next",
+   "22": "radio",
+   "23": "power",
+   "24": "navigation",
+   "25": "music",
+   "26": "answer",
+   "27": "settings",
+   "28": "EQ",
+   "29": "AUX",
+   "30": "volume +",
+   "31": "volume -",
+   "34": "next",
+   "35": "previous"
+  }
  },
  "examples": [
   {
    "cmd": "0x21",
-   "data": "12",
+   "data": "01",
    "expect": {
-    "wheel_key": 18.0
+    "wheel_key": "volume +"
    }
   }
  ]

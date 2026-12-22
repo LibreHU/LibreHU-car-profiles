@@ -53,12 +53,12 @@
       }
      }
     },
-    "door_trunk": {
-     "start_byte": 0,
+    "lights_parking": {
+     "start_byte": 1,
      "bits": {
-      "tail box door": {
-       "bit": 3,
-       "role": "door.trunk"
+      "illlight": {
+       "bit": 2,
+       "role": "lights.parking"
       }
      }
     },
@@ -71,39 +71,12 @@
       }
      }
     },
-    "door_rear_right": {
-     "start_byte": 0,
-     "bits": {
-      "right back door": {
-       "bit": 5,
-       "role": "door.rear_right"
-      }
-     }
-    },
     "door_front_left": {
      "start_byte": 0,
      "bits": {
       "left front door": {
        "bit": 6,
        "role": "door.front_left"
-      }
-     }
-    },
-    "door_front_right": {
-     "start_byte": 0,
-     "bits": {
-      "right front door": {
-       "bit": 7,
-       "role": "door.front_right"
-      }
-     }
-    },
-    "gear_reverse": {
-     "start_byte": 1,
-     "bits": {
-      "rev": {
-       "bit": 0,
-       "role": "gear.reverse"
       }
      }
     },
@@ -116,12 +89,39 @@
       }
      }
     },
-    "lights_parking": {
+    "gear_reverse": {
      "start_byte": 1,
      "bits": {
-      "illlight": {
-       "bit": 2,
-       "role": "lights.parking"
+      "rev": {
+       "bit": 0,
+       "role": "gear.reverse"
+      }
+     }
+    },
+    "door_rear_right": {
+     "start_byte": 0,
+     "bits": {
+      "right back door": {
+       "bit": 5,
+       "role": "door.rear_right"
+      }
+     }
+    },
+    "door_front_right": {
+     "start_byte": 0,
+     "bits": {
+      "right front door": {
+       "bit": 7,
+       "role": "door.front_right"
+      }
+     }
+    },
+    "door_trunk": {
+     "start_byte": 0,
+     "bits": {
+      "tail box door": {
+       "bit": 3,
+       "role": "door.trunk"
       }
      }
     }
@@ -157,8 +157,8 @@
       "8": "voice",
       "9": "answer",
       "10": "hang up",
-      "32": "src eq",
-      "33": "src set",
+      "32": "EQ",
+      "33": "settings",
       "34": "home",
       "35": "back",
       "36": "navigation",
@@ -168,8 +168,8 @@
       "40": "volume +",
       "41": "volume -",
       "42": "mute",
-      "43": "radio step next",
-      "44": "radio step pre",
+      "43": "tune up",
+      "44": "tune down",
       "45": "volume +",
       "46": "volume -"
      }
@@ -189,8 +189,8 @@
    "8": "voice",
    "9": "answer",
    "10": "hang up",
-   "32": "src eq",
-   "33": "src set",
+   "32": "EQ",
+   "33": "settings",
    "34": "home",
    "35": "back",
    "36": "navigation",
@@ -200,8 +200,8 @@
    "40": "volume +",
    "41": "volume -",
    "42": "mute",
-   "43": "radio step next",
-   "44": "radio step pre",
+   "43": "tune up",
+   "44": "tune down",
    "45": "volume +",
    "46": "volume -"
   }

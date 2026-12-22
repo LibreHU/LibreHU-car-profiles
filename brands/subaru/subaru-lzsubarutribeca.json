@@ -34,30 +34,12 @@
   "0x24": {
    "name": "Message 0x24",
    "signals": {
-    "door_trunk": {
-     "start_byte": 0,
-     "bits": {
-      "tail box door": {
-       "bit": 3,
-       "role": "door.trunk"
-      }
-     }
-    },
     "door_rear_left": {
      "start_byte": 0,
      "bits": {
       "left back door": {
        "bit": 4,
        "role": "door.rear_left"
-      }
-     }
-    },
-    "door_rear_right": {
-     "start_byte": 0,
-     "bits": {
-      "right back door": {
-       "bit": 5,
-       "role": "door.rear_right"
       }
      }
     },
@@ -70,6 +52,15 @@
       }
      }
     },
+    "door_rear_right": {
+     "start_byte": 0,
+     "bits": {
+      "right back door": {
+       "bit": 5,
+       "role": "door.rear_right"
+      }
+     }
+    },
     "door_front_right": {
      "start_byte": 0,
      "bits": {
@@ -78,39 +69,21 @@
        "role": "door.front_right"
       }
      }
+    },
+    "door_trunk": {
+     "start_byte": 0,
+     "bits": {
+      "tail box door": {
+       "bit": 3,
+       "role": "door.trunk"
+      }
+     }
     }
    }
   },
   "0x28": {
    "name": "Message 0x28",
    "signals": {
-    "hvac_dual": {
-     "start_byte": 0,
-     "bits": {
-      "dual on off": {
-       "bit": 1,
-       "role": "hvac.dual"
-      }
-     }
-    },
-    "hvac_auto": {
-     "start_byte": 0,
-     "bits": {
-      "auto light1": {
-       "bit": 3,
-       "role": "hvac.auto"
-      }
-     }
-    },
-    "hvac_recirculation": {
-     "start_byte": 0,
-     "bits": {
-      "air recirc on off": {
-       "bit": 5,
-       "role": "hvac.recirculation"
-      }
-     }
-    },
     "hvac_ac": {
      "start_byte": 0,
      "bits": {
@@ -128,6 +101,51 @@
        "role": "hvac.power"
       }
      }
+    },
+    "hvac_recirculation": {
+     "start_byte": 0,
+     "bits": {
+      "air recirc on off": {
+       "bit": 5,
+       "role": "hvac.recirculation"
+      }
+     }
+    },
+    "hvac_auto": {
+     "start_byte": 0,
+     "bits": {
+      "auto light1": {
+       "bit": 3,
+       "role": "hvac.auto"
+      }
+     }
+    },
+    "hvac_dual": {
+     "start_byte": 0,
+     "bits": {
+      "dual on off": {
+       "bit": 1,
+       "role": "hvac.dual"
+      }
+     }
+    },
+    "hvac_temp_left": {
+     "start_byte": 2,
+     "factor": 0.5,
+     "min_value": 14,
+     "max_value": 33,
+     "role": "hvac.temp_left",
+     "unit": "°C",
+     "label": "front left temp"
+    },
+    "hvac_temp_right": {
+     "start_byte": 3,
+     "factor": 0.5,
+     "min_value": 14,
+     "max_value": 33,
+     "role": "hvac.temp_right",
+     "unit": "°C",
+     "label": "front right temp"
     },
     "hvac_fan": {
      "start_byte": 1,
@@ -197,16 +215,16 @@
  "examples": [
   {
    "cmd": "0x24",
-   "data": "08",
+   "data": "10",
    "expect": {
-    "tail box door": true
+    "left back door": true
    }
   },
   {
    "cmd": "0x28",
-   "data": "02",
+   "data": "40",
    "expect": {
-    "dual on off": true
+    "ac on off": true
    }
   },
   {
@@ -214,6 +232,13 @@
    "data": "01",
    "expect": {
     "wheel_key": "volume +"
+   }
+  },
+  {
+   "cmd": "0x28",
+   "data": "00 00 2C",
+   "expect": {
+    "hvac_temp_left": 22
    }
   }
  ]

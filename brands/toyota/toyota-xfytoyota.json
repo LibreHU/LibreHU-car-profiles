@@ -31,9 +31,70 @@
   "0x55": {
    "name": "Message 0x55",
    "signals": {
+    "hvac_ac": {
+     "start_byte": 4,
+     "bits": {
+      "ac on off": {
+       "bit": 1,
+       "role": "hvac.ac"
+      }
+     }
+    },
+    "hvac_power": {
+     "start_byte": 2,
+     "bits": {
+      "air on off": {
+       "bit": 0,
+       "role": "hvac.power"
+      }
+     }
+    },
+    "hvac_recirculation": {
+     "start_byte": 4,
+     "bits": {
+      "air recirc on off": {
+       "bit": 3,
+       "role": "hvac.recirculation"
+      }
+     }
+    },
+    "hvac_auto": {
+     "start_byte": 4,
+     "bits": {
+      "auto light1": {
+       "bit": 0,
+       "role": "hvac.auto"
+      }
+     }
+    },
+    "hvac_dual": {
+     "start_byte": 4,
+     "bits": {
+      "dual on off": {
+       "bit": 2,
+       "role": "hvac.dual"
+      }
+     }
+    },
+    "hvac_seat_heat_left": {
+     "start_byte": 3,
+     "start_bit": 0,
+     "bit_length": 2,
+     "role": "hvac.seat_heat_left",
+     "label": "fl seat warmer level"
+    },
+    "hvac_seat_heat_right": {
+     "start_byte": 3,
+     "start_bit": 4,
+     "bit_length": 2,
+     "role": "hvac.seat_heat_right",
+     "label": "fr seat warmer level"
+    },
     "hvac_temp_left": {
      "start_byte": 0,
      "factor": 0.5,
+     "min_value": 14,
+     "max_value": 33,
      "role": "hvac.temp_left",
      "unit": "°C",
      "label": "front left temp"
@@ -41,6 +102,8 @@
     "hvac_temp_right": {
      "start_byte": 1,
      "factor": 0.5,
+     "min_value": 14,
+     "max_value": 33,
      "role": "hvac.temp_right",
      "unit": "°C",
      "label": "front right temp"
@@ -51,15 +114,6 @@
      "bit_length": 3,
      "role": "hvac.fan",
      "label": "front wind level"
-    },
-    "hvac_power": {
-     "start_byte": 2,
-     "bits": {
-      "air on off": {
-       "bit": 0,
-       "role": "hvac.power"
-      }
-     }
     },
     "front_wind_mode": {
      "start_byte": 2,
@@ -83,35 +137,44 @@
      },
      "label": "front wind mode"
     },
-    "hvac_seat_heat_left": {
-     "start_byte": 3,
-     "start_bit": 0,
-     "bit_length": 2,
-     "role": "hvac.seat_heat_left",
-     "label": "fl seat warmer level"
+    "max_defrost_on_off": {
+     "start_byte": 4,
+     "bits": {
+      "max defrost on off": 7
+     }
     },
-    "hvac_seat_heat_right": {
-     "start_byte": 3,
-     "start_bit": 4,
-     "bit_length": 2,
-     "role": "hvac.seat_heat_right",
-     "label": "fr seat warmer level"
+    "outside_temp": {
+     "start_byte": 5,
+     "offset": -40.0,
+     "min_value": -50,
+     "max_value": 70,
+     "invalid": [
+      0
+     ],
+     "role": "outside.temp",
+     "unit": "°C",
+     "label": "outside temp"
     },
+    "hvac_defrost_rear": {
+     "start_byte": 4,
+     "bits": {
+      "rear defrost on off": {
+       "bit": 6,
+       "role": "hvac.defrost_rear"
+      }
+     }
+    }
+   }
+  },
+  "0x56": {
+   "name": "Message 0x56",
+   "signals": {
     "hvac_auto": {
      "start_byte": 4,
      "bits": {
       "auto light1": {
        "bit": 0,
        "role": "hvac.auto"
-      }
-     }
-    },
-    "hvac_ac": {
-     "start_byte": 4,
-     "bits": {
-      "ac on off": {
-       "bit": 1,
-       "role": "hvac.ac"
       }
      }
     },
@@ -124,43 +187,6 @@
       }
      }
     },
-    "hvac_recirculation": {
-     "start_byte": 4,
-     "bits": {
-      "air recirc on off": {
-       "bit": 3,
-       "role": "hvac.recirculation"
-      }
-     }
-    },
-    "hvac_defrost_rear": {
-     "start_byte": 4,
-     "bits": {
-      "rear defrost on off": {
-       "bit": 6,
-       "role": "hvac.defrost_rear"
-      }
-     }
-    },
-    "max_defrost_on_off": {
-     "start_byte": 4,
-     "bits": {
-      "max defrost on off": 7
-     }
-    },
-    "outside_temp": {
-     "start_byte": 5,
-     "offset": -40.0,
-     "signed": true,
-     "role": "outside.temp",
-     "unit": "°C",
-     "label": "outside temp"
-    }
-   }
-  },
-  "0x56": {
-   "name": "Message 0x56",
-   "signals": {
     "rear_temp": {
      "start_byte": 0,
      "factor": 0.5,
@@ -186,24 +212,6 @@
       "7": "4"
      },
      "label": "rear wind mode"
-    },
-    "hvac_auto": {
-     "start_byte": 4,
-     "bits": {
-      "auto light1": {
-       "bit": 0,
-       "role": "hvac.auto"
-      }
-     }
-    },
-    "hvac_dual": {
-     "start_byte": 4,
-     "bits": {
-      "dual on off": {
-       "bit": 2,
-       "role": "hvac.dual"
-      }
-     }
     }
    }
   }
@@ -211,16 +219,23 @@
  "examples": [
   {
    "cmd": "0x55",
-   "data": "12",
+   "data": "00 00 00 00 02",
    "expect": {
-    "hvac_temp_left": 9.0
+    "ac on off": true
    }
   },
   {
    "cmd": "0x56",
-   "data": "12",
+   "data": "00 00 00 00 01",
    "expect": {
-    "rear_temp": 9.0
+    "auto light1": true
+   }
+  },
+  {
+   "cmd": "0x55",
+   "data": "30",
+   "expect": {
+    "hvac_temp_left": 24
    }
   }
  ]

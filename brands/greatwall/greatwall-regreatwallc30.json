@@ -28,12 +28,12 @@
   "0x23": {
    "name": "Message 0x23",
    "signals": {
-    "hvac_defrost_rear": {
+    "hvac_ac": {
      "start_byte": 0,
      "bits": {
-      "rear defrost on off": {
-       "bit": 1,
-       "role": "hvac.defrost_rear"
+      "ac on off": {
+       "bit": 6,
+       "role": "hvac.ac"
       }
      }
     },
@@ -46,14 +46,21 @@
       }
      }
     },
-    "hvac_ac": {
-     "start_byte": 0,
-     "bits": {
-      "ac on off": {
-       "bit": 6,
-       "role": "hvac.ac"
-      }
-     }
+    "hvac_temp_left": {
+     "start_byte": 3,
+     "min_value": 14,
+     "max_value": 33,
+     "role": "hvac.temp_left",
+     "unit": "°C",
+     "label": "front left temp"
+    },
+    "hvac_temp_right": {
+     "start_byte": 3,
+     "min_value": 14,
+     "max_value": 33,
+     "role": "hvac.temp_right",
+     "unit": "°C",
+     "label": "front right temp"
     },
     "hvac_fan": {
      "start_byte": 2,
@@ -61,19 +68,14 @@
      "role": "hvac.fan",
      "label": "front wind level"
     },
-    "hvac_temp_right": {
-     "start_byte": 3,
-     "signed": true,
-     "role": "hvac.temp_right",
-     "unit": "°C",
-     "label": "front right temp"
-    },
-    "hvac_temp_left": {
-     "start_byte": 3,
-     "signed": true,
-     "role": "hvac.temp_left",
-     "unit": "°C",
-     "label": "front left temp"
+    "hvac_defrost_rear": {
+     "start_byte": 0,
+     "bits": {
+      "rear defrost on off": {
+       "bit": 1,
+       "role": "hvac.defrost_rear"
+      }
+     }
     }
    }
   },
@@ -82,28 +84,89 @@
    "signals": {
     "wheel_key": {
      "start_byte": 0,
-     "label": "wheel key"
+     "label": "wheel key",
+     "values": {
+      "1": "volume +",
+      "2": "volume -",
+      "6": "mute",
+      "7": "mode",
+      "9": "answer",
+      "10": "hang up",
+      "11": "previous",
+      "12": "next",
+      "32": "store stations",
+      "33": "radio",
+      "34": "navigation",
+      "35": "previous",
+      "36": "next",
+      "37": "play / pause",
+      "38": "play / pause",
+      "39": "hang up",
+      "40": "answer",
+      "41": "previous",
+      "42": "next",
+      "43": "volume +",
+      "44": "volume -",
+      "45": "power",
+      "46": "eject",
+      "47": "EQ",
+      "48": "settings"
+     }
     }
    }
   }
  },
  "wheel_keys": {
   "cmd": "0x21",
-  "code_byte": 0
+  "code_byte": 0,
+  "names": {
+   "1": "volume +",
+   "2": "volume -",
+   "6": "mute",
+   "7": "mode",
+   "9": "answer",
+   "10": "hang up",
+   "11": "previous",
+   "12": "next",
+   "32": "store stations",
+   "33": "radio",
+   "34": "navigation",
+   "35": "previous",
+   "36": "next",
+   "37": "play / pause",
+   "38": "play / pause",
+   "39": "hang up",
+   "40": "answer",
+   "41": "previous",
+   "42": "next",
+   "43": "volume +",
+   "44": "volume -",
+   "45": "power",
+   "46": "eject",
+   "47": "EQ",
+   "48": "settings"
+  }
  },
  "examples": [
   {
    "cmd": "0x23",
-   "data": "02",
+   "data": "40",
    "expect": {
-    "rear defrost on off": true
+    "ac on off": true
    }
   },
   {
    "cmd": "0x21",
-   "data": "12",
+   "data": "01",
    "expect": {
-    "wheel_key": 18.0
+    "wheel_key": "volume +"
+   }
+  },
+  {
+   "cmd": "0x23",
+   "data": "00 00 00 16",
+   "expect": {
+    "hvac_temp_left": 22
    }
   }
  ]

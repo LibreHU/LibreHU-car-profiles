@@ -31,15 +31,6 @@
   "0x02": {
    "name": "Message 0x02",
    "signals": {
-    "hvac_auto": {
-     "start_byte": 0,
-     "bits": {
-      "auto light1": {
-       "bit": 3,
-       "role": "hvac.auto"
-      }
-     }
-    },
     "hvac_ac": {
      "start_byte": 0,
      "bits": {
@@ -58,6 +49,33 @@
       }
      }
     },
+    "hvac_auto": {
+     "start_byte": 0,
+     "bits": {
+      "auto light1": {
+       "bit": 3,
+       "role": "hvac.auto"
+      }
+     }
+    },
+    "hvac_temp_left": {
+     "start_byte": 2,
+     "factor": 0.5,
+     "min_value": 13,
+     "max_value": 34,
+     "role": "hvac.temp_left",
+     "unit": "°C",
+     "label": "front left temp"
+    },
+    "hvac_temp_right": {
+     "start_byte": 3,
+     "factor": 0.5,
+     "min_value": 13,
+     "max_value": 34,
+     "role": "hvac.temp_right",
+     "unit": "°C",
+     "label": "front right temp"
+    },
     "front_wind_mode": {
      "start_byte": 1,
      "values": {
@@ -71,20 +89,6 @@
       "7": "7"
      },
      "label": "front wind mode"
-    },
-    "hvac_temp_left": {
-     "start_byte": 2,
-     "factor": 0.5,
-     "role": "hvac.temp_left",
-     "unit": "°C",
-     "label": "front left temp"
-    },
-    "hvac_temp_right": {
-     "start_byte": 3,
-     "factor": 0.5,
-     "role": "hvac.temp_right",
-     "unit": "°C",
-     "label": "front right temp"
     }
    }
   },
@@ -100,30 +104,12 @@
       }
      }
     },
-    "door_trunk": {
-     "start_byte": 0,
-     "bits": {
-      "tail box door": {
-       "bit": 3,
-       "role": "door.trunk"
-      }
-     }
-    },
     "door_rear_left": {
      "start_byte": 0,
      "bits": {
       "left back door": {
        "bit": 4,
        "role": "door.rear_left"
-      }
-     }
-    },
-    "door_rear_right": {
-     "start_byte": 0,
-     "bits": {
-      "right back door": {
-       "bit": 5,
-       "role": "door.rear_right"
       }
      }
     },
@@ -136,12 +122,30 @@
       }
      }
     },
+    "door_rear_right": {
+     "start_byte": 0,
+     "bits": {
+      "right back door": {
+       "bit": 5,
+       "role": "door.rear_right"
+      }
+     }
+    },
     "door_front_right": {
      "start_byte": 0,
      "bits": {
       "right front door": {
        "bit": 7,
        "role": "door.front_right"
+      }
+     }
+    },
+    "door_trunk": {
+     "start_byte": 0,
+     "bits": {
+      "tail box door": {
+       "bit": 3,
+       "role": "door.trunk"
       }
      }
     }
@@ -152,21 +156,41 @@
    "signals": {
     "wheel_key": {
      "start_byte": 0,
-     "label": "wheel key"
+     "label": "wheel key",
+     "values": {
+      "1": "volume +",
+      "2": "volume -",
+      "3": "right",
+      "4": "left",
+      "7": "settings",
+      "8": "voice",
+      "9": "answer / hang up",
+      "10": "hang up"
+     }
     }
    }
   }
  },
  "wheel_keys": {
   "cmd": "0x01",
-  "code_byte": 0
+  "code_byte": 0,
+  "names": {
+   "1": "volume +",
+   "2": "volume -",
+   "3": "right",
+   "4": "left",
+   "7": "settings",
+   "8": "voice",
+   "9": "answer / hang up",
+   "10": "hang up"
+  }
  },
  "examples": [
   {
    "cmd": "0x02",
-   "data": "08",
+   "data": "40",
    "expect": {
-    "auto light1": true
+    "ac on off": true
    }
   },
   {
@@ -178,9 +202,16 @@
   },
   {
    "cmd": "0x01",
-   "data": "12",
+   "data": "01",
    "expect": {
-    "wheel_key": 18.0
+    "wheel_key": "volume +"
+   }
+  },
+  {
+   "cmd": "0x02",
+   "data": "00 00 2F",
+   "expect": {
+    "hvac_temp_left": 23.5
    }
   }
  ]

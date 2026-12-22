@@ -76,12 +76,12 @@
       }
      }
     },
-    "gear_park": {
+    "lights_parking": {
      "start_byte": 1,
      "bits": {
-      "park": {
-       "bit": 1,
-       "role": "gear.park"
+      "illlight": {
+       "bit": 2,
+       "role": "lights.parking"
       }
      }
     },
@@ -94,12 +94,12 @@
       }
      }
     },
-    "lights_parking": {
+    "gear_park": {
      "start_byte": 1,
      "bits": {
-      "illlight": {
-       "bit": 2,
-       "role": "lights.parking"
+      "park": {
+       "bit": 1,
+       "role": "gear.park"
       }
      }
     }
@@ -135,21 +135,23 @@
       "7": "mode",
       "8": "voice",
       "9": "answer",
-      "32": "num0",
-      "33": "num1",
-      "34": "num2",
-      "35": "num3",
-      "36": "num4",
-      "37": "num5",
-      "38": "num6",
-      "39": "num7",
-      "40": "num8",
-      "41": "num9",
-      "49": "set",
+      "32": "0",
+      "33": "1",
+      "34": "2",
+      "35": "3",
+      "36": "4",
+      "37": "5",
+      "38": "6",
+      "39": "7",
+      "40": "8",
+      "41": "9",
+      "49": "settings",
       "50": "navigation",
-      "53": "src info",
+      "51": "navigation",
+      "52": "navigation",
+      "53": "info",
       "54": "answer",
-      "55": "air set",
+      "55": "climate",
       "56": "eject",
       "57": "radio",
       "58": "music",
@@ -157,7 +159,7 @@
       "60": "previous",
       "61": "next",
       "62": "repeat",
-      "63": "tv power",
+      "63": "TV",
       "64": "repeat",
       "65": "volume -",
       "66": "volume +",
@@ -184,21 +186,23 @@
    "7": "mode",
    "8": "voice",
    "9": "answer",
-   "32": "num0",
-   "33": "num1",
-   "34": "num2",
-   "35": "num3",
-   "36": "num4",
-   "37": "num5",
-   "38": "num6",
-   "39": "num7",
-   "40": "num8",
-   "41": "num9",
-   "49": "set",
+   "32": "0",
+   "33": "1",
+   "34": "2",
+   "35": "3",
+   "36": "4",
+   "37": "5",
+   "38": "6",
+   "39": "7",
+   "40": "8",
+   "41": "9",
+   "49": "settings",
    "50": "navigation",
-   "53": "src info",
+   "51": "navigation",
+   "52": "navigation",
+   "53": "info",
    "54": "answer",
-   "55": "air set",
+   "55": "climate",
    "56": "eject",
    "57": "radio",
    "58": "music",
@@ -206,7 +210,7 @@
    "60": "previous",
    "61": "next",
    "62": "repeat",
-   "63": "tv power",
+   "63": "TV",
    "64": "repeat",
    "65": "volume -",
    "66": "volume +",

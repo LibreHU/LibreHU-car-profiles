@@ -34,42 +34,6 @@
   "0x24": {
    "name": "Message 0x24",
    "signals": {
-    "door_rear_left": {
-     "start_byte": 0,
-     "bits": {
-      "left back door": {
-       "bit": 4,
-       "role": "door.rear_left"
-      }
-     }
-    },
-    "door_rear_right": {
-     "start_byte": 0,
-     "bits": {
-      "right back door": {
-       "bit": 5,
-       "role": "door.rear_right"
-      }
-     }
-    },
-    "door_front_left": {
-     "start_byte": 0,
-     "bits": {
-      "left front door": {
-       "bit": 6,
-       "role": "door.front_left"
-      }
-     }
-    },
-    "door_front_right": {
-     "start_byte": 0,
-     "bits": {
-      "right front door": {
-       "bit": 7,
-       "role": "door.front_right"
-      }
-     }
-    },
     "gear_reverse": {
      "start_byte": 1,
      "bits": {
@@ -85,6 +49,42 @@
       "handbrake": {
        "bit": 1,
        "role": "handbrake"
+      }
+     }
+    },
+    "door_rear_left": {
+     "start_byte": 0,
+     "bits": {
+      "left back door": {
+       "bit": 4,
+       "role": "door.rear_left"
+      }
+     }
+    },
+    "door_front_left": {
+     "start_byte": 0,
+     "bits": {
+      "left front door": {
+       "bit": 6,
+       "role": "door.front_left"
+      }
+     }
+    },
+    "door_rear_right": {
+     "start_byte": 0,
+     "bits": {
+      "right back door": {
+       "bit": 5,
+       "role": "door.rear_right"
+      }
+     }
+    },
+    "door_front_right": {
+     "start_byte": 0,
+     "bits": {
+      "right front door": {
+       "bit": 7,
+       "role": "door.front_right"
       }
      }
     }
@@ -111,21 +111,41 @@
    "signals": {
     "wheel_key": {
      "start_byte": 0,
-     "label": "wheel key"
+     "label": "wheel key",
+     "values": {
+      "1": "volume +",
+      "2": "volume -",
+      "3": "next",
+      "4": "previous",
+      "7": "mode",
+      "8": "voice",
+      "9": "answer",
+      "10": "hang up"
+     }
     }
    }
   }
  },
  "wheel_keys": {
   "cmd": "0x20",
-  "code_byte": 0
+  "code_byte": 0,
+  "names": {
+   "1": "volume +",
+   "2": "volume -",
+   "3": "next",
+   "4": "previous",
+   "7": "mode",
+   "8": "voice",
+   "9": "answer",
+   "10": "hang up"
+  }
  },
  "examples": [
   {
    "cmd": "0x24",
-   "data": "10",
+   "data": "00 01",
    "expect": {
-    "left back door": true
+    "back state": true
    }
   },
   {
@@ -137,9 +157,9 @@
   },
   {
    "cmd": "0x20",
-   "data": "12",
+   "data": "01",
    "expect": {
-    "wheel_key": 18.0
+    "wheel_key": "volume +"
    }
   }
  ]

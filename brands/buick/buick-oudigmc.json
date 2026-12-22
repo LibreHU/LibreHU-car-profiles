@@ -40,30 +40,12 @@
       }
      }
     },
-    "door_trunk": {
-     "start_byte": 0,
-     "bits": {
-      "tail box door": {
-       "bit": 3,
-       "role": "door.trunk"
-      }
-     }
-    },
     "door_rear_left": {
      "start_byte": 0,
      "bits": {
       "left back door": {
        "bit": 4,
        "role": "door.rear_left"
-      }
-     }
-    },
-    "door_rear_right": {
-     "start_byte": 0,
-     "bits": {
-      "right back door": {
-       "bit": 5,
-       "role": "door.rear_right"
       }
      }
     },
@@ -76,12 +58,12 @@
       }
      }
     },
-    "door_front_right": {
-     "start_byte": 0,
+    "gear_park": {
+     "start_byte": 1,
      "bits": {
-      "right front door": {
-       "bit": 7,
-       "role": "door.front_right"
+      "park": {
+       "bit": 1,
+       "role": "gear.park"
       }
      }
     },
@@ -94,12 +76,30 @@
       }
      }
     },
-    "gear_park": {
-     "start_byte": 1,
+    "door_rear_right": {
+     "start_byte": 0,
      "bits": {
-      "park": {
-       "bit": 1,
-       "role": "gear.park"
+      "right back door": {
+       "bit": 5,
+       "role": "door.rear_right"
+      }
+     }
+    },
+    "door_front_right": {
+     "start_byte": 0,
+     "bits": {
+      "right front door": {
+       "bit": 7,
+       "role": "door.front_right"
+      }
+     }
+    },
+    "door_trunk": {
+     "start_byte": 0,
+     "bits": {
+      "tail box door": {
+       "bit": 3,
+       "role": "door.trunk"
       }
      }
     }
@@ -124,14 +124,34 @@
    "signals": {
     "wheel_key": {
      "start_byte": 0,
-     "label": "wheel key"
+     "label": "wheel key",
+     "values": {
+      "1": "volume +",
+      "2": "volume -",
+      "7": "mode",
+      "9": "answer / mute",
+      "18": "enter",
+      "19": "next",
+      "20": "previous",
+      "24": "home"
+     }
     }
    }
   }
  },
  "wheel_keys": {
   "cmd": "0x20",
-  "code_byte": 0
+  "code_byte": 0,
+  "names": {
+   "1": "volume +",
+   "2": "volume -",
+   "7": "mode",
+   "9": "answer / mute",
+   "18": "enter",
+   "19": "next",
+   "20": "previous",
+   "24": "home"
+  }
  },
  "examples": [
   {
@@ -150,9 +170,9 @@
   },
   {
    "cmd": "0x20",
-   "data": "12",
+   "data": "01",
    "expect": {
-    "wheel_key": 18.0
+    "wheel_key": "volume +"
    }
   }
  ]

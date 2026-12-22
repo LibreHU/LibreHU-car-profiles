@@ -54,21 +54,21 @@
   "0x24": {
    "name": "Message 0x24",
    "signals": {
+    "gear_reverse": {
+     "start_byte": 1,
+     "bits": {
+      "back car state": {
+       "bit": 0,
+       "role": "gear.reverse"
+      }
+     }
+    },
     "door_hood": {
      "start_byte": 0,
      "bits": {
       "front box door": {
        "bit": 2,
        "role": "door.hood"
-      }
-     }
-    },
-    "door_trunk": {
-     "start_byte": 0,
-     "bits": {
-      "tail box door": {
-       "bit": 3,
-       "role": "door.trunk"
       }
      }
     },
@@ -81,21 +81,30 @@
       }
      }
     },
-    "door_rear_right": {
-     "start_byte": 0,
-     "bits": {
-      "right back door": {
-       "bit": 5,
-       "role": "door.rear_right"
-      }
-     }
-    },
     "door_front_left": {
      "start_byte": 0,
      "bits": {
       "left front door": {
        "bit": 6,
        "role": "door.front_left"
+      }
+     }
+    },
+    "handbrake": {
+     "start_byte": 1,
+     "bits": {
+      "pstop block state": {
+       "bit": 1,
+       "role": "handbrake"
+      }
+     }
+    },
+    "door_rear_right": {
+     "start_byte": 0,
+     "bits": {
+      "right back door": {
+       "bit": 5,
+       "role": "door.rear_right"
       }
      }
     },
@@ -108,21 +117,12 @@
       }
      }
     },
-    "gear_reverse": {
-     "start_byte": 1,
+    "door_trunk": {
+     "start_byte": 0,
      "bits": {
-      "back car state": {
-       "bit": 0,
-       "role": "gear.reverse"
-      }
-     }
-    },
-    "handbrake": {
-     "start_byte": 1,
-     "bits": {
-      "pstop block state": {
-       "bit": 1,
-       "role": "handbrake"
+      "tail box door": {
+       "bit": 3,
+       "role": "door.trunk"
       }
      }
     }
@@ -148,14 +148,40 @@
    "signals": {
     "wheel_key": {
      "start_byte": 0,
-     "label": "wheel key"
+     "label": "wheel key",
+     "values": {
+      "1": "volume +",
+      "2": "volume -",
+      "7": "mode",
+      "8": "mute",
+      "9": "answer",
+      "10": "hang up",
+      "11": "AUX",
+      "18": "play / pause",
+      "19": "previous",
+      "20": "next",
+      "24": "settings"
+     }
     }
    }
   }
  },
  "wheel_keys": {
   "cmd": "0x20",
-  "code_byte": 0
+  "code_byte": 0,
+  "names": {
+   "1": "volume +",
+   "2": "volume -",
+   "7": "mode",
+   "8": "mute",
+   "9": "answer",
+   "10": "hang up",
+   "11": "AUX",
+   "18": "play / pause",
+   "19": "previous",
+   "20": "next",
+   "24": "settings"
+  }
  },
  "examples": [
   {
@@ -167,9 +193,9 @@
   },
   {
    "cmd": "0x24",
-   "data": "04",
+   "data": "00 01",
    "expect": {
-    "front box door": true
+    "back car state": true
    }
   },
   {
@@ -181,9 +207,9 @@
   },
   {
    "cmd": "0x20",
-   "data": "12",
+   "data": "01",
    "expect": {
-    "wheel_key": 18.0
+    "wheel_key": "volume +"
    }
   }
  ]

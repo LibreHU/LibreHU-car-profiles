@@ -46,21 +46,61 @@
    "signals": {
     "wheel_key": {
      "start_byte": 0,
-     "label": "wheel key"
+     "label": "wheel key",
+     "values": {
+      "1": "volume +",
+      "2": "volume -",
+      "3": "previous",
+      "4": "next",
+      "5": "answer",
+      "6": "hang up",
+      "7": "mode",
+      "8": "power",
+      "9": "mute",
+      "10": "home",
+      "11": "navigation",
+      "12": "radio",
+      "13": "music",
+      "14": "next",
+      "15": "previous",
+      "16": "back",
+      "22": "voice",
+      "23": "answer"
+     }
     }
    }
   }
  },
  "wheel_keys": {
   "cmd": "0x21",
-  "code_byte": 0
+  "code_byte": 0,
+  "names": {
+   "1": "volume +",
+   "2": "volume -",
+   "3": "previous",
+   "4": "next",
+   "5": "answer",
+   "6": "hang up",
+   "7": "mode",
+   "8": "power",
+   "9": "mute",
+   "10": "home",
+   "11": "navigation",
+   "12": "radio",
+   "13": "music",
+   "14": "next",
+   "15": "previous",
+   "16": "back",
+   "22": "voice",
+   "23": "answer"
+  }
  },
  "examples": [
   {
    "cmd": "0x21",
-   "data": "12",
+   "data": "01",
    "expect": {
-    "wheel_key": 18.0
+    "wheel_key": "volume +"
    }
   }
  ]

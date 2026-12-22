@@ -29,12 +29,10 @@
      "values": {
       "1": "volume +",
       "2": "volume -",
-      "3": "",
       "7": "mode",
       "8": "next",
       "9": "previous",
-      "10": "home",
-      "11": ""
+      "10": "home"
      }
     }
    }
@@ -46,12 +44,10 @@
   "names": {
    "1": "volume +",
    "2": "volume -",
-   "3": "",
    "7": "mode",
    "8": "next",
    "9": "previous",
-   "10": "home",
-   "11": ""
+   "10": "home"
   }
  },
  "examples": [

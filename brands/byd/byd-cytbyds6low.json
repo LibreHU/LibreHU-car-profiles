@@ -20,21 +20,14 @@
   "0x55": {
    "name": "Message 0x55",
    "signals": {
-    "hvac_temp_left": {
-     "start_byte": 0,
-     "factor": 0.5,
-     "signed": true,
-     "role": "hvac.temp_left",
-     "unit": "°C",
-     "label": "front left temp"
-    },
-    "hvac_temp_right": {
-     "start_byte": 1,
-     "factor": 0.5,
-     "signed": true,
-     "role": "hvac.temp_right",
-     "unit": "°C",
-     "label": "front right temp"
+    "hvac_ac": {
+     "start_byte": 4,
+     "bits": {
+      "ac on off": {
+       "bit": 1,
+       "role": "hvac.ac"
+      }
+     }
     },
     "hvac_power": {
      "start_byte": 2,
@@ -44,6 +37,60 @@
        "role": "hvac.power"
       }
      }
+    },
+    "hvac_recirculation": {
+     "start_byte": 4,
+     "bits": {
+      "air recirc on off": {
+       "bit": 3,
+       "role": "hvac.recirculation"
+      }
+     }
+    },
+    "hvac_auto": {
+     "start_byte": 4,
+     "bits": {
+      "auto light1": {
+       "bit": 0,
+       "role": "hvac.auto"
+      }
+     }
+    },
+    "hvac_dual": {
+     "start_byte": 4,
+     "bits": {
+      "dual on off": {
+       "bit": 4,
+       "role": "hvac.dual"
+      }
+     }
+    },
+    "hvac_defrost_front": {
+     "start_byte": 4,
+     "bits": {
+      "front defrost on off": {
+       "bit": 5,
+       "role": "hvac.defrost_front"
+      }
+     }
+    },
+    "hvac_temp_left": {
+     "start_byte": 0,
+     "factor": 0.5,
+     "min_value": 14,
+     "max_value": 33,
+     "role": "hvac.temp_left",
+     "unit": "°C",
+     "label": "front left temp"
+    },
+    "hvac_temp_right": {
+     "start_byte": 1,
+     "factor": 0.5,
+     "min_value": 14,
+     "max_value": 33,
+     "role": "hvac.temp_right",
+     "unit": "°C",
+     "label": "front right temp"
     },
     "hvac_fan": {
      "start_byte": 2,
@@ -66,60 +113,6 @@
      },
      "label": "front wind mode"
     },
-    "hvac_auto": {
-     "start_byte": 4,
-     "bits": {
-      "auto light1": {
-       "bit": 0,
-       "role": "hvac.auto"
-      }
-     }
-    },
-    "hvac_ac": {
-     "start_byte": 4,
-     "bits": {
-      "ac on off": {
-       "bit": 1,
-       "role": "hvac.ac"
-      }
-     }
-    },
-    "hvac_recirculation": {
-     "start_byte": 4,
-     "bits": {
-      "air recirc on off": {
-       "bit": 3,
-       "role": "hvac.recirculation"
-      }
-     }
-    },
-    "hvac_dual": {
-     "start_byte": 4,
-     "bits": {
-      "dual on off": {
-       "bit": 4,
-       "role": "hvac.dual"
-      }
-     }
-    },
-    "hvac_defrost_front": {
-     "start_byte": 4,
-     "bits": {
-      "front defrost on off": {
-       "bit": 5,
-       "role": "hvac.defrost_front"
-      }
-     }
-    },
-    "hvac_defrost_rear": {
-     "start_byte": 4,
-     "bits": {
-      "rear defrost on off": {
-       "bit": 6,
-       "role": "hvac.defrost_rear"
-      }
-     }
-    },
     "max_acon_off": {
      "start_byte": 4,
      "bits": {
@@ -129,9 +122,20 @@
     "outside_temp": {
      "start_byte": 5,
      "offset": -128.0,
+     "min_value": -50,
+     "max_value": 70,
      "role": "outside.temp",
      "unit": "°C",
      "label": "outside temp"
+    },
+    "hvac_defrost_rear": {
+     "start_byte": 4,
+     "bits": {
+      "rear defrost on off": {
+       "bit": 6,
+       "role": "hvac.defrost_rear"
+      }
+     }
     }
    }
   }
@@ -139,9 +143,16 @@
  "examples": [
   {
    "cmd": "0x55",
-   "data": "12",
+   "data": "00 00 00 00 02",
    "expect": {
-    "hvac_temp_left": 9.0
+    "ac on off": true
+   }
+  },
+  {
+   "cmd": "0x55",
+   "data": "31",
+   "expect": {
+    "hvac_temp_left": 24.5
    }
   }
  ]

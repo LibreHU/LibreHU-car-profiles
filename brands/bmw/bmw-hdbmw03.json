@@ -29,21 +29,21 @@
       }
      }
     },
-    "gear_reverse": {
-     "start_byte": 0,
-     "bits": {
-      "rev": {
-       "bit": 2,
-       "role": "gear.reverse"
-      }
-     }
-    },
     "gear_park": {
      "start_byte": 0,
      "bits": {
       "park": {
        "bit": 3,
        "role": "gear.park"
+      }
+     }
+    },
+    "gear_reverse": {
+     "start_byte": 0,
+     "bits": {
+      "rev": {
+       "bit": 2,
+       "role": "gear.reverse"
       }
      }
     },
@@ -54,17 +54,12 @@
       "1": "volume +",
       "2": "volume -",
       "3": "mute",
-      "4": "",
       "5": "answer",
       "6": "hang up",
-      "7": "",
       "8": "next",
       "9": "previous",
-      "10": "",
       "16": "back",
-      "17": "",
-      "24": "voice",
-      "25": ""
+      "24": "voice"
      }
     }
    }
@@ -72,21 +67,21 @@
   "0x12": {
    "name": "Message 0x12",
    "signals": {
-    "door_front_right": {
-     "start_byte": 2,
-     "bits": {
-      "right front door": {
-       "bit": 6,
-       "role": "door.front_right"
-      }
-     }
-    },
     "door_front_left": {
      "start_byte": 2,
      "bits": {
       "left front door": {
        "bit": 7,
        "role": "door.front_left"
+      }
+     }
+    },
+    "door_front_right": {
+     "start_byte": 2,
+     "bits": {
+      "right front door": {
+       "bit": 6,
+       "role": "door.front_right"
       }
      }
     }
@@ -100,17 +95,12 @@
    "1": "volume +",
    "2": "volume -",
    "3": "mute",
-   "4": "",
    "5": "answer",
    "6": "hang up",
-   "7": "",
    "8": "next",
    "9": "previous",
-   "10": "",
    "16": "back",
-   "17": "",
-   "24": "voice",
-   "25": ""
+   "24": "voice"
   }
  },
  "examples": [
@@ -123,9 +113,9 @@
   },
   {
    "cmd": "0x12",
-   "data": "00 00 40",
+   "data": "00 00 80",
    "expect": {
-    "right front door": true
+    "left front door": true
    }
   }
  ]

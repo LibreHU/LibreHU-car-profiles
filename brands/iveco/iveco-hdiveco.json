@@ -23,21 +23,21 @@
   "0x11": {
    "name": "Message 0x11",
    "signals": {
+    "steering_angle": {
+     "start_byte": 6,
+     "size": 2,
+     "factor": -1.0,
+     "signed": true,
+     "role": "steering.angle",
+     "unit": "°",
+     "label": "eps"
+    },
     "gear_reverse": {
      "start_byte": 0,
      "bits": {
       "back state": {
        "bit": 2,
        "role": "gear.reverse"
-      }
-     }
-    },
-    "handbrake": {
-     "start_byte": 0,
-     "bits": {
-      "handbrake": {
-       "bit": 3,
-       "role": "handbrake"
       }
      }
     },
@@ -50,21 +50,12 @@
       }
      }
     },
-    "door_trunk": {
-     "start_byte": 2,
+    "handbrake": {
+     "start_byte": 0,
      "bits": {
-      "tail box door": {
+      "handbrake": {
        "bit": 3,
-       "role": "door.trunk"
-      }
-     }
-    },
-    "door_rear_right": {
-     "start_byte": 2,
-     "bits": {
-      "right back door": {
-       "bit": 4,
-       "role": "door.rear_right"
+       "role": "handbrake"
       }
      }
     },
@@ -77,15 +68,6 @@
       }
      }
     },
-    "door_front_right": {
-     "start_byte": 2,
-     "bits": {
-      "right front door": {
-       "bit": 6,
-       "role": "door.front_right"
-      }
-     }
-    },
     "door_front_left": {
      "start_byte": 2,
      "bits": {
@@ -95,18 +77,45 @@
       }
      }
     },
-    "steering_angle": {
-     "start_byte": 6,
-     "size": 2,
-     "factor": -1.0,
-     "signed": true,
-     "role": "steering.angle",
-     "unit": "°",
-     "label": "eps"
+    "door_rear_right": {
+     "start_byte": 2,
+     "bits": {
+      "right back door": {
+       "bit": 4,
+       "role": "door.rear_right"
+      }
+     }
+    },
+    "door_front_right": {
+     "start_byte": 2,
+     "bits": {
+      "right front door": {
+       "bit": 6,
+       "role": "door.front_right"
+      }
+     }
+    },
+    "door_trunk": {
+     "start_byte": 2,
+     "bits": {
+      "tail box door": {
+       "bit": 3,
+       "role": "door.trunk"
+      }
+     }
     },
     "wheel_key": {
      "start_byte": 2,
-     "label": "wheel key"
+     "label": "wheel key",
+     "values": {
+      "1": "volume +",
+      "2": "volume -",
+      "3": "mute",
+      "4": "voice",
+      "8": "next",
+      "9": "previous",
+      "11": "mode"
+     }
     }
    }
   },
@@ -122,12 +131,21 @@
       }
      }
     },
-    "door_trunk": {
+    "door_rear_left": {
      "start_byte": 2,
      "bits": {
-      "tail box door": {
-       "bit": 3,
-       "role": "door.trunk"
+      "left back door": {
+       "bit": 5,
+       "role": "door.rear_left"
+      }
+     }
+    },
+    "door_front_left": {
+     "start_byte": 2,
+     "bits": {
+      "left front door": {
+       "bit": 7,
+       "role": "door.front_left"
       }
      }
     },
@@ -140,15 +158,6 @@
       }
      }
     },
-    "door_rear_left": {
-     "start_byte": 2,
-     "bits": {
-      "left back door": {
-       "bit": 5,
-       "role": "door.rear_left"
-      }
-     }
-    },
     "door_front_right": {
      "start_byte": 2,
      "bits": {
@@ -158,12 +167,12 @@
       }
      }
     },
-    "door_front_left": {
+    "door_trunk": {
      "start_byte": 2,
      "bits": {
-      "left front door": {
-       "bit": 7,
-       "role": "door.front_left"
+      "tail box door": {
+       "bit": 3,
+       "role": "door.trunk"
       }
      }
     }
@@ -172,14 +181,23 @@
  },
  "wheel_keys": {
   "cmd": "0x11",
-  "code_byte": 2
+  "code_byte": 2,
+  "names": {
+   "1": "volume +",
+   "2": "volume -",
+   "3": "mute",
+   "4": "voice",
+   "8": "next",
+   "9": "previous",
+   "11": "mode"
+  }
  },
  "examples": [
   {
    "cmd": "0x11",
-   "data": "04",
+   "data": "00 00 00 00 00 00 01 23",
    "expect": {
-    "back state": true
+    "steering_angle": -291.0
    }
   },
   {

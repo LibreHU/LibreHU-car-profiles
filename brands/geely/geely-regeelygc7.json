@@ -40,10 +40,22 @@
       }
      }
     },
-    "eco_on_off": {
+    "hvac_power": {
+     "start_byte": 2,
+     "bits": {
+      "air on off": {
+       "bit": 0,
+       "role": "hvac.power"
+      }
+     }
+    },
+    "hvac_recirculation": {
      "start_byte": 1,
      "bits": {
-      "eco on off": 1
+      "air recirc on off": {
+       "bit": 7,
+       "role": "hvac.recirculation"
+      }
      }
     },
     "hvac_auto": {
@@ -54,6 +66,44 @@
        "role": "hvac.auto"
       }
      }
+    },
+    "eco_on_off": {
+     "start_byte": 1,
+     "bits": {
+      "eco on off": 1
+     }
+    },
+    "hvac_defrost_front": {
+     "start_byte": 1,
+     "bits": {
+      "front defrost on off": {
+       "bit": 6,
+       "role": "hvac.defrost_front"
+      }
+     }
+    },
+    "hvac_temp_left": {
+     "start_byte": 0,
+     "min_value": 16,
+     "max_value": 32,
+     "role": "hvac.temp_left",
+     "unit": "°C",
+     "label": "front left temp"
+    },
+    "hvac_temp_right": {
+     "start_byte": 0,
+     "min_value": 16,
+     "max_value": 32,
+     "role": "hvac.temp_right",
+     "unit": "°C",
+     "label": "front right temp"
+    },
+    "hvac_fan": {
+     "start_byte": 2,
+     "start_bit": 0,
+     "bit_length": 4,
+     "role": "hvac.fan",
+     "label": "front wind level"
     },
     "front_wind_mode": {
      "start_byte": 1,
@@ -70,40 +120,6 @@
        "role": "hvac.defrost_rear"
       }
      }
-    },
-    "hvac_defrost_front": {
-     "start_byte": 1,
-     "bits": {
-      "front defrost on off": {
-       "bit": 6,
-       "role": "hvac.defrost_front"
-      }
-     }
-    },
-    "hvac_recirculation": {
-     "start_byte": 1,
-     "bits": {
-      "air recirc on off": {
-       "bit": 7,
-       "role": "hvac.recirculation"
-      }
-     }
-    },
-    "hvac_fan": {
-     "start_byte": 2,
-     "start_bit": 0,
-     "bit_length": 4,
-     "role": "hvac.fan",
-     "label": "front wind level"
-    },
-    "hvac_power": {
-     "start_byte": 2,
-     "bits": {
-      "air on off": {
-       "bit": 0,
-       "role": "hvac.power"
-      }
-     }
     }
    }
   },
@@ -114,17 +130,14 @@
      "start_byte": 0,
      "label": "wheel key",
      "values": {
-      "1": "",
       "17": "mode",
       "18": "next",
       "19": "previous",
       "20": "volume +",
       "21": "volume -",
       "22": "mute",
-      "23": "",
       "48": "answer",
-      "49": "hang up",
-      "50": ""
+      "49": "hang up"
      }
     }
    }
@@ -134,17 +147,14 @@
   "cmd": "0x12",
   "code_byte": 0,
   "names": {
-   "1": "",
    "17": "mode",
    "18": "next",
    "19": "previous",
    "20": "volume +",
    "21": "volume -",
    "22": "mute",
-   "23": "",
    "48": "answer",
-   "49": "hang up",
-   "50": ""
+   "49": "hang up"
   }
  },
  "examples": [
@@ -157,9 +167,16 @@
   },
   {
    "cmd": "0x12",
-   "data": "01",
+   "data": "11",
    "expect": {
-    "wheel_key": ""
+    "wheel_key": "mode"
+   }
+  },
+  {
+   "cmd": "0x10",
+   "data": "18",
+   "expect": {
+    "hvac_temp_left": 24
    }
   }
  ]

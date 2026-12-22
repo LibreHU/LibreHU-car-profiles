@@ -28,21 +28,21 @@
   "0x24": {
    "name": "Message 0x24",
    "signals": {
+    "gear_reverse": {
+     "start_byte": 1,
+     "bits": {
+      "back car state": {
+       "bit": 0,
+       "role": "gear.reverse"
+      }
+     }
+    },
     "door_hood": {
      "start_byte": 0,
      "bits": {
       "front box door": {
        "bit": 2,
        "role": "door.hood"
-      }
-     }
-    },
-    "door_trunk": {
-     "start_byte": 0,
-     "bits": {
-      "tail box door": {
-       "bit": 3,
-       "role": "door.trunk"
       }
      }
     },
@@ -55,21 +55,21 @@
       }
      }
     },
-    "door_rear_right": {
-     "start_byte": 0,
-     "bits": {
-      "right back door": {
-       "bit": 5,
-       "role": "door.rear_right"
-      }
-     }
-    },
     "door_front_left": {
      "start_byte": 0,
      "bits": {
       "left front door": {
        "bit": 6,
        "role": "door.front_left"
+      }
+     }
+    },
+    "door_rear_right": {
+     "start_byte": 0,
+     "bits": {
+      "right back door": {
+       "bit": 5,
+       "role": "door.rear_right"
       }
      }
     },
@@ -82,12 +82,12 @@
       }
      }
     },
-    "gear_reverse": {
-     "start_byte": 1,
+    "door_trunk": {
+     "start_byte": 0,
      "bits": {
-      "back car state": {
-       "bit": 0,
-       "role": "gear.reverse"
+      "tail box door": {
+       "bit": 3,
+       "role": "door.trunk"
       }
      }
     }
@@ -96,48 +96,6 @@
   "0x2A": {
    "name": "Message 0x2A",
    "signals": {
-    "hvac_defrost_rear": {
-     "start_byte": 0,
-     "bits": {
-      "rear defrost on off": {
-       "bit": 0,
-       "role": "hvac.defrost_rear"
-      }
-     }
-    },
-    "max_defrost_on_off": {
-     "start_byte": 0,
-     "bits": {
-      "max defrost on off": 1
-     }
-    },
-    "hvac_dual": {
-     "start_byte": 0,
-     "bits": {
-      "dual on off": {
-       "bit": 2,
-       "role": "hvac.dual"
-      }
-     }
-    },
-    "hvac_auto": {
-     "start_byte": 0,
-     "bits": {
-      "auto light1": {
-       "bit": 4,
-       "role": "hvac.auto"
-      }
-     }
-    },
-    "hvac_recirculation": {
-     "start_byte": 0,
-     "bits": {
-      "air recirc on off": {
-       "bit": 5,
-       "role": "hvac.recirculation"
-      }
-     }
-    },
     "hvac_ac": {
      "start_byte": 0,
      "bits": {
@@ -155,6 +113,51 @@
        "role": "hvac.power"
       }
      }
+    },
+    "hvac_recirculation": {
+     "start_byte": 0,
+     "bits": {
+      "air recirc on off": {
+       "bit": 5,
+       "role": "hvac.recirculation"
+      }
+     }
+    },
+    "hvac_auto": {
+     "start_byte": 0,
+     "bits": {
+      "auto light1": {
+       "bit": 4,
+       "role": "hvac.auto"
+      }
+     }
+    },
+    "hvac_dual": {
+     "start_byte": 0,
+     "bits": {
+      "dual on off": {
+       "bit": 2,
+       "role": "hvac.dual"
+      }
+     }
+    },
+    "hvac_temp_left": {
+     "start_byte": 2,
+     "factor": 0.5,
+     "min_value": 14,
+     "max_value": 33,
+     "role": "hvac.temp_left",
+     "unit": "°C",
+     "label": "front left temp"
+    },
+    "hvac_temp_right": {
+     "start_byte": 3,
+     "factor": 0.5,
+     "min_value": 14,
+     "max_value": 33,
+     "role": "hvac.temp_right",
+     "unit": "°C",
+     "label": "front right temp"
     },
     "hvac_fan": {
      "start_byte": 1,
@@ -177,21 +180,20 @@
      },
      "label": "front wind mode"
     },
-    "hvac_temp_left": {
-     "start_byte": 2,
-     "factor": 0.5,
-     "signed": true,
-     "role": "hvac.temp_left",
-     "unit": "°C",
-     "label": "front left temp"
+    "max_defrost_on_off": {
+     "start_byte": 0,
+     "bits": {
+      "max defrost on off": 1
+     }
     },
-    "hvac_temp_right": {
-     "start_byte": 3,
-     "factor": 0.5,
-     "signed": true,
-     "role": "hvac.temp_right",
-     "unit": "°C",
-     "label": "front right temp"
+    "hvac_defrost_rear": {
+     "start_byte": 0,
+     "bits": {
+      "rear defrost on off": {
+       "bit": 0,
+       "role": "hvac.defrost_rear"
+      }
+     }
     }
    }
   }
@@ -199,16 +201,23 @@
  "examples": [
   {
    "cmd": "0x24",
-   "data": "04",
+   "data": "00 01",
    "expect": {
-    "front box door": true
+    "back car state": true
    }
   },
   {
    "cmd": "0x2A",
-   "data": "01",
+   "data": "40",
    "expect": {
-    "rear defrost on off": true
+    "ac on off": true
+   }
+  },
+  {
+   "cmd": "0x2A",
+   "data": "00 00 32",
+   "expect": {
+    "hvac_temp_left": 25
    }
   }
  ]

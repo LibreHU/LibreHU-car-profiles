@@ -34,42 +34,12 @@
   "0x02": {
    "name": "Message 0x02",
    "signals": {
-    "front_wind_mode": {
-     "start_byte": 2,
-     "values": {
-      "0": "0",
-      "1": "2",
-      "2": "6",
-      "3": "4",
-      "4": "5",
-      "5": "1",
-      "6": "0",
-      "7": "0"
-     },
-     "label": "front wind mode"
-    },
-    "hvac_fan": {
-     "start_byte": 2,
-     "start_bit": 3,
-     "bit_length": 3,
-     "role": "hvac.fan",
-     "label": "front wind level"
-    },
     "hvac_ac": {
      "start_byte": 3,
      "bits": {
       "ac on off": {
        "bit": 0,
        "role": "hvac.ac"
-      }
-     }
-    },
-    "hvac_auto": {
-     "start_byte": 3,
-     "bits": {
-      "auto light1": {
-       "bit": 1,
-       "role": "hvac.auto"
       }
      }
     },
@@ -82,6 +52,15 @@
       "3": "0"
      },
      "label": "air recirc on off"
+    },
+    "hvac_auto": {
+     "start_byte": 3,
+     "bits": {
+      "auto light1": {
+       "bit": 1,
+       "role": "hvac.auto"
+      }
+     }
     },
     "hvac_dual": {
      "start_byte": 3,
@@ -100,6 +79,47 @@
        "role": "hvac.defrost_front"
       }
      }
+    },
+    "hvac_temp_left": {
+     "start_byte": 0,
+     "factor": 0.5,
+     "offset": 17.5,
+     "min_value": 18,
+     "max_value": 33,
+     "role": "hvac.temp_left",
+     "unit": "°C",
+     "label": "front left temp"
+    },
+    "hvac_temp_right": {
+     "start_byte": 1,
+     "factor": 0.5,
+     "offset": 17.5,
+     "min_value": 18,
+     "max_value": 33,
+     "role": "hvac.temp_right",
+     "unit": "°C",
+     "label": "front right temp"
+    },
+    "hvac_fan": {
+     "start_byte": 2,
+     "start_bit": 3,
+     "bit_length": 3,
+     "role": "hvac.fan",
+     "label": "front wind level"
+    },
+    "front_wind_mode": {
+     "start_byte": 2,
+     "values": {
+      "0": "0",
+      "1": "2",
+      "2": "6",
+      "3": "4",
+      "4": "5",
+      "5": "1",
+      "6": "0",
+      "7": "0"
+     },
+     "label": "front wind mode"
     },
     "hvac_defrost_rear": {
      "start_byte": 3,
@@ -121,8 +141,7 @@
      "values": {
       "1": "previous",
       "2": "next",
-      "3": "mode",
-      "4": ""
+      "3": "mode"
      }
     }
    }
@@ -134,16 +153,15 @@
   "names": {
    "1": "previous",
    "2": "next",
-   "3": "mode",
-   "4": ""
+   "3": "mode"
   }
  },
  "examples": [
   {
    "cmd": "0x02",
-   "data": "00 00 00",
+   "data": "00 00 00 01",
    "expect": {
-    "front_wind_mode": "0"
+    "ac on off": true
    }
   },
   {
@@ -151,6 +169,13 @@
    "data": "01",
    "expect": {
     "wheel_key": "previous"
+   }
+  },
+  {
+   "cmd": "0x02",
+   "data": "0F",
+   "expect": {
+    "hvac_temp_left": 25
    }
   }
  ]

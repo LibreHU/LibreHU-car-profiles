@@ -34,36 +34,6 @@
   "0x21": {
    "name": "Message 0x21",
    "signals": {
-    "max_defrost_on_off": {
-     "start_byte": 0,
-     "bits": {
-      "max defrost on off": 1
-     }
-    },
-    "rear_air_on_off": {
-     "start_byte": 0,
-     "bits": {
-      "rear air on off": 3
-     }
-    },
-    "hvac_auto": {
-     "start_byte": 0,
-     "bits": {
-      "auto light1": {
-       "bit": 4,
-       "role": "hvac.auto"
-      }
-     }
-    },
-    "hvac_recirculation": {
-     "start_byte": 0,
-     "bits": {
-      "air recirc on off": {
-       "bit": 5,
-       "role": "hvac.recirculation"
-      }
-     }
-    },
     "hvac_ac": {
      "start_byte": 0,
      "bits": {
@@ -79,6 +49,24 @@
       "air on off": {
        "bit": 7,
        "role": "hvac.power"
+      }
+     }
+    },
+    "hvac_recirculation": {
+     "start_byte": 0,
+     "bits": {
+      "air recirc on off": {
+       "bit": 5,
+       "role": "hvac.recirculation"
+      }
+     }
+    },
+    "hvac_auto": {
+     "start_byte": 0,
+     "bits": {
+      "auto light1": {
+       "bit": 4,
+       "role": "hvac.auto"
       }
      }
     },
@@ -102,6 +90,18 @@
       "7": "7"
      },
      "label": "front wind mode"
+    },
+    "max_defrost_on_off": {
+     "start_byte": 0,
+     "bits": {
+      "max defrost on off": 1
+     }
+    },
+    "rear_air_on_off": {
+     "start_byte": 0,
+     "bits": {
+      "rear air on off": 3
+     }
     }
    }
   },
@@ -120,27 +120,9 @@
     "handbrake": {
      "start_byte": 0,
      "bits": {
-      "pstop block state": {
+      "handbrake": {
        "bit": 1,
        "role": "handbrake"
-      }
-     }
-    },
-    "door_front_left": {
-     "start_byte": 1,
-     "bits": {
-      "left front door": {
-       "bit": 0,
-       "role": "door.front_left"
-      }
-     }
-    },
-    "door_front_right": {
-     "start_byte": 1,
-     "bits": {
-      "right front door": {
-       "bit": 1,
-       "role": "door.front_right"
       }
      }
     },
@@ -153,12 +135,30 @@
       }
      }
     },
+    "door_front_left": {
+     "start_byte": 1,
+     "bits": {
+      "left front door": {
+       "bit": 0,
+       "role": "door.front_left"
+      }
+     }
+    },
     "door_rear_right": {
      "start_byte": 1,
      "bits": {
       "right back door": {
        "bit": 3,
        "role": "door.rear_right"
+      }
+     }
+    },
+    "door_front_right": {
+     "start_byte": 1,
+     "bits": {
+      "right front door": {
+       "bit": 1,
+       "role": "door.front_right"
       }
      }
     }
@@ -191,9 +191,9 @@
  "examples": [
   {
    "cmd": "0x21",
-   "data": "02",
+   "data": "40",
    "expect": {
-    "max defrost on off": true
+    "ac on off": true
    }
   },
   {

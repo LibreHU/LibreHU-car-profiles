@@ -31,14 +31,14 @@
   "0x11": {
    "name": "Message 0x11",
    "signals": {
-    "lights_parking": {
-     "start_byte": 0,
-     "bits": {
-      "illlight": {
-       "bit": 1,
-       "role": "lights.parking"
-      }
-     }
+    "steering_angle": {
+     "start_byte": 6,
+     "size": 2,
+     "factor": -1.0,
+     "signed": true,
+     "role": "steering.angle",
+     "unit": "°",
+     "label": "eps"
     },
     "gear_reverse": {
      "start_byte": 0,
@@ -46,6 +46,15 @@
       "back car state": {
        "bit": 2,
        "role": "gear.reverse"
+      }
+     }
+    },
+    "lights_parking": {
+     "start_byte": 0,
+     "bits": {
+      "illlight": {
+       "bit": 1,
+       "role": "lights.parking"
       }
      }
     },
@@ -58,57 +67,31 @@
       }
      }
     },
-    "steering_angle": {
-     "start_byte": 6,
-     "size": 2,
-     "factor": -1.0,
-     "signed": true,
-     "role": "steering.angle",
-     "unit": "°",
-     "label": "eps"
-    },
     "wheel_key": {
      "start_byte": 2,
-     "label": "wheel key"
+     "label": "wheel key",
+     "values": {
+      "1": "volume +",
+      "2": "volume -",
+      "3": "mute",
+      "5": "answer",
+      "6": "hang up",
+      "8": "previous",
+      "9": "next",
+      "12": "mode"
+     }
     }
    }
   },
   "0x12": {
    "name": "Message 0x12",
    "signals": {
-    "seatbelt_driver": {
-     "start_byte": 2,
-     "bits": {
-      "left safety belt": {
-       "bit": 1,
-       "role": "seatbelt.driver"
-      }
-     }
-    },
     "door_hood": {
      "start_byte": 2,
      "bits": {
       "front box door": {
        "bit": 2,
        "role": "door.hood"
-      }
-     }
-    },
-    "door_trunk": {
-     "start_byte": 2,
-     "bits": {
-      "tail box door": {
-       "bit": 3,
-       "role": "door.trunk"
-      }
-     }
-    },
-    "door_rear_right": {
-     "start_byte": 2,
-     "bits": {
-      "right back door": {
-       "bit": 4,
-       "role": "door.rear_right"
       }
      }
     },
@@ -121,6 +104,33 @@
       }
      }
     },
+    "door_front_left": {
+     "start_byte": 2,
+     "bits": {
+      "left front door": {
+       "bit": 7,
+       "role": "door.front_left"
+      }
+     }
+    },
+    "seatbelt_driver": {
+     "start_byte": 2,
+     "bits": {
+      "left safety belt": {
+       "bit": 1,
+       "role": "seatbelt.driver"
+      }
+     }
+    },
+    "door_rear_right": {
+     "start_byte": 2,
+     "bits": {
+      "right back door": {
+       "bit": 4,
+       "role": "door.rear_right"
+      }
+     }
+    },
     "door_front_right": {
      "start_byte": 2,
      "bits": {
@@ -130,12 +140,12 @@
       }
      }
     },
-    "door_front_left": {
+    "door_trunk": {
      "start_byte": 2,
      "bits": {
-      "left front door": {
-       "bit": 7,
-       "role": "door.front_left"
+      "tail box door": {
+       "bit": 3,
+       "role": "door.trunk"
       }
      }
     }
@@ -144,6 +154,15 @@
   "0x31": {
    "name": "Message 0x31",
    "signals": {
+    "hvac_ac": {
+     "start_byte": 1,
+     "bits": {
+      "ac on off": {
+       "bit": 6,
+       "role": "hvac.ac"
+      }
+     }
+    },
     "hvac_power": {
      "start_byte": 0,
      "bits": {
@@ -162,30 +181,12 @@
       }
      }
     },
-    "hvac_ac": {
-     "start_byte": 1,
-     "bits": {
-      "ac on off": {
-       "bit": 6,
-       "role": "hvac.ac"
-      }
-     }
-    },
     "hvac_defrost_front": {
      "start_byte": 2,
      "bits": {
       "front defrost on off": {
        "bit": 4,
        "role": "hvac.defrost_front"
-      }
-     }
-    },
-    "hvac_defrost_rear": {
-     "start_byte": 2,
-     "bits": {
-      "rear defrost on off": {
-       "bit": 5,
-       "role": "hvac.defrost_rear"
       }
      }
     },
@@ -199,9 +200,23 @@
      "start_byte": 11,
      "factor": 0.5,
      "offset": -40.0,
+     "min_value": -50,
+     "max_value": 70,
+     "invalid": [
+      0
+     ],
      "role": "outside.temp",
      "unit": "°C",
      "label": "outside temp"
+    },
+    "hvac_defrost_rear": {
+     "start_byte": 2,
+     "bits": {
+      "rear defrost on off": {
+       "bit": 5,
+       "role": "hvac.defrost_rear"
+      }
+     }
     }
    }
   },
@@ -219,28 +234,38 @@
  },
  "wheel_keys": {
   "cmd": "0x11",
-  "code_byte": 2
+  "code_byte": 2,
+  "names": {
+   "1": "volume +",
+   "2": "volume -",
+   "3": "mute",
+   "5": "answer",
+   "6": "hang up",
+   "8": "previous",
+   "9": "next",
+   "12": "mode"
+  }
  },
  "examples": [
   {
    "cmd": "0x11",
-   "data": "02",
+   "data": "00 00 00 00 00 00 01 23",
    "expect": {
-    "illlight": true
+    "steering_angle": -291.0
    }
   },
   {
    "cmd": "0x12",
-   "data": "00 00 02",
+   "data": "00 00 04",
    "expect": {
-    "left safety belt": true
+    "front box door": true
    }
   },
   {
    "cmd": "0x31",
-   "data": "40",
+   "data": "00 40",
    "expect": {
-    "air on off": true
+    "ac on off": true
    }
   },
   {

@@ -31,15 +31,6 @@
   "0x23": {
    "name": "Message 0x23",
    "signals": {
-    "hvac_defrost_rear": {
-     "start_byte": 0,
-     "bits": {
-      "rear defrost on off": {
-       "bit": 1,
-       "role": "hvac.defrost_rear"
-      }
-     }
-    },
     "hvac_ac": {
      "start_byte": 0,
      "bits": {
@@ -54,6 +45,15 @@
      "signed": true,
      "role": "hvac.fan",
      "label": "front wind level"
+    },
+    "hvac_defrost_rear": {
+     "start_byte": 0,
+     "bits": {
+      "rear defrost on off": {
+       "bit": 1,
+       "role": "hvac.defrost_rear"
+      }
+     }
     }
    }
   },
@@ -69,30 +69,12 @@
       }
      }
     },
-    "door_trunk": {
-     "start_byte": 0,
-     "bits": {
-      "tail box door": {
-       "bit": 3,
-       "role": "door.trunk"
-      }
-     }
-    },
     "door_rear_left": {
      "start_byte": 0,
      "bits": {
       "left back door": {
        "bit": 4,
        "role": "door.rear_left"
-      }
-     }
-    },
-    "door_rear_right": {
-     "start_byte": 0,
-     "bits": {
-      "right back door": {
-       "bit": 5,
-       "role": "door.rear_right"
       }
      }
     },
@@ -105,12 +87,30 @@
       }
      }
     },
+    "door_rear_right": {
+     "start_byte": 0,
+     "bits": {
+      "right back door": {
+       "bit": 5,
+       "role": "door.rear_right"
+      }
+     }
+    },
     "door_front_right": {
      "start_byte": 0,
      "bits": {
       "right front door": {
        "bit": 7,
        "role": "door.front_right"
+      }
+     }
+    },
+    "door_trunk": {
+     "start_byte": 0,
+     "bits": {
+      "tail box door": {
+       "bit": 3,
+       "role": "door.trunk"
       }
      }
     }
@@ -135,21 +135,37 @@
    "signals": {
     "wheel_key": {
      "start_byte": 0,
-     "label": "wheel key"
+     "label": "wheel key",
+     "values": {
+      "1": "volume +",
+      "2": "volume -",
+      "6": "mute",
+      "7": "mode",
+      "11": "previous",
+      "12": "next"
+     }
     }
    }
   }
  },
  "wheel_keys": {
   "cmd": "0x21",
-  "code_byte": 0
+  "code_byte": 0,
+  "names": {
+   "1": "volume +",
+   "2": "volume -",
+   "6": "mute",
+   "7": "mode",
+   "11": "previous",
+   "12": "next"
+  }
  },
  "examples": [
   {
    "cmd": "0x23",
-   "data": "02",
+   "data": "40",
    "expect": {
-    "rear defrost on off": true
+    "ac on off": true
    }
   },
   {
@@ -168,9 +184,9 @@
   },
   {
    "cmd": "0x21",
-   "data": "12",
+   "data": "01",
    "expect": {
-    "wheel_key": 18.0
+    "wheel_key": "volume +"
    }
   }
  ]

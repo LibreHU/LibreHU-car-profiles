@@ -23,6 +23,15 @@
   "0x11": {
    "name": "Message 0x11",
    "signals": {
+    "steering_angle": {
+     "start_byte": 6,
+     "size": 2,
+     "factor": -1.0,
+     "signed": true,
+     "role": "steering.angle",
+     "unit": "°",
+     "label": "eps"
+    },
     "ignition_acc": {
      "start_byte": 0,
      "bits": {
@@ -41,15 +50,6 @@
       }
      }
     },
-    "gear_park": {
-     "start_byte": 0,
-     "bits": {
-      "park": {
-       "bit": 3,
-       "role": "gear.park"
-      }
-     }
-    },
     "handbrake": {
      "start_byte": 0,
      "bits": {
@@ -59,20 +59,20 @@
       }
      }
     },
+    "gear_park": {
+     "start_byte": 0,
+     "bits": {
+      "park": {
+       "bit": 3,
+       "role": "gear.park"
+      }
+     }
+    },
     "vehicle_speed": {
      "start_byte": 1,
      "role": "vehicle.speed",
      "unit": "km/h",
      "label": "speed"
-    },
-    "steering_angle": {
-     "start_byte": 6,
-     "size": 2,
-     "factor": -1.0,
-     "signed": true,
-     "role": "steering.angle",
-     "unit": "°",
-     "label": "eps"
     },
     "wheel_key": {
      "start_byte": 2,
@@ -82,12 +82,11 @@
       "2": "volume -",
       "3": "mute",
       "4": "voice",
-      "5": "phone pickhang",
-      "6": "",
+      "5": "answer / hang up",
       "8": "next",
       "9": "previous",
       "10": "mode",
-      "12": ""
+      "11": "mode"
      }
     }
    }
@@ -104,12 +103,21 @@
       }
      }
     },
-    "door_trunk": {
+    "door_rear_left": {
      "start_byte": 2,
      "bits": {
-      "tail box door": {
-       "bit": 3,
-       "role": "door.trunk"
+      "left back door": {
+       "bit": 5,
+       "role": "door.rear_left"
+      }
+     }
+    },
+    "door_front_left": {
+     "start_byte": 2,
+     "bits": {
+      "left front door": {
+       "bit": 7,
+       "role": "door.front_left"
       }
      }
     },
@@ -122,15 +130,6 @@
       }
      }
     },
-    "door_rear_left": {
-     "start_byte": 2,
-     "bits": {
-      "left back door": {
-       "bit": 5,
-       "role": "door.rear_left"
-      }
-     }
-    },
     "door_front_right": {
      "start_byte": 2,
      "bits": {
@@ -140,12 +139,12 @@
       }
      }
     },
-    "door_front_left": {
+    "door_trunk": {
      "start_byte": 2,
      "bits": {
-      "left front door": {
-       "bit": 7,
-       "role": "door.front_left"
+      "tail box door": {
+       "bit": 3,
+       "role": "door.trunk"
       }
      }
     }
@@ -160,20 +159,19 @@
    "2": "volume -",
    "3": "mute",
    "4": "voice",
-   "5": "phone pickhang",
-   "6": "",
+   "5": "answer / hang up",
    "8": "next",
    "9": "previous",
    "10": "mode",
-   "12": ""
+   "11": "mode"
   }
  },
  "examples": [
   {
    "cmd": "0x11",
-   "data": "01",
+   "data": "00 00 00 00 00 00 01 23",
    "expect": {
-    "acc": true
+    "steering_angle": -291.0
    }
   },
   {

@@ -148,37 +148,12 @@
       }
      }
     },
-    "hvac_auto": {
-     "start_byte": 1,
+    "hvac_power": {
+     "start_byte": 2,
      "bits": {
-      "auto light1": {
-       "bit": 2,
-       "role": "hvac.auto"
-      }
-     }
-    },
-    "front_wind_mode": {
-     "start_byte": 1,
-     "start_bit": 3,
-     "bit_length": 2,
-     "factor": 2.0,
-     "label": "front wind mode"
-    },
-    "hvac_defrost_rear": {
-     "start_byte": 1,
-     "bits": {
-      "rear defrost on off": {
-       "bit": 5,
-       "role": "hvac.defrost_rear"
-      }
-     }
-    },
-    "hvac_defrost_front": {
-     "start_byte": 1,
-     "bits": {
-      "front defrost on off": {
-       "bit": 6,
-       "role": "hvac.defrost_front"
+      "air on off": {
+       "bit": 0,
+       "role": "hvac.power"
       }
      }
     },
@@ -191,26 +166,13 @@
       }
      }
     },
-    "hvac_fan": {
-     "start_byte": 2,
-     "start_bit": 0,
-     "bit_length": 4,
-     "role": "hvac.fan",
-     "label": "front wind level"
-    },
-    "hvac_power": {
-     "start_byte": 2,
+    "hvac_auto": {
+     "start_byte": 1,
      "bits": {
-      "air on off": {
-       "bit": 0,
-       "role": "hvac.power"
+      "auto light1": {
+       "bit": 2,
+       "role": "hvac.auto"
       }
-     }
-    },
-    "rear_air_on_off": {
-     "start_byte": 2,
-     "bits": {
-      "rear air on off": 4
      }
     },
     "hvac_dual": {
@@ -222,10 +184,60 @@
       }
      }
     },
+    "hvac_defrost_front": {
+     "start_byte": 1,
+     "bits": {
+      "front defrost on off": {
+       "bit": 6,
+       "role": "hvac.defrost_front"
+      }
+     }
+    },
+    "front_left_temp_step": {
+     "start_byte": 0,
+     "min_value": 1,
+     "max_value": 7,
+     "label": "front left temp step"
+    },
+    "front_right_temp_step": {
+     "start_byte": 0,
+     "min_value": 1,
+     "max_value": 7,
+     "label": "front right temp step"
+    },
+    "hvac_fan": {
+     "start_byte": 2,
+     "start_bit": 0,
+     "bit_length": 4,
+     "role": "hvac.fan",
+     "label": "front wind level"
+    },
+    "front_wind_mode": {
+     "start_byte": 1,
+     "start_bit": 3,
+     "bit_length": 2,
+     "factor": 2.0,
+     "label": "front wind mode"
+    },
     "max_acon_off": {
      "start_byte": 2,
      "bits": {
       "max acon off": 7
+     }
+    },
+    "rear_air_on_off": {
+     "start_byte": 2,
+     "bits": {
+      "rear air on off": 4
+     }
+    },
+    "hvac_defrost_rear": {
+     "start_byte": 1,
+     "bits": {
+      "rear defrost on off": {
+       "bit": 5,
+       "role": "hvac.defrost_rear"
+      }
      }
     }
    }
@@ -233,12 +245,6 @@
   "0x11": {
    "name": "Message 0x11",
    "signals": {
-    "rear_wind_level": {
-     "start_byte": 0,
-     "start_bit": 0,
-     "bit_length": 4,
-     "label": "rear wind level"
-    },
     "hvac_power": {
      "start_byte": 0,
      "bits": {
@@ -247,6 +253,12 @@
        "role": "hvac.power"
       }
      }
+    },
+    "rear_wind_level": {
+     "start_byte": 0,
+     "start_bit": 0,
+     "bit_length": 4,
+     "label": "rear wind level"
     },
     "rear_wind_mode": {
      "start_byte": 0,
@@ -269,60 +281,6 @@
       }
      }
     },
-    "door_trunk": {
-     "start_byte": 0,
-     "bits": {
-      "tail box door": {
-       "bit": 3,
-       "role": "door.trunk"
-      }
-     }
-    },
-    "door_rear_left": {
-     "start_byte": 0,
-     "bits": {
-      "left back door": {
-       "bit": 4,
-       "role": "door.rear_left"
-      }
-     }
-    },
-    "door_rear_right": {
-     "start_byte": 0,
-     "bits": {
-      "right back door": {
-       "bit": 5,
-       "role": "door.rear_right"
-      }
-     }
-    },
-    "door_front_left": {
-     "start_byte": 0,
-     "bits": {
-      "left front door": {
-       "bit": 6,
-       "role": "door.front_left"
-      }
-     }
-    },
-    "door_front_right": {
-     "start_byte": 0,
-     "bits": {
-      "right front door": {
-       "bit": 7,
-       "role": "door.front_right"
-      }
-     }
-    },
-    "gear_reverse": {
-     "start_byte": 1,
-     "bits": {
-      "rev": {
-       "bit": 0,
-       "role": "gear.reverse"
-      }
-     }
-    },
     "handbrake": {
      "start_byte": 1,
      "bits": {
@@ -340,41 +298,60 @@
        "role": "lights.parking"
       }
      }
-    }
-   }
-  },
-  "0x32": {
-   "name": "Message 0x32",
-   "signals": {
-    "rear_left_mid_distance": {
-     "start_byte": 0,
-     "size": 4,
-     "endian": "little",
-     "factor": 0.0,
-     "offset": 0.7078,
-     "signed": true,
-     "label": "rear left mid distance"
     },
-    "rear_left_distance": {
+    "door_rear_left": {
      "start_byte": 0,
-     "size": 3,
-     "factor": -0.0,
-     "offset": 0.169,
-     "label": "rear left distance"
-    }
-   }
-  },
-  "0x33": {
-   "name": "Message 0x33",
-   "signals": {
-    "front_right_mid_distance": {
+     "bits": {
+      "left back door": {
+       "bit": 4,
+       "role": "door.rear_left"
+      }
+     }
+    },
+    "door_front_left": {
+     "start_byte": 0,
+     "bits": {
+      "left front door": {
+       "bit": 6,
+       "role": "door.front_left"
+      }
+     }
+    },
+    "gear_reverse": {
      "start_byte": 1,
-     "size": 4,
-     "endian": "little",
-     "factor": 0.0,
-     "offset": 0.6588,
-     "signed": true,
-     "label": "front right mid distance"
+     "bits": {
+      "rev": {
+       "bit": 0,
+       "role": "gear.reverse"
+      }
+     }
+    },
+    "door_rear_right": {
+     "start_byte": 0,
+     "bits": {
+      "right back door": {
+       "bit": 5,
+       "role": "door.rear_right"
+      }
+     }
+    },
+    "door_front_right": {
+     "start_byte": 0,
+     "bits": {
+      "right front door": {
+       "bit": 7,
+       "role": "door.front_right"
+      }
+     }
+    },
+    "door_trunk": {
+     "start_byte": 0,
+     "bits": {
+      "tail box door": {
+       "bit": 3,
+       "role": "door.trunk"
+      }
+     }
     }
    }
   },
@@ -383,14 +360,40 @@
    "signals": {
     "wheel_key": {
      "start_byte": 0,
-     "label": "wheel key"
+     "label": "wheel key",
+     "values": {
+      "17": "mode",
+      "18": "seek up",
+      "19": "seek down",
+      "20": "volume +",
+      "21": "volume -",
+      "22": "mute",
+      "23": "enter",
+      "24": "back",
+      "48": "answer",
+      "49": "hang up",
+      "50": "voice"
+     }
     }
    }
   }
  },
  "wheel_keys": {
   "cmd": "0x12",
-  "code_byte": 0
+  "code_byte": 0,
+  "names": {
+   "17": "mode",
+   "18": "seek up",
+   "19": "seek down",
+   "20": "volume +",
+   "21": "volume -",
+   "22": "mute",
+   "23": "enter",
+   "24": "back",
+   "48": "answer",
+   "49": "hang up",
+   "50": "voice"
+  }
  },
  "examples": [
   {
@@ -404,7 +407,7 @@
    "cmd": "0x11",
    "data": "01",
    "expect": {
-    "rear_wind_level": 1.0
+    "air on off": true
    }
   },
   {
@@ -415,10 +418,17 @@
    }
   },
   {
-   "cmd": "0x32",
-   "data": "23 01 00 00",
+   "cmd": "0x12",
+   "data": "11",
    "expect": {
-    "rear_left_mid_distance": 0.71
+    "wheel_key": "mode"
+   }
+  },
+  {
+   "cmd": "0x10",
+   "data": "04",
+   "expect": {
+    "front_left_temp_step": 4
    }
   }
  ]

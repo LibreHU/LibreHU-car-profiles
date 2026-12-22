@@ -23,21 +23,21 @@
   "0x11": {
    "name": "Message 0x11",
    "signals": {
-    "lights_parking": {
-     "start_byte": 0,
-     "bits": {
-      "illlight": {
-       "bit": 1,
-       "role": "lights.parking"
-      }
-     }
-    },
     "gear_reverse": {
      "start_byte": 0,
      "bits": {
       "back car state": {
        "bit": 2,
        "role": "gear.reverse"
+      }
+     }
+    },
+    "lights_parking": {
+     "start_byte": 0,
+     "bits": {
+      "illlight": {
+       "bit": 1,
+       "role": "lights.parking"
       }
      }
     },
@@ -52,21 +52,53 @@
     },
     "wheel_key": {
      "start_byte": 2,
-     "label": "wheel key"
+     "label": "wheel key",
+     "values": {
+      "1": "volume +",
+      "2": "volume -",
+      "3": "mute",
+      "4": "voice",
+      "5": "answer",
+      "6": "hang up",
+      "8": "previous",
+      "9": "next",
+      "12": "mode",
+      "13": "up",
+      "14": "down",
+      "15": "enter",
+      "16": "back",
+      "80": "power"
+     }
     }
    }
   }
  },
  "wheel_keys": {
   "cmd": "0x11",
-  "code_byte": 2
+  "code_byte": 2,
+  "names": {
+   "1": "volume +",
+   "2": "volume -",
+   "3": "mute",
+   "4": "voice",
+   "5": "answer",
+   "6": "hang up",
+   "8": "previous",
+   "9": "next",
+   "12": "mode",
+   "13": "up",
+   "14": "down",
+   "15": "enter",
+   "16": "back",
+   "80": "power"
+  }
  },
  "examples": [
   {
    "cmd": "0x11",
-   "data": "02",
+   "data": "04",
    "expect": {
-    "illlight": true
+    "back car state": true
    }
   }
  ]

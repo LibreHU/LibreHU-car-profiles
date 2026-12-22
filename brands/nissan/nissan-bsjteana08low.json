@@ -28,27 +28,6 @@
   "0x02": {
    "name": "Message 0x02",
    "signals": {
-    "front_wind_mode": {
-     "start_byte": 2,
-     "values": {
-      "0": "0",
-      "1": "2",
-      "2": "6",
-      "3": "4",
-      "4": "5",
-      "5": "1",
-      "6": "0",
-      "7": "0"
-     },
-     "label": "front wind mode"
-    },
-    "hvac_fan": {
-     "start_byte": 2,
-     "start_bit": 3,
-     "bit_length": 3,
-     "role": "hvac.fan",
-     "label": "front wind level"
-    },
     "hvac_ac": {
      "start_byte": 3,
      "bits": {
@@ -58,6 +37,13 @@
       }
      }
     },
+    "hvac_recirculation": {
+     "start_byte": 3,
+     "start_bit": 2,
+     "bit_length": 2,
+     "role": "hvac.recirculation",
+     "label": "air recirc on off"
+    },
     "hvac_auto": {
      "start_byte": 3,
      "bits": {
@@ -66,13 +52,6 @@
        "role": "hvac.auto"
       }
      }
-    },
-    "hvac_recirculation": {
-     "start_byte": 3,
-     "start_bit": 2,
-     "bit_length": 2,
-     "role": "hvac.recirculation",
-     "label": "air recirc on off"
     },
     "hvac_dual": {
      "start_byte": 3,
@@ -92,6 +71,47 @@
       }
      }
     },
+    "hvac_temp_left": {
+     "start_byte": 0,
+     "factor": 0.5,
+     "offset": 17.5,
+     "min_value": 18,
+     "max_value": 33,
+     "role": "hvac.temp_left",
+     "unit": "°C",
+     "label": "front left temp"
+    },
+    "hvac_temp_right": {
+     "start_byte": 1,
+     "factor": 0.5,
+     "offset": 17.5,
+     "min_value": 18,
+     "max_value": 33,
+     "role": "hvac.temp_right",
+     "unit": "°C",
+     "label": "front right temp"
+    },
+    "hvac_fan": {
+     "start_byte": 2,
+     "start_bit": 3,
+     "bit_length": 3,
+     "role": "hvac.fan",
+     "label": "front wind level"
+    },
+    "front_wind_mode": {
+     "start_byte": 2,
+     "values": {
+      "0": "0",
+      "1": "2",
+      "2": "6",
+      "3": "4",
+      "4": "5",
+      "5": "1",
+      "6": "0",
+      "7": "0"
+     },
+     "label": "front wind mode"
+    },
     "hvac_defrost_rear": {
      "start_byte": 3,
      "bits": {
@@ -106,12 +126,12 @@
   "0x24": {
    "name": "Message 0x24",
    "signals": {
-    "door_trunk": {
-     "start_byte": 0,
+    "gear_reverse": {
+     "start_byte": 1,
      "bits": {
-      "tail box door": {
-       "bit": 3,
-       "role": "door.trunk"
+      "back car state": {
+       "bit": 1,
+       "role": "gear.reverse"
       }
      }
     },
@@ -124,21 +144,21 @@
       }
      }
     },
-    "door_rear_right": {
-     "start_byte": 0,
-     "bits": {
-      "right back door": {
-       "bit": 5,
-       "role": "door.rear_right"
-      }
-     }
-    },
     "door_front_left": {
      "start_byte": 0,
      "bits": {
       "left front door": {
        "bit": 6,
        "role": "door.front_left"
+      }
+     }
+    },
+    "door_rear_right": {
+     "start_byte": 0,
+     "bits": {
+      "right back door": {
+       "bit": 5,
+       "role": "door.rear_right"
       }
      }
     },
@@ -151,12 +171,12 @@
       }
      }
     },
-    "gear_reverse": {
-     "start_byte": 1,
+    "door_trunk": {
+     "start_byte": 0,
      "bits": {
-      "back car state": {
-       "bit": 1,
-       "role": "gear.reverse"
+      "tail box door": {
+       "bit": 3,
+       "role": "door.trunk"
       }
      }
     }
@@ -247,8 +267,7 @@
      "values": {
       "1": "previous",
       "2": "next",
-      "3": "mode",
-      "4": ""
+      "3": "mode"
      }
     }
    }
@@ -260,23 +279,22 @@
   "names": {
    "1": "previous",
    "2": "next",
-   "3": "mode",
-   "4": ""
+   "3": "mode"
   }
  },
  "examples": [
   {
    "cmd": "0x02",
-   "data": "00 00 00",
+   "data": "00 00 00 01",
    "expect": {
-    "front_wind_mode": "0"
+    "ac on off": true
    }
   },
   {
    "cmd": "0x24",
-   "data": "08",
+   "data": "00 02",
    "expect": {
-    "tail box door": true
+    "back car state": true
    }
   },
   {
@@ -291,6 +309,13 @@
    "data": "40",
    "expect": {
     "left turn light": true
+   }
+  },
+  {
+   "cmd": "0x02",
+   "data": "0F",
+   "expect": {
+    "hvac_temp_left": 25
    }
   }
  ]

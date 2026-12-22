@@ -46,18 +46,38 @@
       }
      }
     },
+    "outside_temp": {
+     "start_byte": 5,
+     "sign_magnitude": true,
+     "min_value": -50,
+     "max_value": 70,
+     "role": "outside.temp",
+     "unit": "°C",
+     "label": "ambient temp"
+    },
+    "hvac_temp_left": {
+     "start_byte": 3,
+     "offset": 17,
+     "min_value": 18,
+     "max_value": 34,
+     "role": "hvac.temp_left",
+     "unit": "°C",
+     "label": "front left temp"
+    },
+    "hvac_temp_right": {
+     "start_byte": 4,
+     "offset": 17,
+     "min_value": 18,
+     "max_value": 34,
+     "role": "hvac.temp_right",
+     "unit": "°C",
+     "label": "front right temp"
+    },
     "hvac_fan": {
      "start_byte": 2,
      "signed": true,
      "role": "hvac.fan",
      "label": "front wind level"
-    },
-    "outside_temp": {
-     "start_byte": 5,
-     "sign_magnitude": true,
-     "role": "outside.temp",
-     "unit": "°C",
-     "label": "ambient temp"
     }
    }
   },
@@ -66,14 +86,34 @@
    "signals": {
     "wheel_key": {
      "start_byte": 0,
-     "label": "wheel key"
+     "label": "wheel key",
+     "values": {
+      "1": "volume +",
+      "2": "volume -",
+      "6": "mute",
+      "7": "mode",
+      "9": "answer",
+      "10": "hang up",
+      "13": "previous",
+      "14": "next"
+     }
     }
    }
   }
  },
  "wheel_keys": {
   "cmd": "0x21",
-  "code_byte": 0
+  "code_byte": 0,
+  "names": {
+   "1": "volume +",
+   "2": "volume -",
+   "6": "mute",
+   "7": "mode",
+   "9": "answer",
+   "10": "hang up",
+   "13": "previous",
+   "14": "next"
+  }
  },
  "examples": [
   {
@@ -85,9 +125,16 @@
   },
   {
    "cmd": "0x21",
-   "data": "12",
+   "data": "01",
    "expect": {
-    "wheel_key": 18.0
+    "wheel_key": "volume +"
+   }
+  },
+  {
+   "cmd": "0x23",
+   "data": "00 00 00 09",
+   "expect": {
+    "hvac_temp_left": 26
    }
   }
  ]

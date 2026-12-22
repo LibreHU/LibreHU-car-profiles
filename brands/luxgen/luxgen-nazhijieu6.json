@@ -20,23 +20,14 @@
   "0x1A": {
    "name": "Message 0x1A",
    "signals": {
-    "door_trunk": {
-     "start_byte": 1,
-     "bits": {
-      "tail box door": {
-       "bit": 3,
-       "role": "door.trunk"
-      }
-     }
-    },
-    "door_rear_right": {
-     "start_byte": 1,
-     "bits": {
-      "right back door": {
-       "bit": 4,
-       "role": "door.rear_right"
-      }
-     }
+    "steering_angle": {
+     "start_byte": 6,
+     "size": 2,
+     "factor": -1.0,
+     "signed": true,
+     "role": "steering.angle",
+     "unit": "°",
+     "label": "eps"
     },
     "door_rear_left": {
      "start_byte": 1,
@@ -44,15 +35,6 @@
       "left back door": {
        "bit": 5,
        "role": "door.rear_left"
-      }
-     }
-    },
-    "door_front_right": {
-     "start_byte": 1,
-     "bits": {
-      "right front door": {
-       "bit": 6,
-       "role": "door.front_right"
       }
      }
     },
@@ -65,15 +47,6 @@
       }
      }
     },
-    "turn_right": {
-     "start_byte": 2,
-     "bits": {
-      "right turn light": {
-       "bit": 0,
-       "role": "turn.right"
-      }
-     }
-    },
     "turn_left": {
      "start_byte": 2,
      "bits": {
@@ -83,14 +56,32 @@
       }
      }
     },
-    "steering_angle": {
-     "start_byte": 6,
-     "size": 2,
-     "factor": -1.0,
-     "signed": true,
-     "role": "steering.angle",
-     "unit": "°",
-     "label": "eps"
+    "door_rear_right": {
+     "start_byte": 1,
+     "bits": {
+      "right back door": {
+       "bit": 4,
+       "role": "door.rear_right"
+      }
+     }
+    },
+    "door_front_right": {
+     "start_byte": 1,
+     "bits": {
+      "right front door": {
+       "bit": 6,
+       "role": "door.front_right"
+      }
+     }
+    },
+    "turn_right": {
+     "start_byte": 2,
+     "bits": {
+      "right turn light": {
+       "bit": 0,
+       "role": "turn.right"
+      }
+     }
     },
     "engine_rpm": {
      "start_byte": 9,
@@ -98,6 +89,15 @@
      "role": "engine.rpm",
      "unit": "rpm",
      "label": "rotationl speed"
+    },
+    "door_trunk": {
+     "start_byte": 1,
+     "bits": {
+      "tail box door": {
+       "bit": 3,
+       "role": "door.trunk"
+      }
+     }
     }
    }
   },
@@ -129,27 +129,31 @@
       }
      }
     },
+    "hvac_temp_left": {
+     "start_byte": 6,
+     "mask": "0xFE",
+     "factor": 0.5,
+     "min_value": 14,
+     "max_value": 33,
+     "role": "hvac.temp_left",
+     "unit": "°C",
+     "label": "front left temp"
+    },
+    "hvac_temp_right": {
+     "start_byte": 6,
+     "mask": "0xFE",
+     "factor": 0.5,
+     "min_value": 14,
+     "max_value": 33,
+     "role": "hvac.temp_right",
+     "unit": "°C",
+     "label": "front right temp"
+    },
     "hvac_fan": {
      "start_byte": 5,
      "signed": true,
      "role": "hvac.fan",
      "label": "front wind level"
-    },
-    "hvac_temp_right": {
-     "start_byte": 6,
-     "start_bit": 1,
-     "bit_length": 7,
-     "role": "hvac.temp_right",
-     "unit": "°C",
-     "label": "front right temp"
-    },
-    "hvac_temp_left": {
-     "start_byte": 6,
-     "start_bit": 1,
-     "bit_length": 7,
-     "role": "hvac.temp_left",
-     "unit": "°C",
-     "label": "front left temp"
     }
    }
   },
@@ -158,21 +162,31 @@
    "signals": {
     "wheel_key": {
      "start_byte": 2,
-     "label": "wheel key"
+     "label": "wheel key",
+     "values": {
+      "1": "volume +",
+      "2": "volume -",
+      "11": "mode"
+     }
     }
    }
   }
  },
  "wheel_keys": {
   "cmd": "0x11",
-  "code_byte": 2
+  "code_byte": 2,
+  "names": {
+   "1": "volume +",
+   "2": "volume -",
+   "11": "mode"
+  }
  },
  "examples": [
   {
    "cmd": "0x1A",
-   "data": "00 08",
+   "data": "00 00 00 00 00 00 01 23",
    "expect": {
-    "tail box door": true
+    "steering_angle": -291.0
    }
   },
   {
@@ -184,9 +198,9 @@
   },
   {
    "cmd": "0x11",
-   "data": "00 00 12",
+   "data": "00 00 01",
    "expect": {
-    "wheel_key": 18.0
+    "wheel_key": "volume +"
    }
   }
  ]

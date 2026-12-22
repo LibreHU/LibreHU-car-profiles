@@ -44,21 +44,21 @@
   "0x05": {
    "name": "Message 0x05",
    "signals": {
-    "hvac_defrost_front": {
+    "hvac_ac": {
      "start_byte": 0,
      "bits": {
-      "front defrost on off": {
-       "bit": 0,
-       "role": "hvac.defrost_front"
+      "ac on off": {
+       "bit": 6,
+       "role": "hvac.ac"
       }
      }
     },
-    "hvac_defrost_rear": {
+    "hvac_power": {
      "start_byte": 0,
      "bits": {
-      "rear defrost on off": {
-       "bit": 1,
-       "role": "hvac.defrost_rear"
+      "air on off": {
+       "bit": 7,
+       "role": "hvac.power"
       }
      }
     },
@@ -78,21 +78,38 @@
       }
      }
     },
-    "hvac_ac": {
-     "start_byte": 0,
-     "bits": {
-      "ac on off": {
-       "bit": 6,
-       "role": "hvac.ac"
-      }
-     }
+    "fl_seat_blowing_level": {
+     "start_byte": 5,
+     "start_bit": 4,
+     "bit_length": 2,
+     "label": "fl seat blowing level"
     },
-    "hvac_power": {
+    "hvac_seat_heat_left": {
+     "start_byte": 5,
+     "start_bit": 6,
+     "bit_length": 2,
+     "role": "hvac.seat_heat_left",
+     "label": "fl seat warmer level"
+    },
+    "fr_seat_blowing_level": {
+     "start_byte": 5,
+     "start_bit": 0,
+     "bit_length": 2,
+     "label": "fr seat blowing level"
+    },
+    "hvac_seat_heat_right": {
+     "start_byte": 5,
+     "start_bit": 2,
+     "bit_length": 2,
+     "role": "hvac.seat_heat_right",
+     "label": "fr seat warmer level"
+    },
+    "hvac_defrost_front": {
      "start_byte": 0,
      "bits": {
-      "air on off": {
-       "bit": 7,
-       "role": "hvac.power"
+      "front defrost on off": {
+       "bit": 0,
+       "role": "hvac.defrost_front"
       }
      }
     },
@@ -102,12 +119,6 @@
      "bit_length": 4,
      "role": "hvac.fan",
      "label": "front wind level"
-    },
-    "sync_on_off": {
-     "start_byte": 1,
-     "start_bit": 6,
-     "bit_length": 2,
-     "label": "sync on off"
     },
     "front_wind_mode": {
      "start_byte": 2,
@@ -123,57 +134,50 @@
      },
      "label": "front wind mode"
     },
-    "fr_seat_blowing_level": {
-     "start_byte": 5,
-     "start_bit": 0,
-     "bit_length": 2,
-     "label": "fr seat blowing level"
-    },
-    "hvac_seat_heat_right": {
-     "start_byte": 5,
-     "start_bit": 2,
-     "bit_length": 2,
-     "role": "hvac.seat_heat_right",
-     "label": "fr seat warmer level"
-    },
-    "fl_seat_blowing_level": {
-     "start_byte": 5,
-     "start_bit": 4,
-     "bit_length": 2,
-     "label": "fl seat blowing level"
-    },
-    "hvac_seat_heat_left": {
-     "start_byte": 5,
-     "start_bit": 6,
-     "bit_length": 2,
-     "role": "hvac.seat_heat_left",
-     "label": "fl seat warmer level"
-    },
     "outside_temp": {
      "start_byte": 7,
      "factor": 1.8,
      "offset": -40.0,
-     "signed": true,
+     "min_value": -50,
+     "max_value": 70,
+     "invalid": [
+      0
+     ],
      "role": "outside.temp",
      "unit": "°C",
      "label": "outside temp"
+    },
+    "hvac_defrost_rear": {
+     "start_byte": 0,
+     "bits": {
+      "rear defrost on off": {
+       "bit": 1,
+       "role": "hvac.defrost_rear"
+      }
+     }
+    },
+    "sync_on_off": {
+     "start_byte": 1,
+     "start_bit": 6,
+     "bit_length": 2,
+     "label": "sync on off"
     }
    }
   },
   "0x06": {
    "name": "Message 0x06",
    "signals": {
-    "rear_wind_level": {
-     "start_byte": 0,
-     "start_bit": 0,
-     "bit_length": 4,
-     "label": "rear wind level"
-    },
     "rear_air_on_off": {
      "start_byte": 0,
      "bits": {
       "rear air on off": 7
      }
+    },
+    "rear_wind_level": {
+     "start_byte": 0,
+     "start_bit": 0,
+     "bit_length": 4,
+     "label": "rear wind level"
     },
     "rear_wind_mode": {
      "start_byte": 1,
@@ -187,12 +191,21 @@
   "0x0A": {
    "name": "Message 0x0A",
    "signals": {
-    "door_trunk": {
+    "door_rear_left": {
      "start_byte": 1,
      "bits": {
-      "tail box door": {
-       "bit": 3,
-       "role": "door.trunk"
+      "left back door": {
+       "bit": 5,
+       "role": "door.rear_left"
+      }
+     }
+    },
+    "door_front_left": {
+     "start_byte": 1,
+     "bits": {
+      "left front door": {
+       "bit": 7,
+       "role": "door.front_left"
       }
      }
     },
@@ -205,15 +218,6 @@
       }
      }
     },
-    "door_rear_left": {
-     "start_byte": 1,
-     "bits": {
-      "left back door": {
-       "bit": 5,
-       "role": "door.rear_left"
-      }
-     }
-    },
     "door_front_right": {
      "start_byte": 1,
      "bits": {
@@ -223,12 +227,12 @@
       }
      }
     },
-    "door_front_left": {
+    "door_trunk": {
      "start_byte": 1,
      "bits": {
-      "left front door": {
-       "bit": 7,
-       "role": "door.front_left"
+      "tail box door": {
+       "bit": 3,
+       "role": "door.trunk"
       }
      }
     }
@@ -278,23 +282,23 @@
   },
   {
    "cmd": "0x05",
-   "data": "01",
+   "data": "40",
    "expect": {
-    "front defrost on off": true
+    "ac on off": true
    }
   },
   {
    "cmd": "0x06",
-   "data": "01",
+   "data": "80",
    "expect": {
-    "rear_wind_level": 1.0
+    "rear air on off": true
    }
   },
   {
    "cmd": "0x0A",
-   "data": "00 08",
+   "data": "00 20",
    "expect": {
-    "tail box door": true
+    "left back door": true
    }
   }
  ]

@@ -31,21 +31,21 @@
   "0x11": {
    "name": "Message 0x11",
    "signals": {
-    "lights_parking": {
-     "start_byte": 0,
-     "bits": {
-      "illlight": {
-       "bit": 1,
-       "role": "lights.parking"
-      }
-     }
-    },
     "gear_reverse": {
      "start_byte": 0,
      "bits": {
       "back car state": {
        "bit": 2,
        "role": "gear.reverse"
+      }
+     }
+    },
+    "lights_parking": {
+     "start_byte": 0,
+     "bits": {
+      "illlight": {
+       "bit": 1,
+       "role": "lights.parking"
       }
      }
     },
@@ -60,7 +60,17 @@
     },
     "wheel_key": {
      "start_byte": 2,
-     "label": "wheel key"
+     "label": "wheel key",
+     "values": {
+      "1": "volume +",
+      "2": "volume -",
+      "3": "mute",
+      "4": "voice",
+      "5": "answer",
+      "8": "previous",
+      "9": "next",
+      "12": "mode"
+     }
     }
    }
   },
@@ -76,30 +86,19 @@
       }
      }
     },
+    "vehicle_speed": {
+     "start_byte": 3,
+     "size": 2,
+     "role": "vehicle.speed",
+     "unit": "km/h",
+     "label": "current speed"
+    },
     "door_hood": {
      "start_byte": 1,
      "bits": {
       "front box door": {
        "bit": 2,
        "role": "door.hood"
-      }
-     }
-    },
-    "door_trunk": {
-     "start_byte": 1,
-     "bits": {
-      "tail box door": {
-       "bit": 3,
-       "role": "door.trunk"
-      }
-     }
-    },
-    "door_rear_right": {
-     "start_byte": 1,
-     "bits": {
-      "right back door": {
-       "bit": 4,
-       "role": "door.rear_right"
       }
      }
     },
@@ -112,30 +111,12 @@
       }
      }
     },
-    "door_front_right": {
-     "start_byte": 1,
-     "bits": {
-      "right front door": {
-       "bit": 6,
-       "role": "door.front_right"
-      }
-     }
-    },
     "door_front_left": {
      "start_byte": 1,
      "bits": {
       "left front door": {
        "bit": 7,
        "role": "door.front_left"
-      }
-     }
-    },
-    "turn_right": {
-     "start_byte": 2,
-     "bits": {
-      "right turn light": {
-       "bit": 0,
-       "role": "turn.right"
       }
      }
     },
@@ -148,26 +129,65 @@
       }
      }
     },
-    "vehicle_speed": {
-     "start_byte": 3,
-     "size": 2,
-     "role": "vehicle.speed",
-     "unit": "km/h",
-     "label": "current speed"
+    "door_rear_right": {
+     "start_byte": 1,
+     "bits": {
+      "right back door": {
+       "bit": 4,
+       "role": "door.rear_right"
+      }
+     }
+    },
+    "door_front_right": {
+     "start_byte": 1,
+     "bits": {
+      "right front door": {
+       "bit": 6,
+       "role": "door.front_right"
+      }
+     }
+    },
+    "turn_right": {
+     "start_byte": 2,
+     "bits": {
+      "right turn light": {
+       "bit": 0,
+       "role": "turn.right"
+      }
+     }
+    },
+    "door_trunk": {
+     "start_byte": 1,
+     "bits": {
+      "tail box door": {
+       "bit": 3,
+       "role": "door.trunk"
+      }
+     }
     }
    }
   }
  },
  "wheel_keys": {
   "cmd": "0x11",
-  "code_byte": 2
+  "code_byte": 2,
+  "names": {
+   "1": "volume +",
+   "2": "volume -",
+   "3": "mute",
+   "4": "voice",
+   "5": "answer",
+   "8": "previous",
+   "9": "next",
+   "12": "mode"
+  }
  },
  "examples": [
   {
    "cmd": "0x11",
-   "data": "02",
+   "data": "04",
    "expect": {
-    "illlight": true
+    "back car state": true
    }
   },
   {

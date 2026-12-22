@@ -28,51 +28,6 @@
   "0x02": {
    "name": "Message 0x02",
    "signals": {
-    "hvac_defrost_rear": {
-     "start_byte": 0,
-     "bits": {
-      "rear defrost on off": {
-       "bit": 0,
-       "role": "hvac.defrost_rear"
-      }
-     }
-    },
-    "hvac_defrost_front": {
-     "start_byte": 0,
-     "bits": {
-      "front defrost on off": {
-       "bit": 1,
-       "role": "hvac.defrost_front"
-      }
-     }
-    },
-    "hvac_dual": {
-     "start_byte": 0,
-     "bits": {
-      "dual on off": {
-       "bit": 2,
-       "role": "hvac.dual"
-      }
-     }
-    },
-    "hvac_auto": {
-     "start_byte": 0,
-     "bits": {
-      "auto light1": {
-       "bit": 3,
-       "role": "hvac.auto"
-      }
-     }
-    },
-    "hvac_recirculation": {
-     "start_byte": 0,
-     "bits": {
-      "air recirc on off": {
-       "bit": 5,
-       "role": "hvac.recirculation"
-      }
-     }
-    },
     "hvac_ac": {
      "start_byte": 0,
      "bits": {
@@ -90,6 +45,58 @@
        "role": "hvac.power"
       }
      }
+    },
+    "hvac_recirculation": {
+     "start_byte": 0,
+     "bits": {
+      "air recirc on off": {
+       "bit": 5,
+       "role": "hvac.recirculation"
+      }
+     }
+    },
+    "hvac_auto": {
+     "start_byte": 0,
+     "bits": {
+      "auto light1": {
+       "bit": 3,
+       "role": "hvac.auto"
+      }
+     }
+    },
+    "hvac_dual": {
+     "start_byte": 0,
+     "bits": {
+      "dual on off": {
+       "bit": 2,
+       "role": "hvac.dual"
+      }
+     }
+    },
+    "hvac_defrost_front": {
+     "start_byte": 0,
+     "bits": {
+      "front defrost on off": {
+       "bit": 1,
+       "role": "hvac.defrost_front"
+      }
+     }
+    },
+    "hvac_temp_left": {
+     "start_byte": 2,
+     "min_value": 14,
+     "max_value": 33,
+     "role": "hvac.temp_left",
+     "unit": "°C",
+     "label": "front left temp"
+    },
+    "hvac_temp_right": {
+     "start_byte": 3,
+     "min_value": 14,
+     "max_value": 33,
+     "role": "hvac.temp_right",
+     "unit": "°C",
+     "label": "front right temp"
     },
     "hvac_fan": {
      "start_byte": 1,
@@ -112,17 +119,14 @@
      },
      "label": "front wind mode"
     },
-    "hvac_temp_left": {
-     "start_byte": 2,
-     "role": "hvac.temp_left",
-     "unit": "°C",
-     "label": "front left temp"
-    },
-    "hvac_temp_right": {
-     "start_byte": 3,
-     "role": "hvac.temp_right",
-     "unit": "°C",
-     "label": "front right temp"
+    "hvac_defrost_rear": {
+     "start_byte": 0,
+     "bits": {
+      "rear defrost on off": {
+       "bit": 0,
+       "role": "hvac.defrost_rear"
+      }
+     }
     },
     "rear_temp": {
      "start_byte": 4,
@@ -133,24 +137,6 @@
   "0x05": {
    "name": "Message 0x05",
    "signals": {
-    "door_front_left": {
-     "start_byte": 0,
-     "bits": {
-      "left front door": {
-       "bit": 0,
-       "role": "door.front_left"
-      }
-     }
-    },
-    "door_front_right": {
-     "start_byte": 0,
-     "bits": {
-      "right front door": {
-       "bit": 1,
-       "role": "door.front_right"
-      }
-     }
-    },
     "door_rear_left": {
      "start_byte": 0,
      "bits": {
@@ -160,12 +146,30 @@
       }
      }
     },
+    "door_front_left": {
+     "start_byte": 0,
+     "bits": {
+      "left front door": {
+       "bit": 0,
+       "role": "door.front_left"
+      }
+     }
+    },
     "door_rear_right": {
      "start_byte": 0,
      "bits": {
       "right back door": {
        "bit": 3,
        "role": "door.rear_right"
+      }
+     }
+    },
+    "door_front_right": {
+     "start_byte": 0,
+     "bits": {
+      "right front door": {
+       "bit": 1,
+       "role": "door.front_right"
       }
      }
     },
@@ -223,28 +227,48 @@
    "signals": {
     "wheel_key": {
      "start_byte": 0,
-     "label": "wheel key"
+     "label": "wheel key",
+     "values": {
+      "1": "volume +",
+      "2": "volume -",
+      "3": "next",
+      "4": "previous",
+      "5": "answer / hang up",
+      "6": "mute",
+      "7": "mode",
+      "8": "answer"
+     }
     }
    }
   }
  },
  "wheel_keys": {
   "cmd": "0x01",
-  "code_byte": 0
+  "code_byte": 0,
+  "names": {
+   "1": "volume +",
+   "2": "volume -",
+   "3": "next",
+   "4": "previous",
+   "5": "answer / hang up",
+   "6": "mute",
+   "7": "mode",
+   "8": "answer"
+  }
  },
  "examples": [
   {
    "cmd": "0x02",
-   "data": "01",
+   "data": "40",
    "expect": {
-    "rear defrost on off": true
+    "ac on off": true
    }
   },
   {
    "cmd": "0x05",
-   "data": "01",
+   "data": "04",
    "expect": {
-    "left front door": true
+    "left back door": true
    }
   },
   {
