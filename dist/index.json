@@ -28,49 +28,52 @@
   {
    "id": "acura",
    "name": "Acura",
-   "revision": 2,
+   "revision": 3,
    "engine": ">=2.0",
    "makes": [
     "Acura"
    ],
    "profiles": [
-    "acura-oudiacura"
+    "acura-oudiacura",
+    "acura-xy-oudi-od-og-04"
    ],
-   "cars": 1,
+   "cars": 2,
    "models": {
     "Acura": [
      "Zdx"
     ]
    },
    "file": "acura.json",
-   "size": 3021,
-   "sha256": "5c1692a4ed7916faff1a189578003aabf7478dffc15d69b6c4ddfa0440675522"
+   "size": 5633,
+   "sha256": "7b43a57e56903d2af8147c757073b95a58a02a97d47ed4faf3db3da17c71fbfc"
   },
   {
    "id": "alfa",
    "name": "Alfa Romeo",
-   "revision": 2,
-   "engine": ">=2.0",
+   "revision": 3,
+   "engine": ">=2.1",
    "makes": [
     "Alfa"
    ],
    "profiles": [
-    "alfa-bagooalfa"
+    "alfa-bagooalfa",
+    "alfa-xy-raise-1055004"
    ],
-   "cars": 1,
+   "cars": 4,
    "models": {
     "Alfa Romeo": [
-     "Alfaromeo"
+     "Alfaromeo",
+     "Tronic"
     ]
    },
    "file": "alfa.json",
-   "size": 2743,
-   "sha256": "7e6a89cfad46d0ea54084628507357c72cabcace541e30fee5acc44642b9e230"
+   "size": 10380,
+   "sha256": "f8961014d1dfface50e4b1ecbfa64c69a898cbcd7639ecd539893fdfff834028"
   },
   {
    "id": "audi",
    "name": "Audi",
-   "revision": 6,
+   "revision": 7,
    "engine": ">=2.7",
    "makes": [
     "Audi"
@@ -84,16 +87,22 @@
     "audi-oudiaudiq5",
     "audi-reaudi",
     "audi-spaudi",
-    "audi-spaudi2"
+    "audi-spaudi2",
+    "audi-xy-bsj-9010001",
+    "audi-xy-bsj-od-ad-02",
+    "audi-xy-luzheng-4003006"
    ],
-   "cars": 54,
+   "cars": 67,
    "models": {
     "Audi": [
+     "A1",
      "A3",
      "A4",
      "A4L",
+     "A5",
      "A6",
      "A6L",
+     "Q2",
      "Q3",
      "Q5",
      "Q5L",
@@ -106,14 +115,47 @@
     ]
    },
    "file": "audi.json",
-   "size": 69761,
-   "sha256": "9005f2ef0ba8bdae7aa30fe07fec0994fc55cd371ff777a1e8ba7906fb54a83a"
+   "size": 91851,
+   "sha256": "b49274982c8be4b80d17b35805ad0b045ae5bc4e72fafd14c716e29fad536989"
+  },
+  {
+   "id": "baic",
+   "name": "BAIC",
+   "revision": 1,
+   "engine": ">=2.1",
+   "makes": [
+    "BAIC"
+   ],
+   "profiles": [
+    "baic-xy-oudi-od-bq-02",
+    "baic-xy-oudi-od-bq-23",
+    "baic-xy-oudi-od-bq-24",
+    "baic-xy-oudi-od-bq-29",
+    "baic-xy-oudi-od-bq-31",
+    "baic-xy-raise-g-rz-gil54"
+   ],
+   "cars": 9,
+   "models": {
+    "BAIC": [
+     "Beijing Mofang",
+     "Beijing X3",
+     "BJ30",
+     "EC220",
+     "EC3",
+     "Leichi Xin V80",
+     "Ruisheng Wangpai M7",
+     "Ruixiang X5"
+    ]
+   },
+   "file": "baic.json",
+   "size": 24266,
+   "sha256": "01091e75e35f95c7747825b01b7ae1b7c3b27acffa0ff0ef044d4663d4d39c2f"
   },
   {
    "id": "baojun",
    "name": "Baojun",
-   "revision": 3,
-   "engine": ">=2.1",
+   "revision": 4,
+   "engine": ">=2.4",
    "makes": [
     "Baojun",
     "Wuling"
@@ -122,9 +164,10 @@
     "baojun-bnrbaojunprotol",
     "baojun-hdbaojun",
     "baojun-oudibaojunprotol",
-    "baojun-rebaojun"
+    "baojun-rebaojun",
+    "baojun-xy-oudi-od-bj-02"
    ],
-   "cars": 46,
+   "cars": 54,
    "models": {
     "Baojun": [
      "360",
@@ -132,26 +175,32 @@
      "530",
      "560",
      "730",
+     "RC-6",
+     "RM5",
      "RS3",
      "RS5"
     ],
     "Wuling": [
      "Jiachen",
+     "Lingshi Golden Truck",
      "S3",
+     "Starlight 560",
+     "Starlight 730",
      "VICTORY",
+     "Wu Ling Star",
      "XingChen",
      "Xingchi",
      "XingGuang"
     ]
    },
    "file": "baojun.json",
-   "size": 35491,
-   "sha256": "9a49afe97d4c691825d7520f7769431670933d5863e42808b9a2421590005058"
+   "size": 44119,
+   "sha256": "43de583d9d18bf07e95f046201e096484484b86e8c451316c3d6ad1c2a6dfef0"
   },
   {
    "id": "bba",
    "name": "BMW, Mercedes-Benz, Audi (BBA box)",
-   "revision": 5,
+   "revision": 6,
    "engine": ">=2.1",
    "makes": [
     "Audi",
@@ -198,32 +247,36 @@
     ]
    },
    "file": "bba.json",
-   "size": 13956,
-   "sha256": "d1b70b9014727f7eb17c0967732f65df20c9a691e6d9bbd3990ac5514a9ebe3e"
+   "size": 14003,
+   "sha256": "1d96845f5be407cfbc557f6d9fc6863d4ccd8bf8b528ed46540a45bbe3d73e2b"
   },
   {
    "id": "bentley",
    "name": "Bentley",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "Bentley"
    ],
    "profiles": [
-    "bentley-lzbentley"
+    "bentley-lzbentley",
+    "bentley-xy-luzheng-4021001"
    ],
-   "cars": 3,
+   "cars": 5,
    "models": {
-    "Bentley": []
+    "Bentley": [
+     "Continental",
+     "Flying Spur"
+    ]
    },
    "file": "bentley.json",
-   "size": 10404,
-   "sha256": "cc0eb417e1de388c6f5c7f087214d5d6f00f3e0f6d6484f5f6c93381c1066f7c"
+   "size": 18443,
+   "sha256": "72de31bfc1ef9fc01d8dbc1b3f9fd6c00a136d666f44deadc19b82e7bf550dd4"
   },
   {
    "id": "benz",
    "name": "Mercedes-Benz",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.4",
    "makes": [
     "BAIC",
@@ -242,15 +295,27 @@
     "benz-raisebenz",
     "benz-spbenz",
     "benz-spbenzvito",
-    "benz-xbsbenzvito"
+    "benz-xbsbenzvito",
+    "benz-xy-dogen-6006002",
+    "benz-xy-luzheng-4006002",
+    "benz-xy-luzheng-4006005",
+    "benz-xy-luzheng-4033006",
+    "benz-xy-luzheng-c200-fully-disassembled",
+    "benz-xy-oudi-7008014",
+    "benz-xy-oudi-od-bz-09",
+    "benz-xy-raise-1034025"
    ],
-   "cars": 131,
+   "cars": 198,
    "models": {
     "BAIC": [
      "BJ90"
     ],
     "Mercedes-Benz": [
+     "A-Class",
      "A180",
+     "Actros",
+     "Axor",
+     "B-Class",
      "B200",
      "BenzA",
      "BenzB",
@@ -259,57 +324,79 @@
      "BenzML",
      "BenzS",
      "C Class",
+     "C-Class W204",
      "C180",
      "C200",
      "C260",
      "Cla",
-     "Cls",
+     "CLK",
+     "CLS",
      "CLS300",
      "E Class",
+     "E-Class",
      "E200",
      "E260",
      "E300",
      "E300L",
      "E350",
+     "G 63",
+     "G-Class",
      "G350",
      "G55",
-     "Gla",
+     "GL",
+     "GLA",
      "GLA200",
+     "GLA200 20215-2019",
      "Glc",
-     "Gle",
+     "GLE",
      "GLE43",
      "Glk",
+     "GLK-Class",
      "GLK300",
      "GLK350",
      "Metris",
+     "ML",
+     "ML-Class",
      "ML320",
      "ML350",
      "ML350CDI",
      "ML400",
+     "NTG 4.0 System",
+     "R 350",
      "R Class",
      "R320",
+     "S CLASS",
+     "S-Class",
      "S350",
+     "S500",
      "SL300",
-     "Slk",
+     "SLK",
      "SLK200",
      "Smart",
      "Sprinter",
+     "Trucks",
+     "Unimog",
+     "V 260",
+     "V-Class",
+     "Vaneo",
      "Viano",
      "Vito",
-     "W203"
+     "W203",
+     "Zetros"
     ]
    },
    "file": "benz.json",
-   "size": 93741,
-   "sha256": "c58e735ed191caf66315f864b02604722b98d5dd11b9eaec96c8a4adcd5af1ad"
+   "size": 147215,
+   "sha256": "cc57d2055235ea713203e179b4de976c4e7d9f189270fb5f8d5298b234000475"
   },
   {
    "id": "besturn",
    "name": "Besturn",
-   "revision": 6,
+   "revision": 7,
    "engine": ">=2.7",
    "makes": [
     "Besturn",
+    "FAW",
     "Haval"
    ],
    "profiles": [
@@ -322,12 +409,14 @@
     "besturn-hdbentengb50",
     "besturn-hdbentengb90",
     "besturn-hdbentengx40",
+    "besturn-oudibenteng",
     "besturn-rebenteng",
     "besturn-rebenteng09b50",
     "besturn-rebenteng14b70",
-    "besturn-rebentengx80"
+    "besturn-rebentengx80",
+    "besturn-xy-oudi-od-yq-09"
    ],
-   "cars": 41,
+   "cars": 44,
    "models": {
     "Besturn": [
      "MODELB30",
@@ -340,6 +429,11 @@
      "MODELX40",
      "MODELX80"
     ],
+    "FAW": [
+     "Bestune B30 EV",
+     "Bestune NAT / E05",
+     "Bestune T33"
+    ],
     "Haval": [
      "H2",
      "H6",
@@ -347,14 +441,14 @@
     ]
    },
    "file": "besturn.json",
-   "size": 66127,
-   "sha256": "6acd9610c94be32e29b367b02fdb371f655b3558e7c1b82a4f8335579d9c440a"
+   "size": 82467,
+   "sha256": "07abc378116b0177df0bb81b0f75716742635f40360595b0645aa29c934852ad"
   },
   {
    "id": "bisu",
    "name": "Bisu",
-   "revision": 3,
-   "engine": ">=2.1",
+   "revision": 4,
+   "engine": ">=2.4",
    "makes": [
     "Bisu"
    ],
@@ -371,14 +465,14 @@
     ]
    },
    "file": "bisu.json",
-   "size": 16244,
-   "sha256": "7704cebcaf13081702859ce1d14a661f09e1783dfe5c18f7b43a92f9c8b6b461"
+   "size": 16799,
+   "sha256": "1bc8550a3d937e1341a5a96398f6730ab6871cdaf459a65acf8865b18c9fb412"
   },
   {
    "id": "bj",
    "name": "BAIC BJ",
-   "revision": 5,
-   "engine": ">=2.1",
+   "revision": 6,
+   "engine": ">=2.4",
    "makes": [
     "BAIC",
     "Changhe"
@@ -419,13 +513,13 @@
     ]
    },
    "file": "bj.json",
-   "size": 37455,
-   "sha256": "957d8e594aae781a788704e6b694a2cfcc59f9f89243f461fce878e74f0923f0"
+   "size": 38203,
+   "sha256": "a777358b0368409ca66ba390fc15d45ff7f62cb58576f89e0d1c0e0238a9dd57"
   },
   {
    "id": "bjev",
    "name": "BAIC BJEV",
-   "revision": 5,
+   "revision": 6,
    "engine": ">=2.1",
    "makes": [
     "BAIC"
@@ -433,9 +527,10 @@
    "profiles": [
     "bjev-odbaicev",
     "bjev-odbaicev160",
-    "bjev-rebaicev"
+    "bjev-rebaicev",
+    "bjev-xy-oudi-od-bq-18"
    ],
-   "cars": 12,
+   "cars": 13,
    "models": {
     "BAIC": [
      "BJEV",
@@ -444,18 +539,19 @@
      "BJEV EU5",
      "BJEV EV160",
      "BJEV EX360",
+     "BJEV EX5",
      "Dynasty M7",
      "Senova Shenbao D50"
     ]
    },
    "file": "bjev.json",
-   "size": 18277,
-   "sha256": "ca847baad9f3abe7670dce1cd1ec94006c3d5bfd5ca0136a1b3695697fa3e9cd"
+   "size": 21066,
+   "sha256": "a74ef2ba0690db79b0d93f99d91dffe56cd8a6b98cb9f92eaec5243883c14fd6"
   },
   {
    "id": "bmw",
    "name": "BMW",
-   "revision": 6,
+   "revision": 7,
    "engine": ">=2.8",
    "makes": [
     "BMW"
@@ -464,6 +560,7 @@
     "bmw-hdbmw",
     "bmw-hdbmw02",
     "bmw-hdbmw03",
+    "bmw-hdbmw04",
     "bmw-ksw-cic",
     "bmw-lzbmwe46",
     "bmw-lzbmwe90",
@@ -474,13 +571,32 @@
     "bmw-odbmwmini",
     "bmw-odbmwnbt",
     "bmw-rebmw",
-    "bmw-spbmw"
+    "bmw-spbmw",
+    "bmw-spbmwmini",
+    "bmw-xy-hiworld-bm03",
+    "bmw-xy-luzheng-4004013",
+    "bmw-xy-luzheng-bmw-2",
+    "bmw-xy-oudi-od-bm-04",
+    "bmw-xy-raise-1043010"
    ],
-   "cars": 77,
+   "cars": 98,
    "models": {
     "BMW": [
+     "1 Series F20",
+     "120",
+     "120I",
+     "130I",
+     "3 Series",
+     "3 Series E46",
+     "3 Series E90",
+     "3 Series E92",
+     "3 Series E93",
+     "3 Series F35",
      "318I",
      "320I",
+     "325I",
+     "5 Series E60",
+     "7 Series",
      "BMW1",
      "BMW3",
      "BMW5",
@@ -488,28 +604,55 @@
      "CIC CIC-1025",
      "CIC CIC-65",
      "CIC CIC-88",
+     "E39",
      "E39 E39",
+     "E53",
      "E53 E53",
      "E81",
+     "EVO System",
      "F1X",
      "MINI",
      "NBT NBT-1025",
      "NBT NBT-65",
      "NBT NBT-88",
      "X1",
+     "X1 E84",
      "X3",
      "X5"
     ]
    },
    "file": "bmw.json",
-   "size": 87599,
-   "sha256": "8e1b290f741e597429cc2aadc2cb1444518c0f317493e4785d4f2590692716aa"
+   "size": 135108,
+   "sha256": "4cd9542c9a4359010f5c52d72356b7e7c03fc48eec5b91232807eeee992a10d4"
+  },
+  {
+   "id": "borgward",
+   "name": "Borgward",
+   "revision": 1,
+   "engine": ">=2.1",
+   "makes": [
+    "Borgward"
+   ],
+   "profiles": [
+    "borgward-xy-oudi-od-bw-01",
+    "borgward-xy-oudi-od-bw-02"
+   ],
+   "cars": 4,
+   "models": {
+    "Borgward": [
+     "BX5",
+     "BX7"
+    ]
+   },
+   "file": "borgward.json",
+   "size": 11636,
+   "sha256": "2aad903a3e7751302b1540abb053271f00b8690a9f54f6cf502ce0c0911242a8"
   },
   {
    "id": "buick",
    "name": "Buick",
-   "revision": 3,
-   "engine": ">=2.1",
+   "revision": 4,
+   "engine": ">=2.4",
    "makes": [
     "Buick",
     "Cadillac",
@@ -520,9 +663,11 @@
     "buick-bsjgm",
     "buick-hdgmvec",
     "buick-oudigm",
-    "buick-oudigmc"
+    "buick-oudigmc",
+    "buick-xy-dogen-6026006",
+    "buick-xy-dogen-gmf1"
    ],
-   "cars": 127,
+   "cars": 129,
    "models": {
     "Buick": [
      "Enclave",
@@ -537,6 +682,7 @@
      "GL8 28T",
      "Gmc Gmc",
      "Lacrosse",
+     "Park Avenue",
      "Regal",
      "Verano",
      "Verano Gs"
@@ -561,13 +707,13 @@
     ]
    },
    "file": "buick.json",
-   "size": 58123,
-   "sha256": "369e1222c6f1f91129c95e1b8c60b54579a486569a7e8b4a37d5372d1d38590f"
+   "size": 72396,
+   "sha256": "c4e6e174962fb0271cd74dcb5fa3a7d24f868b8e1be515555ad14ada30f3c94d"
   },
   {
    "id": "byd",
    "name": "BYD",
-   "revision": 5,
+   "revision": 6,
    "engine": ">=2.7",
    "makes": [
     "BYD",
@@ -586,15 +732,19 @@
     "byd-hdbyd",
     "byd-huachenyubydall",
     "byd-oudibyd",
-    "byd-rcwbyd"
+    "byd-rcwbyd",
+    "byd-xy-oudi-od-pyt-04"
    ],
-   "cars": 77,
+   "cars": 87,
    "models": {
     "BYD": [
+     "Denza",
      "E1",
      "E2",
      "E3",
+     "E5",
      "E6",
+     "E7",
      "F3",
      "G5",
      "MODELF6",
@@ -608,58 +758,72 @@
      "ModelYuan",
      "ModelYuanNewEnergy",
      "Qin",
+     "Qin 80",
+     "S1",
      "S6",
      "S7",
+     "Sirui",
+     "Song DM",
+     "T4 Light Truck",
+     "T5 24V",
+     "T50",
      "Tang"
     ],
     "Isuzu": [
      "D-MAX",
      "MU-X"
     ],
-    "LADA": [
+    "Lada": [
      "Vesta",
      "Vesta Cng"
     ]
    },
    "file": "byd.json",
-   "size": 81432,
-   "sha256": "6d2504613c0c766719a2807feab88667e62cbb9bd90790e69e1da7ad54478ee7"
+   "size": 88362,
+   "sha256": "d08a3954e99bac904e85c50dca4c502b658da4141873a329c879f8eba29b08ae"
   },
   {
    "id": "cadillac",
    "name": "Cadillac",
-   "revision": 3,
-   "engine": ">=2.1",
+   "revision": 4,
+   "engine": ">=2.4",
    "makes": [
     "Cadillac"
    ],
    "profiles": [
     "cadillac-hdcadillac",
     "cadillac-lzcadillac",
-    "cadillac-odkaired"
+    "cadillac-odkaired",
+    "cadillac-xy-dogen-6020005",
+    "cadillac-xy-oudi-od-kdlk-06",
+    "cadillac-xy-oudi-od-kdlk-08"
    ],
-   "cars": 17,
+   "cars": 21,
    "models": {
     "Cadillac": [
      "Ats",
      "Ats L",
+     "CT5",
      "Cts",
      "Escalade",
      "Kaired",
      "SLS",
      "Srx",
+     "XLR",
+     "XT4",
+     "XT5",
      "Xts"
     ]
    },
    "file": "cadillac.json",
-   "size": 21739,
-   "sha256": "25961f43e29e54937ce928871c1cc9f8cf994c1b73e0f0b540c08a40c63e0b6b"
+   "size": 39683,
+   "sha256": "5f00e52c9bce8b4e0ac4b0583af081fdeea3a9ac8640b946ab5151cf8c9d1282"
   },
   {
    "id": "changan",
    "name": "Changan",
-   "revision": 3,
-   "engine": ">=2.1",
+   "revision": 4,
+   "engine": ">=2.4",
    "makes": [
     "Changan",
     "Fiat"
@@ -673,27 +837,50 @@
     "changan-odchanganyx",
     "changan-oudichangancs75",
     "changan-rechangancs75",
-    "changan-rechanganv7"
+    "changan-rechanganv7",
+    "changan-xy-hiworld-cn10",
+    "changan-xy-oudi-7017020",
+    "changan-xy-oudi-od-ca-08"
    ],
-   "cars": 108,
+   "cars": 160,
    "models": {
     "Changan": [
-     "Alsvin V7",
+     "ALSVIN",
+     "ALSVIN V7",
+     "Auchan COS1",
      "Benben Ev",
+     "Cosmos EV",
      "CS15",
      "CS15 E PRO",
+     "CS15 E-Pro",
      "CS35",
      "CS35 PLUS",
      "CS55",
      "CS75",
      "CS85",
      "CS95",
-     "Eado",
+     "EADO",
+     "EADO DT",
+     "Hunter",
+     "Kuayue Xingguang EV",
+     "Kuayue Xingta S5",
+     "Lalaman",
+     "LINMAX",
      "Linxuan",
      "Lumin",
      "Oshan",
+     "Oshan Auchan A600",
+     "Oshan Auchan ChangXing",
+     "Oshan Auchan CX70",
+     "Oshan Auchan Kesai",
+     "Oshan Auchan Kesai Pro",
+     "Oshan Auchan KeShang",
+     "Oshan Auchan X7",
+     "Oshan Auchan X70A",
      "Oshan Benni",
-     "Oshan COS1 Pro",
+     "Oshan COS1",
+     "Oshan COS1 PRO",
+     "Oshan Hunter",
      "Oshan Oushang",
      "Oshan Oushang A600",
      "Oshan Oushang A800",
@@ -716,35 +903,43 @@
     ]
    },
    "file": "changan.json",
-   "size": 78863,
-   "sha256": "5fa0ae862ee12431102601da511b2724192ad656f107b0cb2b21d251b505ec4a"
+   "size": 101085,
+   "sha256": "e5eaed5684826fcec8e29013100e97bcf50615be6974e5344b11dfac32be3731"
   },
   {
    "id": "changhe",
    "name": "Changhe",
-   "revision": 2,
+   "revision": 3,
    "engine": ">=2.1",
    "makes": [
     "Changhe"
    ],
    "profiles": [
-    "changhe-odchangheq7"
+    "changhe-odchangheq7",
+    "changhe-xy-oudi-od-bq-28"
    ],
-   "cars": 1,
+   "cars": 2,
    "models": {
-    "Changhe": []
+    "Changhe": [
+     "M70"
+    ]
    },
    "file": "changhe.json",
-   "size": 7253,
-   "sha256": "f5ed38efa76c8cd8f0c78f0163e802512ef5ad594a907c659cfa058098f5e46a"
+   "size": 9774,
+   "sha256": "32a5c15f3612a48cdf46668ece999a6d6e5616287906f8d57165eea7073b20fd"
   },
   {
    "id": "chery",
    "name": "Chery",
-   "revision": 5,
+   "revision": 6,
    "engine": ">=2.4",
    "makes": [
     "Chery",
+    "Cowin",
+    "Exeed",
+    "Jetour",
+    "Karry",
+    "Rely",
     "Sinogold"
    ],
    "profiles": [
@@ -758,9 +953,14 @@
     "chery-odkaiyix3",
     "chery-odkaiyixuanjie",
     "chery-odmaserati",
-    "chery-rechery"
+    "chery-rechery",
+    "chery-spchery",
+    "chery-xy-oudi-od-qh-01",
+    "chery-xy-oudi-od-qr-08",
+    "cowin-xy-oudi-od-qr-04",
+    "exeed-xy-oudi-od-qr-14"
    ],
-   "cars": 83,
+   "cars": 110,
    "models": {
     "Chery": [
      "3X E",
@@ -769,6 +969,9 @@
      "Ant",
      "Arizet",
      "Arizet Other",
+     "Arrizo 3XE",
+     "Arrizo 5",
+     "Arrizo 7",
      "ARZ E",
      "DR F35",
      "EQ1",
@@ -777,6 +980,7 @@
      "Ice Cream",
      "Jetour",
      "Jetour X90",
+     "KaiYi X3",
      "KAIYIX3",
      "KAIYIX3PRO",
      "KaiyiXuandu",
@@ -784,33 +988,60 @@
      "KaiyiXuanjiePro",
      "Little Ant Eq 1",
      "MY2",
+     "Qihang T6",
      "QQ",
+     "QQ Ice Cream",
      "Quattroporte",
      "SHENG DAI",
      "TAO HAPPY",
      "Tiger",
+     "Tiggo 3",
+     "Tiggo 3X",
+     "Tiggo 3XE",
+     "Tiggo 5",
+     "Tiggo 8",
+     "Tiggo E",
      "TIGGO4"
+    ],
+    "Cowin": [
+     "V3"
+    ],
+    "Exeed": [
+     "TXL"
+    ],
+    "Jetour": [
+     "Dashing"
+    ],
+    "Karry": [
+     "Dolphin K5",
+     "K7",
+     "Xiaoka K7"
+    ],
+    "Rely": [
+     "R08",
+     "R08 EV"
     ],
     "Sinogold": [
      "Junxing"
     ]
    },
    "file": "chery.json",
-   "size": 96906,
-   "sha256": "c81b5282a82fcbc9e9bff36c7fd04a0479b6ad6d0717cce6998779601c37a320"
+   "size": 137897,
+   "sha256": "eade65ff11a8f1c4836e8675c779c7693e2d5162a67723fd77fd7ce267823a2e"
   },
   {
    "id": "chevrolet",
    "name": "Chevrolet",
-   "revision": 5,
-   "engine": ">=2.1",
+   "revision": 6,
+   "engine": ">=2.4",
    "makes": [
     "Buick",
     "Cadillac",
     "Chevrolet",
     "GMC",
     "Hummer",
-    "Opel"
+    "Opel",
+    "Saturn"
    ],
    "profiles": [
     "chevrolet-dggm",
@@ -818,9 +1049,10 @@
     "chevrolet-lzchevrolet",
     "chevrolet-odkopacprotol",
     "chevrolet-regm",
-    "chevrolet-spgmprotok"
+    "chevrolet-spgmprotok",
+    "saturn-xy-raise-g-rz-gm67"
    ],
-   "cars": 554,
+   "cars": 665,
    "models": {
     "Buick": [
      "Enclave",
@@ -834,6 +1066,8 @@
      "GL6",
      "GL8",
      "GL8 25S",
+     "GL8 28T",
+     "GL8 28T ES",
      "GL8 Avenir",
      "GL8 Es",
      "Lacrosse",
@@ -853,9 +1087,10 @@
     ],
     "Chevrolet": [
      "Avalanch",
+     "Avalanche",
      "Aveo",
      "Blazer",
-     "Boit",
+     "BOIT",
      "Camaro",
      "Canyon",
      "Captiva",
@@ -879,6 +1114,7 @@
      "Prisma",
      "S10",
      "Sail",
+     "Sail 3",
      "Silverado",
      "Silverado HD",
      "Sonic",
@@ -898,7 +1134,9 @@
      "Savana",
      "Sierra",
      "Terrain",
-     "Yukon"
+     "Yukon",
+     "Yukon Denali",
+     "Yukon XL Denali"
     ],
     "Hummer": [
      "H2",
@@ -916,66 +1154,78 @@
      "Corsa E",
      "Insignia",
      "Karl",
-     "Meriva",
+     "MERIVA",
      "Meriva B",
      "Mokka",
      "Mokka X",
+     "Movano",
      "Tigra",
      "Vectra",
+     "Vivaro",
      "Zafira"
+    ],
+    "Saturn": [
+     "Aura"
     ]
    },
    "file": "chevrolet.json",
-   "size": 111693,
-   "sha256": "2df05f613f936daba99d82c645bedd8f71fba9397466e758fd6ae41abcf72ce9"
+   "size": 135131,
+   "sha256": "38a403f4fbe39d66787770d4596bb29762d2dead3180982d9e11ba202434302a"
   },
   {
    "id": "chrysler",
    "name": "Chrysler",
-   "revision": 3,
-   "engine": ">=2.1",
+   "revision": 4,
+   "engine": ">=2.4",
    "makes": [
     "Chrysler"
    ],
    "profiles": [
-    "chrysler-lzchrysler"
+    "chrysler-lzchrysler",
+    "chrysler-xy-bsj-9004004",
+    "chrysler-xy-simple-rp5-ch-003",
+    "chrysler-xy-simple-rp5-ch-004"
    ],
-   "cars": 2,
+   "cars": 6,
    "models": {
     "Chrysler": [
-     "300C"
+     "200",
+     "300C",
+     "Sebring"
     ]
    },
    "file": "chrysler.json",
-   "size": 8408,
-   "sha256": "6cbaff2e299af3521fbad3cd9dd7fadf04a29759bb041cae7fc35920e1597384"
+   "size": 19287,
+   "sha256": "0fe64e0a37dd43f32c6e269d59406f0cae44d0c804403416bd0692566a8c917e"
   },
   {
    "id": "cnhtc",
    "name": "Sinotruk",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.0",
    "makes": [
     "Sinotruk"
    ],
    "profiles": [
-    "cnhtc-odcnhtc"
+    "cnhtc-odcnhtc",
+    "cnhtc-recnhtc"
    ],
-   "cars": 2,
+   "cars": 3,
    "models": {
     "Sinotruk": [
      "Howo",
-     "Sitrak"
+     "Sitrak",
+     "TS7"
     ]
    },
    "file": "cnhtc.json",
-   "size": 3438,
-   "sha256": "f07f5cf2c59e266e0ca3a2fda450cc9f23d6575ee42ae83b687100ce715927d7"
+   "size": 6914,
+   "sha256": "fb9def1a848a32673c7a43e24a85a615534e9e12f89716b2417a61ca2fd54d4e"
   },
   {
    "id": "daihatsu",
    "name": "Daihatsu",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "Daihatsu"
@@ -991,33 +1241,36 @@
    },
    "file": "daihatsu.json",
    "size": 3857,
-   "sha256": "876aeee4f0639cbea209bf04d49c2bc26dc86693a824c00699bc74802ebe234a"
+   "sha256": "39c5b9e5f81373d9ef25624c7c7f544189296e89032df1d9ca4ed037fd2f12eb"
   },
   {
    "id": "dayun",
    "name": "Dayun",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "Dayun"
    ],
    "profiles": [
-    "dayun-oudidayun"
+    "dayun-oudidayun",
+    "dayun-xy-oudi-od-dy-01"
    ],
-   "cars": 1,
+   "cars": 3,
    "models": {
     "Dayun": [
-     "YUANZHIM1"
+     "Y5",
+     "YUANZHIM1",
+     "Yuehu"
     ]
    },
    "file": "dayun.json",
-   "size": 7382,
-   "sha256": "a2ca548658247695ab8fd092dab6bbd4f989fd40efd7099d594585b6951f03ae"
+   "size": 12790,
+   "sha256": "74ad61818a098cc36835c6e45fe0ccbfb55be6302059b645daa534ae23a0fdba"
   },
   {
    "id": "dffd",
    "name": "Dongfeng Fengdu",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "Dongfeng"
@@ -1037,23 +1290,27 @@
     ]
    },
    "file": "dffd.json",
-   "size": 11148,
-   "sha256": "af0cc16f198d1e091045b912a70a3b5ff18ab503f1d12202a275614043249699"
+   "size": 11724,
+   "sha256": "885593c88f039e0217fb2aedc3995076446a3cdc5d29ded4242f5e3bb3243120"
   },
   {
    "id": "dffg",
    "name": "Dongfeng Fengguang",
-   "revision": 5,
-   "engine": ">=2.1",
+   "revision": 6,
+   "engine": ">=2.4",
    "makes": [
-    "Dongfeng"
+    "Dongfeng",
+    "Seres"
    ],
    "profiles": [
     "dffg-hddffg580",
     "dffg-oddf580protol",
-    "dffg-redf580protol"
+    "dffg-redf580protol",
+    "dffg-xy-hiworld-df17",
+    "dffg-xy-hiworld-od-df-26",
+    "seres-xy-oudi-od-sls-01"
    ],
-   "cars": 25,
+   "cars": 30,
    "models": {
     "Dongfeng": [
      "Fengguang",
@@ -1064,19 +1321,24 @@
      "Fengguang 560",
      "Fengguang 580PRO",
      "Fengguang E3",
+     "Fengguang FengGuang 580PRO",
      "Fengguang FG580",
+     "Fengguang IX5",
      "Fengguang S560"
+    ],
+    "Seres": [
+     "3"
     ]
    },
    "file": "dffg.json",
-   "size": 29195,
-   "sha256": "9ac29cd2f1653cff9bab6c8181b70c2ade012ad9c9faeb8b34e548a08f5c1261"
+   "size": 43200,
+   "sha256": "73929995f7133f73793a1865b60e26adfeee73ebd0d3e9787bb1e62a68c3f47e"
   },
   {
    "id": "dffs",
    "name": "Dongfeng Aeolus",
-   "revision": 3,
-   "engine": ">=2.1",
+   "revision": 4,
+   "engine": ">=2.4",
    "makes": [
     "Dongfeng"
    ],
@@ -1085,9 +1347,11 @@
     "dffs-hddf03",
     "dffs-oddffs18ax7",
     "dffs-oudidffsax7",
-    "dffs-redfprotol"
+    "dffs-redfprotol",
+    "dffs-xy-oudi-od-df-09",
+    "dffs-xy-oudi-od-df-10"
    ],
-   "cars": 59,
+   "cars": 65,
    "models": {
     "Dongfeng": [
      "Aeolus",
@@ -1096,24 +1360,28 @@
      "Aeolus AX4",
      "Aeolus AX5",
      "Aeolus AX7",
+     "Aeolus E70",
+     "Aeolus Fengshen AX7",
      "Aeolus Fengsheng A30",
      "Aeolus Fengsheng D27",
      "Aeolus Fengsheng EX1",
      "Aeolus Fengsheng X37",
      "Aeolus XIAOKANGC51",
      "Aeolus YIXUAN",
+     "Aeolus Yixuan GS",
+     "Aeolus Yixuan MAX",
      "Fengdu MX5"
     ]
    },
    "file": "dffs.json",
-   "size": 39681,
-   "sha256": "0f63e4f60858190b626e705b57ea923eed7820f07caa6e7cc89dd85346ca7d7d"
+   "size": 50268,
+   "sha256": "dd4d484158331bf419de8deb24a317da119a3a49e3ace54cade905aa847ef55a"
   },
   {
    "id": "dffx",
    "name": "Dongfeng Forthing",
-   "revision": 3,
-   "engine": ">=2.1",
+   "revision": 4,
+   "engine": ">=2.4",
    "makes": [
     "Dongfeng"
    ],
@@ -1122,84 +1390,160 @@
     "dffx-oddffxt5",
     "dffx-oddffxx5",
     "dffx-oddffxx5x6",
-    "dffx-rejoyearx5"
+    "dffx-rejoyearx5",
+    "dffx-xy-hiworld-df20"
    ],
-   "cars": 24,
+   "cars": 35,
    "models": {
     "Dongfeng": [
      "Forthing",
      "Forthing CM7 20215-2021",
+     "Forthing JingYi X5",
+     "Forthing Joyear S50",
+     "Forthing Joyear S50 EV",
      "Forthing JYS50",
      "Forthing JYX5",
      "Forthing JYX6",
+     "Forthing Leiting",
+     "Forthing Lingzhi EV",
      "Forthing M7",
      "Forthing S360EVE",
      "Forthing S50 Ev",
      "Forthing S50 Fuel",
+     "Forthing S60EVE",
+     "Forthing SX3",
+     "Forthing SX5",
      "Forthing SX6",
      "Forthing SX7H",
-     "Forthing T5"
+     "Forthing T5",
+     "Forthing Xinghai X5"
     ]
    },
    "file": "dffx.json",
-   "size": 36079,
-   "sha256": "ed2a21edcf1cdc4ae14e673ac9d9831e76e9f44bf154a4245644d8fc743292f6"
+   "size": 42907,
+   "sha256": "ccc81baf84a6fc5067e85d9681f50486596880052ecff4cac427ffafe61b6cf2"
   },
   {
    "id": "dftl",
    "name": "Dongfeng Tianlong",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "Dongfeng"
    ],
    "profiles": [
-    "dftl-oddftl"
+    "dftl-oddftl",
+    "dftl-xy-oudi-od-df-21"
    ],
-   "cars": 1,
+   "cars": 2,
    "models": {
     "Dongfeng": [
-     "Tianlong"
+     "Tianlong",
+     "Tianlong KL"
     ]
    },
    "file": "dftl.json",
-   "size": 5295,
-   "sha256": "9cd6f8181c2edcdd51e750fc898d4f8783160dccfe422b5649b2141b6e8fb415"
+   "size": 8882,
+   "sha256": "f050842a512d1eac351dd60d88a0af8e03ab842828760d450f290e44307e98d0"
   },
   {
    "id": "dodge",
    "name": "Dodge",
-   "revision": 3,
-   "engine": ">=2.1",
+   "revision": 4,
+   "engine": ">=2.4",
    "makes": [
     "Dodge",
-    "Fiat"
+    "Fiat",
+    "Ram"
    ],
    "profiles": [
     "dodge-bsjfiat",
     "dodge-cytdaoqi",
     "dodge-hechidodge",
-    "dodge-rewrangler"
+    "dodge-rewrangler",
+    "dodge-xy-simple-2013007",
+    "ram-xy-hiworld-ftf1",
+    "ram-xy-hiworld-jpf2"
    ],
-   "cars": 9,
+   "cars": 25,
    "models": {
     "Dodge": [
      "Challenger",
+     "Charger",
      "Journey",
-     "Ram"
+     "Ram",
+     "Ram 1500",
+     "Ram 2500",
+     "Ram 3500"
     ],
     "Fiat": [
      "Freemont"
+    ],
+    "Ram": [
+     "1500",
+     "1500 Classic",
+     "2500",
+     "700"
     ]
    },
    "file": "dodge.json",
-   "size": 23321,
-   "sha256": "16fe6fb98b50942438c855a1af3fe6bb4ed2a72406e6dad292571ebc09f8a45a"
+   "size": 36906,
+   "sha256": "0872f3d69a82160d182b32448ef262a9c802d1632330110e202760a903f501c2"
+  },
+  {
+   "id": "dongfeng",
+   "name": "Dongfeng",
+   "revision": 1,
+   "engine": ">=2.4",
+   "makes": [
+    "Dongfeng"
+   ],
+   "profiles": [
+    "dongfeng-reg44",
+    "dongfeng-xy-hiworld-3014031",
+    "dongfeng-xy-oudi-od-df-14",
+    "dongfeng-xy-oudi-od-df-18",
+    "dongfeng-xy-raise-1008034",
+    "dongfeng-xy-raise-7013004"
+   ],
+   "cars": 7,
+   "models": {
+    "Dongfeng": [
+     "Fukang ES600",
+     "G44",
+     "P15 MC EV",
+     "Sokon EC36 II"
+    ]
+   },
+   "file": "dongfeng.json",
+   "size": 34998,
+   "sha256": "08a1f95491a29be4a2b2c0f8f853a00138c4eb03bb48970c8c31fc3e41539292"
+  },
+  {
+   "id": "dorcen",
+   "name": "Dorcen",
+   "revision": 1,
+   "engine": ">=2.1",
+   "makes": [
+    "Dorcen"
+   ],
+   "profiles": [
+    "dorcen-xy-oudi-od-dc-01"
+   ],
+   "cars": 1,
+   "models": {
+    "Dorcen": [
+     "G70S"
+    ]
+   },
+   "file": "dorcen.json",
+   "size": 4172,
+   "sha256": "fd78453fbd8caf120960b5b6a7d00ce75c8f4e9726d440cd7263c0c972f6399b"
   },
   {
    "id": "ferrari",
    "name": "Ferrari",
-   "revision": 1,
+   "revision": 2,
    "engine": ">=2.0",
    "makes": [
     "Ferrari"
@@ -1213,20 +1557,24 @@
    },
    "file": "ferrari.json",
    "size": 2539,
-   "sha256": "d5a3e2002f6a97c752370c5464460f1920f61077c680a621cf94c88325734629"
+   "sha256": "2070af3be15e18e0fb843577cc95ff982efd4fc878ccbffcfccd32a7155bd614"
   },
   {
    "id": "fiat",
    "name": "Fiat",
-   "revision": 5,
-   "engine": ">=2.1",
+   "revision": 6,
+   "engine": ">=2.4",
    "makes": [
     "Alfa",
     "Chrysler",
     "Dodge",
     "Fiat",
+    "Ford",
     "Jeep",
-    "Maserati"
+    "Lancia",
+    "Maserati",
+    "Opel",
+    "Peugeot"
    ],
    "profiles": [
     "fiat-dgdodge",
@@ -1237,12 +1585,17 @@
     "fiat-odfiat",
     "fiat-odfiatviaggio",
     "fiat-refiat",
-    "fiat-sp14fiatprotok"
+    "fiat-sp14fiatprotok",
+    "fiat-xy-baogood-15002001",
+    "fiat-xy-hiworld-ft05",
+    "fiat-xy-hiworld-ft09",
+    "fiat-xy-raise-g-rz-fiat52"
    ],
-   "cars": 224,
+   "cars": 325,
    "models": {
     "Alfa Romeo": [
      "147",
+     "156",
      "159",
      "Giulia",
      "Giulietta",
@@ -1258,10 +1611,12 @@
     "Fiat": [
      "500",
      "500C",
+     "500E",
      "500L",
      "500X",
      "Abarth Spider",
      "Aegea",
+     "Aegea Egea",
      "Argo",
      "Bravo",
      "Brazil",
@@ -1270,14 +1625,21 @@
      "Doblo",
      "Ducato",
      "Ducato LVDS",
+     "Egea Cross",
      "F500",
      "Fastback",
      "Feixiang",
+     "Fiorinio",
      "Fiorino",
+     "Fiorino III",
+     "Fiorino Qubo",
      "Freemont",
      "Hybrid",
+     "Hybrid 500",
+     "Idea",
      "Lancia",
      "Linea",
+     "Linea Classic",
      "Mobi",
      "Newfiat",
      "Oldfiat",
@@ -1285,36 +1647,74 @@
      "Palio",
      "Panda",
      "Panda Hybrid",
+     "Pandina",
      "Pulse",
+     "Pulse Fastback",
      "Punto",
+     "Stilo",
      "Strada",
      "Tipo",
      "Toro",
-     "Uno"
+     "Uno",
+     "Viaggio"
+    ],
+    "Ford": [
+     "KA"
     ],
     "Jeep": [
      "Cherokee",
      "Compass"
     ],
+    "Lancia": [
+     "Ypsilon"
+    ],
     "Maserati": [
      "Ghibli",
      "GT",
      "Quattroporte"
+    ],
+    "Opel": [
+     "Movano"
+    ],
+    "Peugeot": [
+     "Boxer"
     ]
    },
    "file": "fiat.json",
-   "size": 74400,
-   "sha256": "03aa21ed9371968bedc789ca9a52b27432e1c122495ae9014ec98bdbc0206ddc"
+   "size": 106683,
+   "sha256": "5e2597c39ca8f053f0283e90cd4ac0aefda46fc1e757b8315b503df70b04b0ce"
+  },
+  {
+   "id": "foday",
+   "name": "Foday",
+   "revision": 1,
+   "engine": ">=2.1",
+   "makes": [
+    "Foday"
+   ],
+   "profiles": [
+    "foday-xy-oudi-od-fd-01"
+   ],
+   "cars": 1,
+   "models": {
+    "Foday": [
+     "Lion F22"
+    ]
+   },
+   "file": "foday.json",
+   "size": 6030,
+   "sha256": "4f1e61da03c13bbfe02a3fc07c6cfe358bdb8e5342d2932d819cebb242d0a724"
   },
   {
    "id": "ford",
    "name": "Ford",
-   "revision": 6,
+   "revision": 7,
    "engine": ">=2.7",
    "makes": [
     "Ford",
     "Lincoln",
-    "Mazda"
+    "Mazda",
+    "SsangYong"
    ],
    "profiles": [
     "ford-binaryford",
@@ -1327,21 +1727,27 @@
     "ford-hdedge",
     "ford-hdfiesta",
     "ford-hdford",
+    "ford-hdfordf150",
     "ford-hdfordsmax",
     "ford-hdmondeo",
     "ford-lzford",
     "ford-lzfordfalcon",
     "ford-lzfordsmax",
+    "ford-oudiford",
     "ford-oudinewtransit",
     "ford-ouditransit",
     "ford-reford",
     "ford-spedgeprotok",
     "ford-spedgeprotoknew",
     "ford-spford",
+    "ford-spford09jianianhuaprotok",
     "ford-spford150fdss04a",
-    "ford-spmondeo"
+    "ford-spmondeo",
+    "ford-xy-hiworld-fd06",
+    "ford-xy-oudi-od-fd-08",
+    "ford-xy-xinbas-8007001"
    ],
-   "cars": 482,
+   "cars": 702,
    "models": {
     "Ford": [
      "B-MAX",
@@ -1349,6 +1755,8 @@
      "Bronco",
      "Cmax",
      "E350",
+     "Eco Sport",
+     "Econoline",
      "Ecosport",
      "Edge",
      "Edge 13",
@@ -1360,7 +1768,11 @@
      "Expedition",
      "Expediton",
      "Explorer",
+     "F-150",
+     "F-450",
+     "F-Series",
      "F150",
+     "F150 Raptor",
      "F250",
      "F350",
      "F500",
@@ -1369,17 +1781,20 @@
      "FG",
      "Fiesta",
      "Fiesta 13",
+     "Figo",
      "Flex",
      "Focus",
      "Focus 3",
      "Focus 4",
      "Focus Europe",
+     "Fu Shun",
      "Fushun",
      "Fusion",
      "Galaxy",
      "Grand C-MAX",
      "KA",
      "Kuga",
+     "Lincoln",
      "Maverick",
      "Mondeo",
      "Mondeo Fusion",
@@ -1392,20 +1807,25 @@
      "Puma",
      "Ranger",
      "Raptor",
+     "S-MAX",
      "Smax",
      "Taurus",
      "Territdry",
+     "Territory",
+     "Tourneo",
      "Tourneo Connect",
-     "Tourneo Courier",
+     "TOURNEO COURIER",
      "Tourneo Courier 15",
      "Tourneo Custom",
      "Transit",
      "Transit 15",
      "Transit Courier",
+     "Transit Teshun",
      "Tuario",
      "Tuario 16-17"
     ],
     "Lincoln": [
+     "Continentai",
      "Continental",
      "Mkc",
      "MKX",
@@ -1415,51 +1835,99 @@
     ],
     "Mazda": [
      "BT50"
+    ],
+    "SsangYong": [
+     "Chairman H",
+     "Chairman W"
     ]
    },
    "file": "ford.json",
-   "size": 251331,
-   "sha256": "72492ce7d40756e890d558dfe29d32c2c615f353afda6aee88dfc91f5248c8ac"
+   "size": 327403,
+   "sha256": "4e01b407083c30b821b7ffe7cc9e727335f129e3b1d55632cca9dd7fcc88a534"
   },
   {
    "id": "foton",
    "name": "Foton",
-   "revision": 3,
-   "engine": ">=2.1",
+   "revision": 4,
+   "engine": ">=2.4",
    "makes": [
     "Foton"
    ],
    "profiles": [
     "foton-hdfoton",
-    "foton-ouditunand"
+    "foton-ouditunand",
+    "foton-xy-oudi-od-fot-01",
+    "foton-xy-oudi-od-fot-02",
+    "foton-xy-oudi-od-fot-12"
    ],
-   "cars": 11,
+   "cars": 32,
    "models": {
     "Foton": [
+     "Auman Galaxy 3",
      "CAVEN",
+     "CAVENLEFOUR",
      "FengJing I7 I9",
      "FengJing I9",
      "General",
+     "MP-X G7",
+     "MP-X G9",
      "OLLIN PR0",
+     "Ouhang H7",
+     "Toano V",
      "Tunand",
+     "Tunland Shengtu 3",
+     "Tunland Shengtu 5",
+     "Tunland Yutu 8",
+     "Tunland Yutu 9",
      "Tuyanuo",
+     "Xiangling Q",
+     "Xiangling U7",
+     "Xiangling V5",
+     "Zhengfuzhe 3",
+     "Zhengfuzhe 5",
+     "Zhengfuzhe Plus",
+     "Zhilan Jingling E5",
+     "Zhilan Jingling E7",
      "卡文乐福",
      "欧马可",
      "火星7"
     ]
    },
    "file": "foton.json",
-   "size": 13791,
-   "sha256": "10af5f70b32d0763c0ae2e968e7c677847c6af74cc0815d56fd070333675332c"
+   "size": 33579,
+   "sha256": "e9b9da4e81fd4f3da1c9367795f8d63a1754683a484ac77087bcf4ff7d373ce8"
+  },
+  {
+   "id": "gaz",
+   "name": "GAZ",
+   "revision": 1,
+   "engine": ">=2.4",
+   "makes": [
+    "GAZ"
+   ],
+   "profiles": [
+    "gaz-xy-hiworld-ua03"
+   ],
+   "cars": 2,
+   "models": {
+    "GAZ": [
+     "GAZelle NN"
+    ]
+   },
+   "file": "gaz.json",
+   "size": 7252,
+   "sha256": "4c095a6a51a3c7de8b37ccf9c35f85a19348b67ceb0f6f973863268f404a39f8"
   },
   {
    "id": "geely",
    "name": "Geely",
-   "revision": 5,
-   "engine": ">=2.1",
+   "revision": 6,
+   "engine": ">=2.4",
    "makes": [
+    "Farizon",
     "Geely",
-    "Maple"
+    "Maple",
+    "Proton"
    ],
    "profiles": [
     "geely-bnrgeely",
@@ -1472,30 +1940,53 @@
     "geely-odgeelynewenergy",
     "geely-oudigeely",
     "geely-regeelycommon",
-    "geely-regeelygc7"
+    "geely-regeelygc7",
+    "geely-xy-hiworld-3024010",
+    "geely-xy-oudi-od-jl-08",
+    "geely-xy-oudi-od-jl-17",
+    "geely-xy-raise-1023035",
+    "maple-xy-oudi-od-jl-06"
    ],
-   "cars": 124,
+   "cars": 162,
    "models": {
+    "Farizon": [
+     "SuperVan",
+     "V7E",
+     "V8E",
+     "Xingzhi T9E"
+    ],
     "Geely": [
      "Bin Yue",
      "BinRui",
      "Bo Rui",
      "Bo Yue",
      "Bo Yue Pro",
+     "Boyue",
      "BOYUEFACELIFTMILLIONS",
+     "Caocao 60",
+     "Caocao EV",
+     "Collray Pro",
      "Coolray Hybrid",
      "Coolray Russia",
      "EC",
      "EC7",
      "Emgrand Ev",
+     "Emgrand GS",
+     "Emgrand S",
      "Emperor",
+     "Farizon F3E",
+     "Farizon SV",
+     "Farizon Van",
+     "Farizon Xingfuhao",
      "GC7",
      "Geometry A",
+     "Geometry EX3",
      "GL",
      "GL Hybrid",
      "GS",
      "GSE",
      "HaoYue",
+     "Icon",
      "JiaJi",
      "JiaJiL",
      "LEIDARD5",
@@ -1505,9 +1996,15 @@
      "PREFACE",
      "Proton",
      "Radar",
+     "Radar RD5",
+     "Radar RD6",
      "Remote Star Enjoy",
      "S70",
+     "TX5",
+     "Vision X6",
+     "Vision X6 Pro",
      "X50",
+     "X6 Pro",
      "X70",
      "X90",
      "Yuan Jing",
@@ -1519,29 +2016,40 @@
      "YUANJINGX3PRO"
     ],
     "Maple": [
+     "30X",
+     "60S",
      "80V",
      "EX3",
      "X3 Pro"
+    ],
+    "Proton": [
+     "Iriz",
+     "Preve",
+     "S70",
+     "X50",
+     "X70"
     ]
    },
    "file": "geely.json",
-   "size": 92803,
-   "sha256": "c28dbd345a93d94170f55656173e00f1631e82b74bc876a07782afb13f5fc5fd"
+   "size": 127792,
+   "sha256": "4a72bba67f27c498133fdb429db4d568121c4d46a5ac49c2a30979d3e5ede759"
   },
   {
    "id": "gmc",
    "name": "GMC",
-   "revision": 4,
-   "engine": ">=2.0",
+   "revision": 5,
+   "engine": ">=2.1",
    "makes": [
     "Buick",
     "GMC",
     "Hummer"
    ],
    "profiles": [
-    "gmc-spgmenclave"
+    "gmc-spgmenclave",
+    "gmc-xy-simple-2006020",
+    "gmc-xy-simple-4025003"
    ],
-   "cars": 10,
+   "cars": 12,
    "models": {
     "Buick": [
      "Enclave",
@@ -1560,13 +2068,13 @@
     ]
    },
    "file": "gmc.json",
-   "size": 5177,
-   "sha256": "40174beb5e77faaf18740c0028d74aed5728257ff914cfda1db9d416328a2811"
+   "size": 14807,
+   "sha256": "aa22721485837dfef7c2da8efe21e0fb7e8f1f9096795af6e39d068f09b78698"
   },
   {
    "id": "gpatton",
    "name": "George Patton",
-   "revision": 2,
+   "revision": 3,
    "engine": ">=2.0",
    "makes": [
     "George"
@@ -1582,28 +2090,36 @@
    },
    "file": "gpatton.json",
    "size": 2727,
-   "sha256": "c8fef2888243a5bc917f4c7166afec87120487e726c72a5f4f60bc62bec0db98"
+   "sha256": "7abf1b5f8a0c73acc0073f8efd96ac974b04d47005f01eb1bd67114553a71f6f"
   },
   {
    "id": "greatwall",
    "name": "Great Wall",
-   "revision": 5,
-   "engine": ">=2.1",
+   "revision": 6,
+   "engine": ">=2.4",
    "makes": [
     "Great",
-    "Haval"
+    "Haval",
+    "Ora",
+    "Wey"
    ],
    "profiles": [
     "greatwall-odgreatwallc30",
     "greatwall-odgreatwallw6",
     "greatwall-regreatwallc30",
     "greatwall-regreatwallw6",
-    "greatwall-rehaval"
+    "greatwall-rehaval",
+    "greatwall-spgreatwall",
+    "greatwall-xy-oudi-od-gw-11",
+    "ora-xy-oudi-od-gw-09",
+    "wey-xy-dogen-6001001",
+    "wey-xy-dogen-od-gw-13"
    ],
-   "cars": 28,
+   "cars": 44,
    "models": {
     "Great Wall": [
      "C30",
+     "C50",
      "Greatwall H3 05-09",
      "Jingangpower",
      "Power",
@@ -1618,16 +2134,25 @@
      "H6",
      "H9",
      "M6"
+    ],
+    "Ora": [
+     "IQ",
+     "R1"
+    ],
+    "Wey": [
+     "VV5",
+     "VV6",
+     "VV7"
     ]
    },
    "file": "greatwall.json",
-   "size": 26779,
-   "sha256": "a17c4ff94582a72d8d47ca1d1de0ab78d8b9cda5ae8daf6d05a9585156cbfda4"
+   "size": 62946,
+   "sha256": "e934fff01d8d7bb76a0f0a4dedb7ffcd5d956ae552d58ccfce16a60f555764c2"
   },
   {
    "id": "haima",
    "name": "Haima",
-   "revision": 4,
+   "revision": 5,
    "engine": ">=2.7",
    "makes": [
     "BYD",
@@ -1642,9 +2167,11 @@
     "haima-rehaimafamily",
     "haima-rehaimam5",
     "haima-rehaimam8",
-    "haima-rehaimas5"
+    "haima-rehaimas5",
+    "haima-xy-hiworld-3020003",
+    "haima-xy-raise-g-rz-hm52"
    ],
-   "cars": 28,
+   "cars": 30,
    "models": {
     "BYD": [
      "F3",
@@ -1654,6 +2181,8 @@
      "A3"
     ],
     "Haima": [
+     "@3",
+     "Aishang",
      "Family",
      "Family F5",
      "M3",
@@ -1667,14 +2196,14 @@
     ]
    },
    "file": "haima.json",
-   "size": 40867,
-   "sha256": "3958c32847b5190d8492fbc7102506f145fb14948323376b0ff22212224d7907"
+   "size": 52919,
+   "sha256": "9e387cf916966690727340b0fc7749e00b1a12ca48ee0a21e2e4e9bb0e580a06"
   },
   {
    "id": "hanteng",
    "name": "Hanteng",
-   "revision": 3,
-   "engine": ">=2.1",
+   "revision": 4,
+   "engine": ">=2.4",
    "makes": [
     "Hanteng",
     "Mitsubishi"
@@ -1683,31 +2212,33 @@
     "hanteng-odhantengx5",
     "hanteng-rehanteng"
    ],
-   "cars": 10,
+   "cars": 11,
    "models": {
     "Hanteng": [
      "X5",
      "X7"
     ],
     "Mitsubishi": [
+     "Eclipse Cross",
      "YiGe"
     ]
    },
    "file": "hanteng.json",
-   "size": 16963,
-   "sha256": "36e908cd55a9c5de9e70bc7a25e7404482b83c095a87c10fb771e1e63cc06990"
+   "size": 17933,
+   "sha256": "92d9f26d8cd4aab51b7506e0c115d1f26bea9011a865746b8f35c97d4c07ab0d"
   },
   {
    "id": "haval",
    "name": "Haval",
-   "revision": 5,
-   "engine": ">=2.1",
+   "revision": 6,
+   "engine": ">=2.4",
    "makes": [
     "Great",
     "Haval"
    ],
    "profiles": [
     "haval-djhava",
+    "haval-hdhavaccp006",
     "haval-hdhavah1",
     "haval-hdhavah9",
     "haval-hdhavalccp002",
@@ -1719,18 +2250,21 @@
     "haval-rehavalh2s",
     "haval-rehavalh6couplesportpro",
     "haval-rehavalh9",
-    "haval-rehavalm6plus"
+    "haval-rehavalm6plus",
+    "haval-xy-oudi-od-gw-17"
    ],
-   "cars": 153,
+   "cars": 172,
    "models": {
     "Great Wall": [
      "Changchen",
      "Jingangpower",
      "Power",
-     "W7"
+     "W7",
+     "Wingle 6"
     ],
     "Haval": [
      "Connon",
+     "Dargo",
      "F7",
      "F7X",
      "First Love",
@@ -1739,6 +2273,7 @@
      "H2S",
      "H3",
      "H4",
+     "H5",
      "H6",
      "H6 Couple",
      "H6 Keep Host Keep Host",
@@ -1747,40 +2282,48 @@
      "H7L",
      "H8",
      "H9",
+     "HOVER F7",
+     "HOVER H6",
+     "HOVER H6 Coupe",
+     "HOVER H9",
+     "Jolion",
      "M6",
      "M6PLUS"
     ]
    },
    "file": "haval.json",
-   "size": 119244,
-   "sha256": "dec7d6dda5539b34f2affe8ea3069be279a8e0739880c0e16d88702f07ae5276"
+   "size": 144421,
+   "sha256": "ac5c99822857e171a2552d99391eb8fd1f75765d06165662a0d8c05374b8fc2a"
   },
   {
    "id": "hezhong",
    "name": "Neta",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "Neta"
    ],
    "profiles": [
-    "hezhong-oudihezhong"
+    "hezhong-oudihezhong",
+    "hezhong-xy-oudi-od-hz-01"
    ],
-   "cars": 1,
+   "cars": 6,
    "models": {
     "Neta": [
-     "Nezha"
+     "N01",
+     "Nezha",
+     "V"
     ]
    },
    "file": "hezhong.json",
-   "size": 4636,
-   "sha256": "0df91c06b4d27633c93ed487a27518064579a6384f773183a27b56349a297448"
+   "size": 9963,
+   "sha256": "00d8e6289363bde7b1ed6b945e93238effd002689ca104ed8610539c18bbcf3f"
   },
   {
    "id": "honda",
    "name": "Honda",
-   "revision": 6,
-   "engine": ">=2.1",
+   "revision": 7,
+   "engine": ">=2.4",
    "makes": [
     "Honda"
    ],
@@ -1789,16 +2332,20 @@
     "honda-bnrhonda",
     "honda-bnrodyssey",
     "honda-bsjhonda",
+    "honda-cytaccord7",
     "honda-dogenaccord",
+    "honda-dogenhonda",
     "honda-dogenspirior",
     "honda-hd12crv",
     "honda-hd15crv",
     "honda-hdaccord",
     "honda-hdhonda002",
+    "honda-hdhonda008",
     "honda-hdhondaaccord008",
     "honda-hiworld",
     "honda-lzhonda",
     "honda-lzhondaaccord",
+    "honda-lzhondacivic",
     "honda-ododyssey",
     "honda-re12crv",
     "honda-re15crv",
@@ -1809,33 +2356,42 @@
     "honda-xbsaccord92014",
     "honda-xbsaccord92016",
     "honda-xbscrosstour",
-    "honda-xbshonda"
+    "honda-xbshonda",
+    "honda-xfycrv",
+    "honda-xy-hiworld-hdf1",
+    "honda-xy-oudi-od-bt-14"
    ],
-   "cars": 331,
+   "cars": 461,
    "models": {
     "Honda": [
      "Accord",
+     "Accord 8",
      "Acura",
+     "Acura MDX",
      "Avancier",
      "BR-V",
      "Breeze",
-     "Breeze Phev",
+     "Breeze PHEV",
      "City",
      "Civic",
      "CIVIC TYPER",
      "Clarity",
+     "CR-V",
      "Crider",
      "Crosstour",
      "Crosstour 13",
      "Crosstour 16",
      "Crv",
+     "E:HEV",
      "Elysion",
      "Envix",
      "EVERUS",
+     "Everus EV-1",
      "Fit",
      "Freed",
      "Gienia",
      "Greiz",
+     "HR-V",
      "Hrv",
      "Insight",
      "Inspire",
@@ -1850,22 +2406,27 @@
      "Pilot",
      "Spirior",
      "STEP WGN",
+     "StepWGN RP3",
+     "StepWGN RP5",
+     "StepWGN RP8",
+     "UR-V",
      "Urv",
      "Vezel",
      "WR-V",
      "Xrv",
+     "ZR-V",
      "Zrv"
     ]
    },
    "file": "honda.json",
-   "size": 178688,
-   "sha256": "483823a6007ae9cc7fd380430ede1e738f26eff12681a34da8d413902743bacc"
+   "size": 251760,
+   "sha256": "52cadf2846e473ecdfefad74f1efc4ac407b528f59be3abc1f015224c51e4015"
   },
   {
    "id": "hongqi",
    "name": "Hongqi",
-   "revision": 3,
-   "engine": ">=2.1",
+   "revision": 4,
+   "engine": ">=2.4",
    "makes": [
     "Hongqi"
    ],
@@ -1875,7 +2436,7 @@
     "hongqi-oudihongqih7",
     "hongqi-raisehongqih5"
    ],
-   "cars": 8,
+   "cars": 9,
    "models": {
     "Hongqi": [
      "EQM5",
@@ -1884,13 +2445,13 @@
     ]
    },
    "file": "hongqi.json",
-   "size": 32993,
-   "sha256": "44fdd1b85501ff447d93affb5eb43616bca86c5b87950f09a46738733d6db7c6"
+   "size": 33942,
+   "sha256": "f466f7e32c8452a565a2fec2bec0b73924e37e611bc39211826f2a7f03b4d074"
   },
   {
    "id": "hongyan",
    "name": "SAIC Hongyan",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.0",
    "makes": [
     "SAIC"
@@ -1905,13 +2466,13 @@
     ]
    },
    "file": "hongyan.json",
-   "size": 5453,
-   "sha256": "b41741ce57ff07d1543b52800d92e8bc4b9e88321a5336b1ee946c2ec8a81ba5"
+   "size": 5893,
+   "sha256": "e45385e5861ac16b840fd4d5710c932649342e8e73b3e60d087c59ffeefd8f89"
   },
   {
    "id": "huanghai",
    "name": "Huanghai",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "Huanghai"
@@ -1926,13 +2487,13 @@
     ]
    },
    "file": "huanghai.json",
-   "size": 4642,
-   "sha256": "4178e9646e22b59f0150fcdbe13da4748eb1691fa34ea578be66a3bfb2f687b2"
+   "size": 4689,
+   "sha256": "4e3f47f6c54698eff3588ee320e4630f1a8b0f257871d21062a137d7f7282614"
   },
   {
    "id": "hummer",
    "name": "Hummer",
-   "revision": 1,
+   "revision": 2,
    "engine": ">=2.0",
    "makes": [
     "Hummer"
@@ -1949,40 +2510,60 @@
    },
    "file": "hummer.json",
    "size": 1657,
-   "sha256": "113a15ce6920b7d33a4ec344b560b39d878e98876dcd449e2ee78bf166d1c09d"
+   "sha256": "07b832ace6f8a07dc278880dc661d9e1da4aa8069540be33eeda5a6a4f71e608"
   },
   {
    "id": "hyundai-kia",
    "name": "Hyundai, Kia",
-   "revision": 6,
-   "engine": ">=2.1",
+   "revision": 7,
+   "engine": ">=2.4",
    "makes": [
+    "Genesis",
+    "Hawtai",
     "Hyundai",
     "Kia",
     "SsangYong"
    ],
    "profiles": [
+    "hawtai-xy-binary-5013001",
     "hyundai-binarykorea",
     "hyundai-bsjsuolantuoprotok",
     "hyundai-dgkorea",
     "hyundai-kia-hiworld",
     "hyundai-odkorea",
     "hyundai-rekorea",
-    "kia-spkorea"
+    "hyundai-xy-binary-5025002",
+    "hyundai-xy-hiworld-hyf2",
+    "hyundai-xy-simple-2019004",
+    "kia-spkorea",
+    "kia-xy-oudi-od-hy-10",
+    "kia-xy-raise-1006046"
    ],
-   "cars": 448,
+   "cars": 601,
    "models": {
+    "Genesis": [
+     "G330",
+     "G80",
+     "GV70",
+     "Rohens"
+    ],
+    "Hawtai": [
+     "Santa Fe"
+    ],
     "Hyundai": [
      "Accent",
      "Avante",
      "Azera",
+     "Azera/Grandeur",
      "Carnival",
      "Casper",
      "Creta",
+     "Custo",
      "Elantra",
      "Encino",
      "Equus",
      "Genesis",
+     "Genesis BH 300",
      "Genesis Coupe",
      "Genesis G330",
      "Genesis G80",
@@ -2007,22 +2588,27 @@
      "Lawrence",
      "Lingdong",
      "Mistra",
+     "New IX45",
      "New Zealand",
      "NIRO",
      "None",
      "Optima",
-     "Palisade",
+     "PALISADE",
      "Porter II",
      "Santafe",
      "SantaFe Sport",
      "SantaFe XL",
+     "Solaris",
      "Sonata",
+     "Sonata 7 LF",
+     "Sonata 8",
      "Sonata YF",
      "SONATA8",
      "SONATA8 SONATA8",
      "SONATA9",
      "SONATA9 Hev",
      "SONATA9 SONATA8",
+     "SONATA9-HEV",
      "Sorento",
      "Soul",
      "Sportage",
@@ -2035,21 +2621,28 @@
      "Xcient"
     ],
     "Kia": [
+     "Bongo 3",
      "Bongo III",
      "Borrego",
+     "Cachet K4",
      "Cadenza",
      "Cadenza Cadenza",
      "Caren",
+     "Carens",
      "Carnes",
      "Carnival",
      "CEED",
+     "Cerato",
      "K3",
      "K4",
      "K5",
+     "K5 HEV",
      "K7",
      "K9",
      "Kx Cross",
+     "KX1",
      "KX3",
+     "KX3 Seltos",
      "KX5",
      "KX7",
      "Mohave",
@@ -2062,6 +2655,7 @@
      "Picanto",
      "Pride",
      "Ray",
+     "Rio",
      "SANTAFE2",
      "Sedona",
      "Seltos",
@@ -2074,24 +2668,28 @@
     ],
     "SsangYong": [
      "Actyon",
+     "Khan",
      "Korando",
      "Korando Turismo",
      "Kyron",
+     "Rexton",
      "Rexton G4",
      "Rexton Sports",
      "Rodius",
+     "Sports",
      "Tivoli",
-     "Tivoli Air"
+     "Tivoli Air",
+     "Torres"
     ]
    },
    "file": "hyundai-kia.json",
-   "size": 98651,
-   "sha256": "6973117723aa8e3d6fc246e25cc5b9fd2c5d038613b9259681cf22d0e8b4c897"
+   "size": 151432,
+   "sha256": "85cccb765e3381a85588108231f5e96b63000ac5c628a0b2cbe1b9fad9ac5827"
   },
   {
    "id": "ikco",
    "name": "IKCO",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "AMICO",
@@ -2120,13 +2718,47 @@
     ]
    },
    "file": "ikco.json",
-   "size": 9607,
-   "sha256": "6a343afed40261443299d0a6435def2d4b17c9b0bbc0d0fdc57382e0af035257"
+   "size": 9654,
+   "sha256": "a75113338bb89e55d8061e08d8447f1d008f2c8344f36fbe0f9dc4b822418dad"
+  },
+  {
+   "id": "infiniti",
+   "name": "Infiniti",
+   "revision": 1,
+   "engine": ">=2.4",
+   "makes": [
+    "Infiniti"
+   ],
+   "profiles": [
+    "infiniti-xy-hiworld-4012004",
+    "infiniti-xy-hiworld-4032002",
+    "infiniti-xy-hiworld-if02",
+    "infiniti-xy-luzheng-4012004",
+    "infiniti-xy-luzheng-4032001",
+    "infiniti-xy-raise-3041006",
+    "infiniti-xy-raise-4032003",
+    "infiniti-xy-raise-g-rz-df76"
+   ],
+   "cars": 15,
+   "models": {
+    "Infiniti": [
+     "FX35",
+     "FX37S",
+     "G",
+     "M25L",
+     "M35",
+     "Q70L",
+     "QX60"
+    ]
+   },
+   "file": "infiniti.json",
+   "size": 44876,
+   "sha256": "1207dfeb20ec84c3cf9cabf6c3a828f5a03922ca90d3361fc4bedb32643517c3"
   },
   {
    "id": "isuzu",
    "name": "Isuzu",
-   "revision": 5,
+   "revision": 6,
    "engine": ">=2.1",
    "makes": [
     "Isuzu"
@@ -2134,12 +2766,14 @@
    "profiles": [
     "isuzu-hdisuzu",
     "isuzu-odlsuzuprotol",
-    "isuzu-raiseisuzuprotol"
+    "isuzu-raiseisuzuprotol",
+    "isuzu-xy-oudi-od-lf-02"
    ],
-   "cars": 18,
+   "cars": 21,
    "models": {
     "Isuzu": [
      "D-MAX",
+     "MU-X",
      "Mu-X牧游侠",
      "五十铃 全系",
      "庆铃",
@@ -2149,13 +2783,13 @@
     ]
    },
    "file": "isuzu.json",
-   "size": 26133,
-   "sha256": "888b18ea7f0342d12127ad285cc47930b109ec24cf4e7e232fd40c00d2f5a0fd"
+   "size": 28902,
+   "sha256": "a78558245a44ac872169601019bc58832bdb7b39634b5b20af47893603277965"
   },
   {
    "id": "iveco",
    "name": "Iveco",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "Iveco"
@@ -2163,22 +2797,26 @@
    "profiles": [
     "iveco-hdiveco",
     "iveco-oudiiveco",
-    "iveco-raiseiveco"
+    "iveco-raiseiveco",
+    "iveco-xy-oudi-od-ywk-03",
+    "iveco-xy-oudi-od-ywk-06"
    ],
-   "cars": 4,
+   "cars": 6,
    "models": {
     "Iveco": [
-     "Daily"
+     "Daily",
+     "Deyi",
+     "Juxing"
     ]
    },
    "file": "iveco.json",
-   "size": 10598,
-   "sha256": "609498b98a11ffe054ff2b940c9364289cfa0d95ef7bfdecc309d2ca4436737f"
+   "size": 19957,
+   "sha256": "fcbf6779b1523572427ba31ea9be048076e7deea99874ee4ae1e22ade38c001c"
   },
   {
    "id": "jac",
    "name": "JAC",
-   "revision": 5,
+   "revision": 6,
    "engine": ">=2.4",
    "makes": [
     "JAC"
@@ -2192,9 +2830,12 @@
     "jac-odjacruifengs7",
     "jac-odjacshailing",
     "jac-odjacsurpass",
-    "jac-rejac"
+    "jac-rejac",
+    "jac-xy-oudi-od-jh-08",
+    "jac-xy-oudi-od-jh-13",
+    "jac-xy-oudi-od-jh-15"
    ],
-   "cars": 48,
+   "cars": 66,
    "models": {
     "JAC": [
      "A5",
@@ -2203,10 +2844,16 @@
      "IEV6E",
      "IEV7",
      "IEV7S",
+     "Kaida U7",
+     "Kangling Lingpao ES6",
+     "Kangling Lingpao S9",
+     "Kunpeng ET9",
      "LINGPAO L3",
      "M4",
      "M5",
      "R3",
+     "Refine A60",
+     "Refine M6",
      "Ruifeng",
      "S2",
      "S2 MINI",
@@ -2214,53 +2861,74 @@
      "S4",
      "S5",
      "S7",
+     "Sehol A5",
+     "Sehol E50A",
+     "Sehol E50C",
+     "Sehol I50",
+     "Sehol X4",
      "Sehol X6",
+     "Sehol X8",
+     "Shuailing ES6",
+     "Shuailing S9",
+     "Shuailing T6",
      "Sunray",
      "Surpass",
      "T8",
+     "Van Baolu",
      "XINGRUI",
      "嘉悦X7",
      "江淮帅铃"
     ]
    },
    "file": "jac.json",
-   "size": 69020,
-   "sha256": "d431b4ea2583e16c1028f40c48b467b1ab0d2e38b03912c8368563b22589deab"
+   "size": 88597,
+   "sha256": "5844fd0c4a55ead249a4fcc7205d0c655a09fa320e81299c09ef21c8b62b96ec"
   },
   {
    "id": "jaguar",
    "name": "Jaguar",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "Jaguar"
    ],
    "profiles": [
     "jaguar-lzjaguar",
-    "jaguar-lzjaguarxf"
+    "jaguar-lzjaguarxf",
+    "jaguar-xy-luzheng-4017002",
+    "jaguar-xy-luzheng-4017008",
+    "jaguar-xy-luzheng-4017009",
+    "jaguar-xy-luzheng-9013002",
+    "jaguar-xy-luzheng-9013008"
    ],
-   "cars": 8,
+   "cars": 25,
    "models": {
     "Jaguar": [
+     "Bosch System",
+     "F-Pace",
+     "F-Type",
      "RANGEROVERSPORT",
      "S TYPE",
+     "S-Type",
      "XF",
      "XFL",
-     "XJL"
+     "XJL",
+     "XK"
     ]
    },
    "file": "jaguar.json",
-   "size": 21899,
-   "sha256": "d98547b4ff333de26a4c9abfad2fcea35cf5d1e1c86684c8d007246b50102938"
+   "size": 56685,
+   "sha256": "900c1e31adce6394f72a463a70b93d9d8dfde07bd04ee3b2a7b28c43d51798c6"
   },
   {
    "id": "jeep",
    "name": "Jeep",
-   "revision": 5,
-   "engine": ">=2.1",
+   "revision": 6,
+   "engine": ">=2.4",
    "makes": [
     "Chrysler",
     "Dodge",
+    "Ferrari",
     "Fiat",
     "Hummer",
     "Jeep"
@@ -2277,20 +2945,28 @@
     "jeep-spchrysler",
     "jeep-spcompass",
     "jeep-spjeepprotokchss03",
-    "jeep-xbsjeep"
+    "jeep-xbsjeep",
+    "jeep-xy-hiworld-jpf3",
+    "jeep-xy-simple-2013007"
    ],
-   "cars": 215,
+   "cars": 338,
    "models": {
     "Chrysler": [
      "300C",
+     "Grand Voyager",
      "Pacifica",
      "Pacifica Hybrid",
+     "PT Cruiser",
      "SEBRING",
+     "Sebring Hybrid",
      "Series"
     ],
     "Dodge": [
+     "Avenger",
+     "Caliber",
      "Charger",
      "Dakota",
+     "Dart",
      "Durango",
      "Journey",
      "KUBO",
@@ -2299,11 +2975,18 @@
      "Ram Truck",
      "RAMBLER"
     ],
+    "Ferrari": [
+     "458",
+     "488",
+     "California",
+     "FF"
+    ],
     "Fiat": [
      "500X",
      "Aegea",
+     "Aegea Egea",
      "Aegea HB",
-     "Argo",
+     "ARGO",
      "Bravo",
      "Cronos",
      "Doblo",
@@ -2314,10 +2997,11 @@
      "Linea",
      "Linea Classic",
      "Mobi",
+     "Pulse",
      "Punto",
      "Strada",
      "Tipo",
-     "Toro",
+     "TORO",
      "Uno"
     ],
     "Hummer": [
@@ -2331,70 +3015,97 @@
      "Comander PHEV",
      "Commander",
      "Compass",
+     "Custom",
      "Gladiator",
      "Gladiator JT",
+     "Grand Cherokee",
+     "Grand Comander-PHEV",
+     "Grand Commander",
      "Grandcherokee",
      "Liberty",
+     "Meridian",
      "Patriot",
      "Ram",
+     "Renegade",
      "Wrangler",
      "Wrangler JK",
      "Wrangler JL"
     ]
    },
    "file": "jeep.json",
-   "size": 115968,
-   "sha256": "9b13c710eaa5b249eb8cb177c49197ed9611e00d0fbe354118d608576e6d3d12"
+   "size": 138026,
+   "sha256": "788d18b0c29ec3023b3ef6d39e61ba49f9798e05714924ae97cf3e269336b5be"
   },
   {
    "id": "jiefang",
    "name": "FAW Jiefang",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "FAW"
    ],
    "profiles": [
-    "jiefang-odjiefang"
+    "jiefang-odjiefang",
+    "jiefang-xy-oudi-od-yq-07"
    ],
-   "cars": 3,
+   "cars": 5,
    "models": {
     "FAW": [
      "Jiefang",
      "Jiefang J6G",
-     "Jiefang J7"
+     "Jiefang J7",
+     "Jiefang Tiger 6G",
+     "Jiefang Tiger VN"
     ]
    },
    "file": "jiefang.json",
-   "size": 5839,
-   "sha256": "72a891901b8fc09193394827dc553572948f8b4241c6bd305830fd1317a3d3d5"
+   "size": 8684,
+   "sha256": "f867066fb91f76c0708bde2efbead18ccf558472e2b7c90eb471e6778cb2061e"
   },
   {
    "id": "jinbei",
    "name": "Jinbei",
-   "revision": 3,
-   "engine": ">=2.1",
+   "revision": 4,
+   "engine": ">=2.4",
    "makes": [
-    "Jinbei"
+    "Jinbei",
+    "SRM",
+    "Shineray"
    ],
    "profiles": [
-    "jinbei-rejinbei"
+    "jinbei-odbrilliance",
+    "jinbei-rejinbei",
+    "jinbei-xy-dogen-6019001",
+    "jinbei-xy-hiworld-jb01",
+    "jinbei-xy-oudi-od-jb-01"
    ],
-   "cars": 1,
+   "cars": 9,
    "models": {
     "Jinbei": [
+     "Grace",
+     "Guanjing",
+     "Haise S",
+     "Jinka S6",
      "X30L"
+    ],
+    "Shineray": [
+     "Haoyun",
+     "Xiangshang V6"
+    ],
+    "SRM": [
+     "E3L",
+     "Jinhaishi"
     ]
    },
    "file": "jinbei.json",
-   "size": 9294,
-   "sha256": "67e6a065e3107fdfb6c20ddbd7a8edb9aafb6ef644286fce1cb65cf7064cc4be"
+   "size": 23317,
+   "sha256": "f4cf5f82ef750e64102f429186583a4cf437fc4e6e84cd7b6e74b433db74c74e"
   },
   {
    "id": "jmc",
    "name": "JMC",
-   "revision": 5,
-   "engine": ">=2.1",
+   "revision": 6,
+   "engine": ">=2.4",
    "makes": [
     "JAC",
     "JMC"
@@ -2406,9 +3117,11 @@
     "jmc-oudijmc",
     "jmc-oudikaiyun",
     "jmc-oudinewenergy",
-    "jmc-raisejmcisuzuprotol"
+    "jmc-raisejmcisuzuprotol",
+    "jmc-xy-oudi-od-jl-12",
+    "jmc-xy-oudi-od-jl-13"
    ],
-   "cars": 22,
+   "cars": 26,
    "models": {
     "JAC": [
      "Ruifeng",
@@ -2418,6 +3131,8 @@
      "BaoDian",
      "D180",
      "Dadao",
+     "E-Luda",
+     "Eveasy EV2",
      "Fushun",
      "Gse",
      "Jl E400",
@@ -2426,6 +3141,8 @@
      "Kaiyun",
      "Mu-X牧游侠",
      "Tdci",
+     "Yichi 05",
+     "Yuhu 9",
      "YUHU5",
      "Yusheng S330",
      "Yusheng S350",
@@ -2434,13 +3151,13 @@
     ]
    },
    "file": "jmc.json",
-   "size": 51459,
-   "sha256": "f38c1b3f1e4fa52b4d9bf2dc2a8ff0ba936776f89595bd1446c90f3caba6b1b5"
+   "size": 62700,
+   "sha256": "44feecdda5f42fc5a6b962a5ac828072c460aceaa0ee96125a95e35a3221a98b"
   },
   {
    "id": "kawei",
    "name": "Kawei",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.0",
    "makes": [
     "Kawei"
@@ -2456,12 +3173,12 @@
    },
    "file": "kawei.json",
    "size": 3470,
-   "sha256": "05d1f6f05870d3c9def192da2c5c54d960508729318968b098c0dd93f89d1c83"
+   "sha256": "ba018b139ca33dd7c8036b595abb42806d4bea9335dc132eab9de66e881843e0"
   },
   {
    "id": "kinglong",
    "name": "King Long",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.0",
    "makes": [
     "King"
@@ -2477,12 +3194,12 @@
    },
    "file": "kinglong.json",
    "size": 2495,
-   "sha256": "cdea24c3c1b04b173ea44387f7a25bd3e28b69717a459d9285a25c5e415f9e95"
+   "sha256": "35e45ffcb7ce0747f71c70dd4edf3a0ce36d3ebd566fb20123507b0e675401b8"
   },
   {
    "id": "knowbeans",
    "name": "Zhidou",
-   "revision": 2,
+   "revision": 3,
    "engine": ">=2.0",
    "makes": [
     "Zhidou"
@@ -2498,13 +3215,35 @@
     ]
    },
    "file": "knowbeans.json",
-   "size": 3021,
-   "sha256": "92ec8f0d395ea5e325250915771b7eceb9858122ad55e5184c94eab205926149"
+   "size": 4070,
+   "sha256": "fcdffec7e7c7d61f48c549c478830b0703124495e568329223bcb5c5429ee7be"
+  },
+  {
+   "id": "lada",
+   "name": "Lada",
+   "revision": 1,
+   "engine": ">=2.1",
+   "makes": [
+    "Lada"
+   ],
+   "profiles": [
+    "lada-xy-simple-2014017",
+    "lada-xy-simple-2014018"
+   ],
+   "cars": 2,
+   "models": {
+    "Lada": [
+     "Vesta"
+    ]
+   },
+   "file": "lada.json",
+   "size": 11514,
+   "sha256": "0d83ceb6cbbb4a5be2beee6628dc2a245cd31108422f9957cb6ef79c5bac1790"
   },
   {
    "id": "lamborghini",
    "name": "Lamborghini",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "Lamborghini"
@@ -2517,13 +3256,13 @@
     "Lamborghini": []
    },
    "file": "lamborghini.json",
-   "size": 7119,
-   "sha256": "0ce12a3e95009c5a95e683ab884290eafc0a4f69b02787b868eff450e7de0446"
+   "size": 7166,
+   "sha256": "d69b78cc6331d3f29671dc42b074e08dcd6c9c14e04075c344343adba3317acb"
   },
   {
    "id": "landrover",
    "name": "Land Rover",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "Land"
@@ -2534,35 +3273,45 @@
     "landrover-lzlandrover",
     "landrover-odlandrover",
     "landrover-relandrover",
-    "landrover-relandroverplus"
+    "landrover-relandroverplus",
+    "landrover-xy-bsj-9013004",
+    "landrover-xy-luzheng-4017001",
+    "landrover-xy-luzheng-4017004",
+    "landrover-xy-luzheng-4017009",
+    "landrover-xy-luzheng-g-rz-lr52"
    ],
-   "cars": 13,
+   "cars": 19,
    "models": {
     "Land Rover": [
      "Discovery",
+     "Discovery 4",
      "DISCOVERY3",
      "Discoverysport",
      "Evoque",
-     "Freelander"
+     "Freelander",
+     "Range Rover",
+     "Range Rover Executive"
     ]
    },
    "file": "landrover.json",
-   "size": 43171,
-   "sha256": "170ad94351254c64b4df1fc4be700c0d43d87027a62a301bd75f8cc63cbf8853"
+   "size": 73545,
+   "sha256": "4f5be467409f84490f67c7d59c694a6a65865c3d5648e3eac1e765b8678aea8f"
   },
   {
    "id": "landwind",
    "name": "Landwind",
-   "revision": 2,
+   "revision": 3,
    "engine": ">=2.1",
    "makes": [
     "Landwind"
    ],
    "profiles": [
     "landwind-odlufeng",
-    "landwind-relufeng"
+    "landwind-relufeng",
+    "landwind-xy-oudi-od-lf-01",
+    "landwind-xy-oudi-od-lf-03"
    ],
-   "cars": 4,
+   "cars": 7,
    "models": {
     "Landwind": [
      "X7",
@@ -2570,13 +3319,13 @@
     ]
    },
    "file": "landwind.json",
-   "size": 14322,
-   "sha256": "acecc617176e34a91792af3c33dda843bf4bdbbdfa8ef9a0afb52f078ef30143"
+   "size": 24111,
+   "sha256": "6f2a517d2225eaf526a9b50abdf52c419d10feb408e167ed3d2a8502e8f8d79f"
   },
   {
    "id": "leepmotor",
    "name": "Leapmotor",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "Leapmotor"
@@ -2592,60 +3341,64 @@
    },
    "file": "leepmotor.json",
    "size": 10567,
-   "sha256": "eba217c8fb629710b0b626b547bc388f382b184a102072741aa3d939a2f19bd9"
+   "sha256": "ad9b069c3954cb264d1bd2e27237c13591ef49377f7d8573952a82b33d6452b7"
   },
   {
    "id": "leopaard",
    "name": "Leopaard",
-   "revision": 3,
-   "engine": ">=2.1",
+   "revision": 4,
+   "engine": ">=2.4",
    "makes": [
     "Leopaard"
    ],
    "profiles": [
     "leopaard-hdblackgiant",
     "leopaard-hdcs9",
-    "leopaard-odcheetahprotool"
+    "leopaard-odcheetahprotool",
+    "leopaard-xy-oudi-od-lb-03"
    ],
-   "cars": 6,
+   "cars": 7,
    "models": {
     "Leopaard": [
      "Black Giant",
+     "CS10",
      "CS9",
      "CS9 Electric",
      "CS9 Fuel"
     ]
    },
    "file": "leopaard.json",
-   "size": 13899,
-   "sha256": "be02589189c2e1c8455f93f1f255b9102d24cf418a456a0daa1f17f4a158614e"
+   "size": 21622,
+   "sha256": "5c033a8306c2db918624df8c5f533f3a240ff6dba722685148c60f57fe7a528b"
   },
   {
    "id": "levdeo",
    "name": "Levdeo",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "Levdeo"
    ],
    "profiles": [
     "levdeo-oudilevdeo",
-    "levdeo-relevdeo"
+    "levdeo-relevdeo",
+    "levdeo-xy-raise-1037001"
    ],
-   "cars": 3,
+   "cars": 4,
    "models": {
     "Levdeo": [
+     "Mango",
      "Mengo"
     ]
    },
    "file": "levdeo.json",
-   "size": 8076,
-   "sha256": "6b5ded58debc14df986909589cca69ae03672c6b6b8d0da969b06d5d79c84a8e"
+   "size": 13317,
+   "sha256": "9aaeefc9bd9e4727a2077b88ff3300502b1a1ae1db81da25ad2947d8bfdbb7f9"
   },
   {
    "id": "lifan",
    "name": "Lifan",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.4",
    "makes": [
     "Lifan"
@@ -2653,73 +3406,81 @@
    "profiles": [
     "lifan-hdlifan720",
     "lifan-hdlifanx70",
-    "lifan-relifan720"
+    "lifan-relifan720",
+    "lifan-xy-oudi-od-lf-01"
    ],
-   "cars": 7,
+   "cars": 8,
    "models": {
     "Lifan": [
      "650EV",
      "720",
      "820",
+     "X60",
      "X70"
     ]
    },
    "file": "lifan.json",
-   "size": 16062,
-   "sha256": "c44abe03d9f4866e37543d96aa6988315a8a4e041ccc8e28ebaf6ebf04916222"
+   "size": 22729,
+   "sha256": "9a2b50898c1499da734bd919f497d82fbc78ad42e278e3a0c3a93cf171789846"
   },
   {
    "id": "lincoln",
    "name": "Lincoln",
-   "revision": 1,
-   "engine": ">=2.0",
+   "revision": 2,
+   "engine": ">=2.4",
    "makes": [
     "Lincoln"
    ],
    "profiles": [
-    "lincoln-oudilincoln"
+    "lincoln-oudilincoln",
+    "lincoln-xy-oudi-7027013",
+    "lincoln-xy-oudi-od-lk-02"
    ],
-   "cars": 1,
+   "cars": 3,
    "models": {
     "Lincoln": [
+     "MKT",
      "Navigator"
     ]
    },
    "file": "lincoln.json",
-   "size": 1662,
-   "sha256": "18203241fc90cbb1c9ef975aca6955a4b3f2ba0c98acda6b42afe0c93135c441"
+   "size": 8683,
+   "sha256": "ba37c8f269b2b288d577879eb572edd1f306805c8d8c3ac64aa85120ca1da985"
   },
   {
    "id": "luxgen",
    "name": "Luxgen",
-   "revision": 3,
-   "engine": ">=2.1",
+   "revision": 4,
+   "engine": ">=2.4",
    "makes": [
     "Luxgen"
    ],
    "profiles": [
     "luxgen-nazhijieu6",
     "luxgen-oudiu5",
-    "luxgen-raiseu6"
+    "luxgen-raiseu6",
+    "luxgen-xy-oudi-od-nzj-04"
    ],
-   "cars": 8,
+   "cars": 11,
    "models": {
     "Luxgen": [
      "Luxury 7",
      "MPV7",
+     "S3",
      "S5",
      "U5",
-     "U6"
+     "U6",
+     "U7"
     ]
    },
    "file": "luxgen.json",
-   "size": 15463,
-   "sha256": "9004a94dc0e56d01589878f398f94e96f952f176288e50c2958af1fa1675bca7"
+   "size": 23586,
+   "sha256": "7eed5a2082f966c5632cb28164686122f7780bdc785f053259995ff08426166d"
   },
   {
    "id": "mahindra",
    "name": "Mahindra",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "Mahindra",
@@ -2729,51 +3490,87 @@
     "mahindra-hdmahengda",
     "mahindra-ramahengda"
    ],
-   "cars": 11,
+   "cars": 25,
    "models": {
     "Mahindra": [
+     "KUV100",
      "KUV100 15",
+     "KUV100+NXT",
      "S11 19",
      "S6 19",
      "S9 19",
+     "Scorpio 24",
+     "Scorpio 6",
      "Scorpion",
+     "THAR",
      "THAR 21",
+     "THAR ROXX",
+     "TUV300",
      "TUV300 15",
-     "XUV 500"
+     "XUV 500",
+     "XUV300",
+     "XUV400",
+     "XUV500 W100",
+     "XUV500 W6W8",
+     "XUV500 W9",
+     "XUV700"
     ],
     "Tata": [
      "Nexon"
     ]
    },
    "file": "mahindra.json",
-   "size": 18730,
-   "sha256": "c00d3142ec76544a459a26a5fd29fa8fb076ec12c11830d9316259ef02702c05"
+   "size": 21092,
+   "sha256": "8b8988043d9b33e4e21db77ff2de064b917f267b71e024be00aea62fb8cc311a"
+  },
+  {
+   "id": "man",
+   "name": "MAN",
+   "revision": 1,
+   "engine": ">=2.4",
+   "makes": [
+    "MAN"
+   ],
+   "profiles": [
+    "man-xy-raise-1074001"
+   ],
+   "cars": 1,
+   "models": {
+    "MAN": [
+     "TGX"
+    ]
+   },
+   "file": "man.json",
+   "size": 6092,
+   "sha256": "e2d8a855abeb5692a9d6f49391094dc2f4eafe098744ba84f544932b8941ad5d"
   },
   {
    "id": "maserati",
    "name": "Maserati",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "Maserati"
    ],
    "profiles": [
-    "maserati-lzmaserati"
+    "maserati-lzmaserati",
+    "maserati-xy-luzheng-4020005"
    ],
-   "cars": 2,
+   "cars": 7,
    "models": {
     "Maserati": [
+     "Levante",
      "Quattroporte"
     ]
    },
    "file": "maserati.json",
-   "size": 7066,
-   "sha256": "bbc80f6ebd3fc3e14028ed0172998e3a1713e3a396dccffb0a6f2fd326a16236"
+   "size": 13177,
+   "sha256": "d4309b69855a7516aa5cbd174068ea7e35a35a7880d5129128750f1c16c4e62d"
   },
   {
    "id": "maxus",
    "name": "Maxus",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "Maxus"
@@ -2782,31 +3579,36 @@
     "maxus-odsaicmaxusg50",
     "maxus-odsaicmaxust60",
     "maxus-oudisaicmaxus",
-    "maxus-resaicmaxus"
+    "maxus-resaicmaxus",
+    "maxus-xy-oudi-od-sq-16"
    ],
-   "cars": 21,
+   "cars": 26,
    "models": {
     "Maxus": [
+     "Dana T1",
      "EV30",
      "G10",
      "G50",
+     "Interstellar L",
      "M1",
      "T60",
      "T70",
      "V1",
+     "V100",
+     "V1L",
      "V80",
      "V90"
     ]
    },
    "file": "maxus.json",
-   "size": 24301,
-   "sha256": "924a0222dc4b53f9efc2422583b7e0657592def62ebfd8ffa7b7ebc813ebab83"
+   "size": 30300,
+   "sha256": "efa418b8a0484d5922fe7cb80a6b8faf416df6777ab4b828d0e69a2b9d6e0ae9"
   },
   {
    "id": "mazda",
    "name": "Mazda",
-   "revision": 6,
-   "engine": ">=2.1",
+   "revision": 7,
+   "engine": ">=2.4",
    "makes": [
     "Mazda"
    ],
@@ -2824,16 +3626,27 @@
     "mazda-spmazdabt50protok",
     "mazda-spmzd6protok",
     "mazda-xbsmazda",
-    "mazda-xbsmazda6"
+    "mazda-xbsmazda6",
+    "mazda-xy-luzheng-4019002",
+    "mazda-xy-luzheng-5003001",
+    "mazda-xy-raise-1069007"
    ],
-   "cars": 87,
+   "cars": 114,
    "models": {
     "Mazda": [
+     "3 / Axela",
+     "6 / Atenza",
      "Atenza",
      "Axela",
      "BT50",
      "Cx 30",
+     "CX-3",
+     "CX-4",
+     "CX-5",
+     "CX-7",
+     "CX-9",
      "CX3",
+     "CX30",
      "CX4",
      "CX5",
      "CX7",
@@ -2848,22 +3661,23 @@
      "MAZDA6",
      "MAZDA6 Atenza",
      "MAZDA6 Old",
-     "MAZDA6 Ruiyi",
+     "MAZDA6 RuiYi",
      "MAZDA7",
      "MAZDA8",
      "MX5",
+     "Old MAZDA6",
      "RX8"
     ]
    },
    "file": "mazda.json",
-   "size": 87149,
-   "sha256": "4ff5f980337a8ee2db0ae9aba409a8cb3a8e56308d413995155cdfab300cd2c6"
+   "size": 102175,
+   "sha256": "de8f0387fa6e0ea69d3a429bdae0024f9c120b45a500ccb93babb8df4fe1b362"
   },
   {
    "id": "mg",
    "name": "MG",
-   "revision": 5,
-   "engine": ">=2.1",
+   "revision": 6,
+   "engine": ">=2.4",
    "makes": [
     "MG",
     "Maxus",
@@ -2874,14 +3688,16 @@
     "mg-hd15mingjuesap003",
     "mg-hdsaicmgzs",
     "mg-odmgzs",
-    "mg-resaiccommon"
+    "mg-resaiccommon",
+    "mg-xy-oudi-od-sq-15"
    ],
-   "cars": 57,
+   "cars": 59,
    "models": {
     "Maxus": [
      "T60"
     ],
     "MG": [
+     "5",
      "EZS",
      "Gs",
      "Hs",
@@ -2905,14 +3721,14 @@
     ]
    },
    "file": "mg.json",
-   "size": 45470,
-   "sha256": "77ee5432dc3a68807ad12f43bc677d19201c33ab91303a5b21134c0d6f30706b"
+   "size": 54026,
+   "sha256": "41d8e699fbb00f6e102bee1db436e8c1d91d9c0b78647ef5749760569fbdc988"
   },
   {
    "id": "mitsubishi",
    "name": "Mitsubishi",
-   "revision": 3,
-   "engine": ">=2.1",
+   "revision": 4,
+   "engine": ">=2.4",
    "makes": [
     "Mitsubishi"
    ],
@@ -2920,9 +3736,10 @@
     "mitsubishi-hdmitsubishi",
     "mitsubishi-odmitsubishi",
     "mitsubishi-remitsubishi",
-    "mitsubishi-spmitsubishi"
+    "mitsubishi-spmitsubishi",
+    "mitsubishi-xy-simple-2017015"
    ],
-   "cars": 72,
+   "cars": 132,
    "models": {
     "Mitsubishi": [
      "ASX",
@@ -2937,31 +3754,40 @@
      "Lancer Evolution X",
      "Lancer EX",
      "LC200",
+     "Mirage",
      "Montero",
      "Montero Sport",
      "Outlander",
+     "Outlander PHEV",
      "Outlander Sport",
+     "Pajero",
+     "Pajero JC",
      "Pajero Sport",
      "Pajieluo",
      "RVR",
      "Shogun",
      "Shogun Sport",
+     "Space",
      "Triton",
      "XForce",
+     "XForce HEV",
      "Xpander",
      "YiGe"
     ]
    },
    "file": "mitsubishi.json",
-   "size": 36069,
-   "sha256": "52fe5ac51153c9563e740f0a4f67406860a584102cd8edc3fef008a011ff74b9"
+   "size": 53625,
+   "sha256": "b976b0c6a587d9a245660b937a3fe78157ce9d56f0a3691ed27f422513a2f978"
   },
   {
    "id": "nissan",
    "name": "Nissan",
-   "revision": 4,
+   "revision": 5,
    "engine": ">=2.4",
    "makes": [
+    "Dongfeng",
+    "Infiniti",
+    "MAN",
     "Nissan",
     "Renault"
    ],
@@ -2973,6 +3799,7 @@
     "nissan-bsjteana08",
     "nissan-bsjteana08low",
     "nissan-dogennissan",
+    "nissan-hd08dukeprotok",
     "nissan-hdifp001",
     "nissan-hdnissan",
     "nissan-hdnissanprotokdfp008",
@@ -2985,18 +3812,40 @@
     "nissan-oudinissan",
     "nissan-oudinissanguishi",
     "nissan-oudinissanpatrol",
+    "nissan-oudinissanriki6pro",
     "nissan-reinfinitiqx50",
     "nissan-renissan",
     "nissan-renissanvertical",
     "nissan-sp13teana",
-    "nissan-xbsteana08"
+    "nissan-xbsteana08",
+    "nissan-xy-binary-5025001",
+    "nissan-xy-hiworld-dff1",
+    "nissan-xy-oudi-od-rc-08",
+    "nissan-xy-oudi-od-rc-20",
+    "nissan-xy-raise-g-rz-df103",
+    "nissan-xy-raise-g-rz-renault61"
    ],
-   "cars": 321,
+   "cars": 472,
    "models": {
+    "Dongfeng": [
+     "Aeolus Fengshen YIXUAN",
+     "Fengguang Mini EV"
+    ],
+    "Infiniti": [
+     "FX / QX70",
+     "G",
+     "G25",
+     "Q50"
+    ],
+    "MAN": [
+     "TGX"
+    ],
     "Nissan": [
      "Alaskan",
-     "Altima",
-     "Armada",
+     "Almera",
+     "ALTIMA",
+     "ARMADA",
+     "Bluebird Sylphy",
      "Duke",
      "Duke 13-16",
      "Elgrand",
@@ -3010,8 +3859,13 @@
      "Infiniti",
      "Infiniti EX35",
      "Infiniti FX35",
+     "INFINITI FX37",
      "Infiniti Q50L",
+     "INFINITI Q70",
+     "INFINITI QX50",
      "Infiniti QX60",
+     "INFINITI QX70",
+     "Jin Rich",
      "Juke",
      "Juke-in",
      "Kicks",
@@ -3022,10 +3876,13 @@
      "Murano",
      "NAVANA",
      "Navara",
+     "Note",
      "NV300",
+     "Paladin",
      "Pathfinder",
      "Patrol",
      "Pulasr",
+     "Pulsar",
      "Q50",
      "Q50L",
      "Q70",
@@ -3037,26 +3894,32 @@
      "QX56",
      "QX70",
      "QX80",
+     "Rich 6",
+     "Rich 6 EV",
+     "Rich 6 Pro",
+     "Rich 7",
      "RIKI6",
      "RIKI7",
      "Rogue",
      "Rogue Sport",
      "S15",
-     "Sentra",
+     "SENTRA",
      "Sentra VS",
      "Serena",
-     "Sylphy",
+     "SYLPHY",
      "Sylphy E POWER",
      "Teana",
      "TEANA XV",
      "Teana-xv",
      "Terra",
+     "Terrano",
      "Tiida",
      "TITAN",
      "Titan VS",
      "Townstar",
      "Trail",
      "Versa",
+     "X-Terra",
      "X-Trail",
      "Yumsun Domestic"
     ],
@@ -3065,13 +3928,13 @@
     ]
    },
    "file": "nissan.json",
-   "size": 223015,
-   "sha256": "c1e3e1df4658c9a942b47be69a5c5e81985124dbcbafc85ff2d06e5cc3967b94"
+   "size": 298980,
+   "sha256": "022097f96720c9f3a98b033ed1c0088ce5b230bd1d5b8109f480968eff65efba"
   },
   {
    "id": "nlmmotor",
    "name": "New Longma",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "New"
@@ -3086,13 +3949,13 @@
     ]
    },
    "file": "nlmmotor.json",
-   "size": 9787,
-   "sha256": "ad412f8ef3c94d9110459a881ee254451c2aafca177c39c934cb331626acc32e"
+   "size": 9834,
+   "sha256": "fa7d0028aecfa750a399b51de67fa70566edd584cbc957bf515477b3b1e09cba"
   },
   {
    "id": "opel",
    "name": "Opel",
-   "revision": 5,
+   "revision": 6,
    "engine": ">=2.1",
    "makes": [
     "Opel"
@@ -3102,9 +3965,11 @@
     "opel-lzopel",
     "opel-oudiopel",
     "opel-spopel",
-    "opel-sprp5op002"
+    "opel-sprp5op002",
+    "opel-xy-baogood-15002001",
+    "opel-xy-simple-2020002"
    ],
-   "cars": 42,
+   "cars": 54,
    "models": {
     "Opel": [
      "Adam",
@@ -3117,27 +3982,25 @@
      "Corsa",
      "Corsa D",
      "Corsa E",
-     "Corsaf",
-     "Grandland",
      "Karl",
-     "Meriva",
+     "MERIVA",
      "Meriva A",
      "Old",
-     "Vectra",
+     "VECTRA",
      "Vectra C",
      "Zafira",
      "Zafira B"
     ]
    },
    "file": "opel.json",
-   "size": 31065,
-   "sha256": "74bf4d1569a2ac2bc19653efe8fb7f2adef51225c6fc2acd8da4f5410b7e0c72"
+   "size": 41292,
+   "sha256": "7bce9404cad7828416912de76a03698ac6cd37c0a52887408ed02f28817eb7ab"
   },
   {
    "id": "oushang",
    "name": "Changan Oshan",
-   "revision": 3,
-   "engine": ">=2.1",
+   "revision": 4,
+   "engine": ">=2.4",
    "makes": [
     "Changan"
    ],
@@ -3147,28 +4010,41 @@
     "oushang-hdcnp005changan",
     "oushang-odchanganx"
    ],
-   "cars": 19,
+   "cars": 41,
    "models": {
     "Changan": [
+     "Auchan",
+     "BENNI EV",
      "CS35 PLUS",
      "CS55",
+     "CV01",
+     "Kuayue Xingguang EV",
+     "Kuayue Xingguang V9",
+     "Lalamove Duola",
+     "Oshan Auchan A800",
+     "Oshan Auchan CX70",
+     "Oshan Auchan X5",
+     "Oshan Auchan X7",
+     "Oshan Auchan X70A",
+     "Oshan COS1",
      "Oshan Oushang A800",
      "Oshan Oushang COS1",
      "Oshan Oushang CX70",
      "Oshan Oushang X5",
      "Oshan Oushang X7",
      "Oshan Oushang X70A",
+     "Oshan X7 Plus",
      "Oushang"
     ]
    },
    "file": "oushang.json",
-   "size": 38327,
-   "sha256": "78f88e686f56f9215320e59f16ae645103f0f941ad80c2f6eee623a65a460140"
+   "size": 41432,
+   "sha256": "b991f9128a7f99a688d17f7eddc5bc7925a6a8bd3b42ef7c40b376f0f7063e5a"
   },
   {
    "id": "perodua",
    "name": "Perodua",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "Perodua"
@@ -3190,98 +4066,165 @@
    },
    "file": "perodua.json",
    "size": 11733,
-   "sha256": "b26936fa7e30ae3a2c626a92b4a456df3895035be9e33449c3de59d47136410b"
+   "sha256": "3c97bea19c4497d426b9a0aaf586d009b70c9322caed2ca14197ef1d1401812c"
   },
   {
    "id": "phantom",
    "name": "BAIC Huansu",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "BAIC"
    ],
    "profiles": [
     "phantom-hdsaics6",
-    "phantom-odbaics6"
+    "phantom-odbaics6",
+    "phantom-xy-oudi-od-bq-15"
    ],
-   "cars": 3,
+   "cars": 4,
    "models": {
     "BAIC": [
      "Huansu",
+     "Huansu H3F",
      "Huansu Magic Speed"
     ]
    },
    "file": "phantom.json",
-   "size": 14990,
-   "sha256": "48d0df798bf46b9cb5cea619362ae7e5b469a7ad9864f463f6e29027657326e7"
+   "size": 23276,
+   "sha256": "26f08eb459c50fee0af345b885e118929abfc090d76d23e933164fc031a5f59c"
+  },
+  {
+   "id": "pocco",
+   "name": "Pocco",
+   "revision": 1,
+   "engine": ">=2.1",
+   "makes": [
+    "Pocco"
+   ],
+   "profiles": [
+    "pocco-xy-oudi-od-pco-01"
+   ],
+   "cars": 1,
+   "models": {
+    "Pocco": [
+     "Duoduo"
+    ]
+   },
+   "file": "pocco.json",
+   "size": 5864,
+   "sha256": "79b2fdc7e7e566f7109765c6283ae36e9904a936177d4cca6d7b9c8eec584fcd"
   },
   {
    "id": "porsche",
    "name": "Porsche",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "Porsche"
    ],
    "profiles": [
+    "porsche-hdporsche",
     "porsche-lzporsche",
     "porsche-lzporsche11",
     "porsche-od1520porsche",
     "porsche-odporsche",
-    "porsche-odporscheold"
+    "porsche-odporscheold",
+    "porsche-xy-bsj-9012001",
+    "porsche-xy-luzheng-porsche-1",
+    "porsche-xy-oudi-od-psj-04"
    ],
-   "cars": 13,
+   "cars": 21,
    "models": {
     "Porsche": [
+     "718",
      "911",
      "Boxster",
      "Cayenne",
+     "Cayman",
      "Macan",
      "Panamera"
     ]
    },
    "file": "porsche.json",
-   "size": 31655,
-   "sha256": "6e1f05140023e4aad8633645f31a928671dab8385396b6b6d690103584031b6a"
+   "size": 42406,
+   "sha256": "0e5da704205d1008b3a78ba49d15a02d5ac0694d4992e35925e5ba9ccf96bb8f"
+  },
+  {
+   "id": "proton",
+   "name": "Proton",
+   "revision": 1,
+   "engine": ">=2.4",
+   "makes": [
+    "Proton"
+   ],
+   "profiles": [
+    "proton-hdptp002"
+   ],
+   "cars": 4,
+   "models": {
+    "Proton": [
+     "S70",
+     "X50"
+    ]
+   },
+   "file": "proton.json",
+   "size": 11067,
+   "sha256": "b7f326b359029bd4ff5a4730901629b8a3090cd887e05b6838d064820f7e6308"
   },
   {
    "id": "psa",
    "name": "Peugeot, Citroën, DS",
-   "revision": 6,
+   "revision": 7,
    "engine": ">=2.1",
    "makes": [
     "Citroën",
     "DS",
+    "Fiat",
     "Opel",
-    "Peugeot"
+    "Peugeot",
+    "Toyota"
    ],
    "profiles": [
+    "citroen-xy-baogood-15002001",
+    "citroen-xy-xfy-17004001",
     "peugeot-hdpsa",
     "peugeot-lzpeugeot407",
     "peugeot-spnew206protok",
     "peugeot-spold206protok",
     "peugeot-sppsa",
+    "peugeot-xy-oudi-od-df-27",
+    "peugeot-xy-raise-g-rz-fiat52",
+    "peugeot-xy-raise-g-rz-ft51",
     "psa-raise-keep",
     "psa-raise"
    ],
-   "cars": 265,
+   "cars": 567,
    "models": {
     "Citroën": [
      "Berlingo",
      "C Elysee",
      "C Quatre",
+     "C-Elysee",
+     "C-Quatre",
+     "C-Triomphe",
+     "C1",
      "C2",
      "C3",
      "C3 Aircross",
+     "C3 Picasso",
+     "C3-XR",
      "C3L",
      "C3XR",
      "C4",
      "C4 Cactus",
      "C4 Quatre",
      "C4 Sprcetourer",
+     "C4-QUATRE",
      "C4L",
      "C5",
      "C5 Aircorss",
+     "C5 Aircross",
+     "Dongfeng Fukang ES600",
      "DS3",
      "DS4",
      "DS5",
@@ -3290,25 +4233,59 @@
      "ES600",
      "Jumper",
      "Jumpy",
+     "Jumpy / Dispatch",
+     "Nemo",
      "RCZ",
+     "SpaceTourer",
      "Triumph",
      "Xsara"
     ],
     "DS": [
+     "4",
+     "5",
+     "5LS",
+     "6",
+     "Citroen DS3",
+     "Citroen DS4",
+     "Citroen DS5",
+     "Citroen DS5LS",
+     "Citroen DS6",
      "DS3",
      "DS4",
      "DS5",
      "DS5LS",
      "DS6"
     ],
+    "Fiat": [
+     "Doblo",
+     "Doblo-Professional",
+     "E-Scudo",
+     "Panda",
+     "Scudo",
+     "Scudo Professional"
+    ],
     "Opel": [
+     "Adam X",
+     "Astra L",
+     "Combo",
+     "COMBO E",
+     "Corsa D",
      "Corsa F",
+     "Corsaf",
+     "Crossland",
      "Crossland X",
-     "Mokka"
+     "Grandland",
+     "GrandLand X",
+     "Mokka",
+     "Mokka B",
+     "Vivaro"
     ],
     "Peugeot": [
+     "107",
+     "108",
      "2008",
      "206",
+     "206/206+",
      "207",
      "208",
      "3008",
@@ -3319,6 +4296,7 @@
      "308S",
      "308SW",
      "4008",
+     "406",
      "407",
      "407 9",
      "408",
@@ -3328,25 +4306,51 @@
      "508",
      "508L",
      "607",
+     "Bipper",
      "Boxer",
      "C3",
      "Expert",
+     "Expert Tepee",
      "MPV Tepee",
      "Partner",
      "Rcz",
      "Rifter",
      "Tepee",
      "Traveller"
+    ],
+    "Toyota": [
+     "Proace"
     ]
    },
    "file": "psa.json",
-   "size": 80444,
-   "sha256": "21b2c8c262ed0a1ce32145b023bed50f47974a3191b7ce1e05b97c4219dac3bb"
+   "size": 142568,
+   "sha256": "03ce84c038ceaefcde894f451bf9f9db1d34d46de1a7eb852643ab3f1de89ef1"
+  },
+  {
+   "id": "qingling",
+   "name": "Qingling",
+   "revision": 1,
+   "engine": ">=2.1",
+   "makes": [
+    "Qingling"
+   ],
+   "profiles": [
+    "qingling-xy-oudi-od-ql-01"
+   ],
+   "cars": 2,
+   "models": {
+    "Qingling": [
+     "Taga"
+    ]
+   },
+   "file": "qingling.json",
+   "size": 3901,
+   "sha256": "8c60181a15d43726d3c87cbaacab5d645a8b5d799ce2893b89e8512fa3580f95"
   },
   {
    "id": "qoros",
    "name": "Qoros",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "Qoros"
@@ -3364,47 +4368,55 @@
     ]
    },
    "file": "qoros.json",
-   "size": 10822,
-   "sha256": "8017e54eb0d11492c1a4449e3133b7f03f0ebb76a07c7c0a154943f76a4e3f78"
+   "size": 11041,
+   "sha256": "a7cec455ce58941d85b872fe2180d667ed8ca7551753aa35f0a87b0512428cf1"
   },
   {
    "id": "racing",
    "name": "Ruichi",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "Ruichi"
    ],
    "profiles": [
     "racing-odracing",
-    "racing-racingraise"
+    "racing-racingraise",
+    "racing-xy-oudi-od-df-19"
    ],
-   "cars": 5,
+   "cars": 12,
    "models": {
     "Ruichi": [
-     "EC75"
+     "C3",
+     "C5",
+     "C9",
+     "EC75",
+     "R5"
     ]
    },
    "file": "racing.json",
-   "size": 16683,
-   "sha256": "20c64b5eec1e32a8fbc20e4cd5b5be8117155bcb562fdee44af77fa99311d714"
+   "size": 22500,
+   "sha256": "f93f5df81a073e784b011c175b8a6e07e0eee673031df3807e88a3747934cb4c"
   },
   {
    "id": "renault",
    "name": "Renault",
-   "revision": 7,
-   "engine": ">=2.1",
+   "revision": 8,
+   "engine": ">=2.4",
    "makes": [
     "Dacia",
     "LADA",
     "Lada",
     "Mercedes-Benz",
     "Nissan",
+    "Opel",
     "Renault",
     "UAZ",
     "VinFast"
    ],
    "profiles": [
+    "dacia-xy-hiworld-lnf1",
+    "renault-bgrenault",
     "renault-binarykoleos",
     "renault-clio3-hiworld",
     "renault-hdkoleos",
@@ -3412,22 +4424,28 @@
     "renault-oudirenault",
     "renault-rekoleos",
     "renault-xpkoleos",
-    "renault-xprenault"
+    "renault-xpmeiganna",
+    "renault-xprenault",
+    "renault-xy-oudi-7041007"
    ],
-   "cars": 334,
+   "cars": 498,
    "models": {
     "Dacia": [
      "Dokker",
      "Duster",
      "Lodgy",
      "Logan",
+     "Logan III",
      "LOGAN3",
      "LoganStepway",
      "Sandero",
      "Sandero 3",
+     "Sandero I",
      "SanderoStepway"
     ],
-    "LADA": [
+    "Lada": [
+     "Granta",
+     "Largus",
      "Priora",
      "Vesta",
      "XRAY"
@@ -3436,15 +4454,26 @@
      "Smart"
     ],
     "Nissan": [
-     "Magnite"
+     "Magnite",
+     "NV400"
+    ],
+    "Opel": [
+     "Vivaro A",
+     "Vivaro B"
     ],
     "Renault": [
      "Arkana",
-     "Arkana EV",
+     "ARKANA EV",
      "Brilliancerenaultgoldencupview",
      "Captur",
      "Captur II",
-     "Clio",
+     "Captur III",
+     "CLI05",
+     "CLIO",
+     "Clio 5",
+     "Clio III / Lutecia III",
+     "Clio IV / Lutecia IV",
+     "Clio V / Lutecia V",
      "CLIO3",
      "CLIO4",
      "CLIO5",
@@ -3452,10 +4481,15 @@
      "Dacia 1",
      "Dacia Duster",
      "Dacia Sandero",
+     "Dacia-Jogger",
+     "Dacia-Sandero",
      "Dokker",
      "Duster",
      "Duster 1",
+     "Duster III",
      "Duster Oroch",
+     "Espace 4",
+     "Espace 5",
      "Express",
      "Fluence",
      "Jogger",
@@ -3481,14 +4515,22 @@
      "Logan",
      "Logan II",
      "Logan III",
+     "Lutecia 3",
+     "Lutecia 4",
+     "Lutecia 5",
      "Master",
+     "Master II",
+     "Master III",
      "Megane",
+     "Megane 3",
      "Megane 4",
      "MEGANE2",
      "MEGANE3",
      "MEGANE4 1",
+     "Mobilize Limo",
      "Modus",
      "None",
+     "QM6",
      "Samsung None",
      "Samsung QM3",
      "Samsung QM5",
@@ -3507,8 +4549,10 @@
      "Scenic IV",
      "SM6",
      "Smart",
+     "Symbioz",
      "Symbol",
      "Symbol II",
+     "Symbol II / Thalia",
      "Symbol III",
      "Taliant",
      "Talisman",
@@ -3516,24 +4560,28 @@
      "Traffic III",
      "Trafic",
      "Trafic 3",
+     "Trafic II",
+     "Trafic III",
      "Triber",
+     "Trucks",
      "Twingo",
      "Twingo II",
      "Twingo III",
-     "Zoe"
+     "XM3",
+     "ZOE"
     ],
     "UAZ": [],
     "VinFast": []
    },
    "file": "renault.json",
-   "size": 97656,
-   "sha256": "7283a0984cddac34db171daec7ec00b070e95d10828a1779dc2258bc8e4a5b64"
+   "size": 140716,
+   "sha256": "da70a05de5135896b15ad0de72825e8b6728d44db37bfc37dcc598cc3113798e"
   },
   {
    "id": "roewe",
    "name": "Roewe",
-   "revision": 5,
-   "engine": ">=2.1",
+   "revision": 6,
+   "engine": ">=2.4",
    "makes": [
     "MG",
     "Maxus",
@@ -3548,12 +4596,15 @@
     "roewe-hdsap007saicall",
     "roewe-hechiroewe",
     "roewe-odroewe550",
-    "roewe-rerongwei550protok"
+    "roewe-rerongwei550protok",
+    "roewe-xy-oudi-od-sq-17",
+    "roewe-xy-raise-1013034"
    ],
-   "cars": 51,
+   "cars": 57,
    "models": {
     "Maxus": [
-     "D60"
+     "D60",
+     "D90"
     ],
     "MG": [
      "Hs",
@@ -3570,24 +4621,27 @@
      "550",
      "950",
      "EI6",
+     "ERX5",
      "Hs",
      "I5",
      "I6",
+     "I6 20T",
      "MG6",
      "RX3",
      "RX5",
+     "RX5 20T",
      "RX5 Plus",
      "Zs"
     ]
    },
    "file": "roewe.json",
-   "size": 66931,
-   "sha256": "5ee893e95f410a8d72eb746a51901dcd1564628c62019004999cbba158badf29"
+   "size": 80711,
+   "sha256": "7ee8dafeff85a96c3ae239f0682ce461d66202953811d62c20dc3afce3a7d261"
   },
   {
    "id": "saab",
    "name": "Saab",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.0",
    "makes": [
     "Saab"
@@ -3605,22 +4659,44 @@
    },
    "file": "saab.json",
    "size": 7074,
-   "sha256": "8655aaa545c3c39fedc8bde580e31c0236f313cd50ab124978f5aa06943bfe41"
+   "sha256": "fe666ec1c05ea33644801bc13f27bee434b4425a565cceaa4e5a67f9e67b2edf"
+  },
+  {
+   "id": "scania",
+   "name": "Scania",
+   "revision": 1,
+   "engine": ">=2.1",
+   "makes": [
+    "Scania"
+   ],
+   "profiles": [
+    "scania-xy-oudi-od-scania-01"
+   ],
+   "cars": 1,
+   "models": {
+    "Scania": [
+     "Trucks"
+    ]
+   },
+   "file": "scania.json",
+   "size": 7551,
+   "sha256": "c07a0e5eeff3e4b6d0aed878962fc352c501ba9bee901425f45c076916f287cf"
   },
   {
    "id": "senova",
    "name": "BAIC Senova",
-   "revision": 5,
-   "engine": ">=2.1",
+   "revision": 6,
+   "engine": ">=2.4",
    "makes": [
     "BAIC",
     "Changhe"
    ],
    "profiles": [
     "senova-hdbqzhixing",
-    "senova-odsaic"
+    "senova-odsaic",
+    "senova-xy-oudi-od-bq-05"
    ],
-   "cars": 17,
+   "cars": 18,
    "models": {
     "BAIC": [
      "BJ20",
@@ -3634,30 +4710,43 @@
      "Senova Shenbao X35",
      "Senova Shenbao X55",
      "Senova Shenbao Zhixing",
+     "Senova X65",
      "Weiwang Weiwang M50"
     ],
     "Changhe": []
    },
    "file": "senova.json",
-   "size": 20054,
-   "sha256": "978e118dd62b782da8e69abeb330b34ce40e8fecd871c35c3eb3e49f9f44a56d"
+   "size": 25195,
+   "sha256": "aabfd032ef81cf2b6d2a2098c7985db4df81edf58a50b50bf5f1a2c6c6748c9c"
   },
   {
    "id": "shacman",
    "name": "Shacman",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "Shacman",
     "Sinotruk"
    ],
    "profiles": [
+    "shacman-hdshacman",
     "shacman-odshacman",
-    "shacman-reshacman"
+    "shacman-reshacman",
+    "shacman-xy-oudi-7072001",
+    "shacman-xy-oudi-od-saq-01-11007010",
+    "shacman-xy-oudi-od-saq-01",
+    "shacman-xy-raise-1063002"
    ],
-   "cars": 9,
+   "cars": 16,
    "models": {
     "Shacman": [
+     "Delong 5000",
+     "Delong M5000",
+     "G300 Pro",
+     "Heavy Trucks",
+     "HOWO",
+     "Xuande E6",
+     "Xuande E9",
      "德龙G2",
      "德龙L5000",
      "德龙M3000S",
@@ -3671,56 +4760,69 @@
     ]
    },
    "file": "shacman.json",
-   "size": 11361,
-   "sha256": "aa53aff1b9abed21a8a9d9f87865451669d51ecf699fb773bd87340b846e5c5e"
+   "size": 30412,
+   "sha256": "4fb9f13ef3c362a3a25925dd55773dfa49b21d28235b53e046f9110cddb0936d"
   },
   {
    "id": "sitech",
    "name": "Sitech",
-   "revision": 3,
-   "engine": ">=2.1",
+   "revision": 4,
+   "engine": ">=2.4",
    "makes": [
     "Sitech"
    ],
    "profiles": [
-    "sitech-odsitech"
+    "sitech-odsitech",
+    "sitech-xy-dogen-6029001",
+    "sitech-xy-oudi-od-yq-04"
    ],
-   "cars": 2,
+   "cars": 5,
    "models": {
-    "Sitech": []
+    "Sitech": [
+     "DEV1"
+    ]
    },
    "file": "sitech.json",
-   "size": 6985,
-   "sha256": "9aa0a41c65bbead67188fa17fda078ece8a5c3f32bebb802287df37df02ac445"
+   "size": 17467,
+   "sha256": "321e9d95a8355b1caf8e4db8f12824ea4d7bdc93d8921bab0b81d7e97f36009a"
   },
   {
    "id": "skyworth",
    "name": "Skyworth",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
+    "Modern",
     "Skyworth"
    ],
    "profiles": [
+    "modern-xy-oudi-od-md-01",
     "skyworth-hiwordswp001",
     "skyworth-oudiskyworth",
-    "skyworth-reskyworth"
+    "skyworth-reskyworth",
+    "skyworth-xy-hiworld-sw01",
+    "skyworth-xy-oudi-od-cw-01"
    ],
-   "cars": 4,
+   "cars": 7,
    "models": {
+    "Modern Auto": [
+     "In"
+    ],
     "Skyworth": [
+     "ET5",
+     "EV6",
      "TianMei ET5"
     ]
    },
    "file": "skyworth.json",
-   "size": 24798,
-   "sha256": "843df10adf121ad8e492a82bbe5e08fef0668ed10239b185e74b50bd4ce498c9"
+   "size": 35681,
+   "sha256": "b40e13b0a96b65d31eefeb62f8e4df4921893ac4aa86fd6d11d20a5fa916cd2b"
   },
   {
    "id": "southeast",
    "name": "Soueast",
-   "revision": 3,
-   "engine": ">=2.1",
+   "revision": 4,
+   "engine": ">=2.4",
    "makes": [
     "Soueast"
    ],
@@ -3728,27 +4830,29 @@
     "southeast-oddongnan17v5",
     "southeast-oudidongnana5",
     "southeast-oudidongnandx7protok",
-    "southeast-resouastprotol"
+    "southeast-resouastprotol",
+    "southeast-xy-oudi-od-qr-20"
    ],
-   "cars": 11,
+   "cars": 12,
    "models": {
     "Soueast": [
      "A5",
      "DX3",
      "DX5",
      "DX7",
+     "DX8S",
      "V5",
      "V6"
     ]
    },
    "file": "southeast.json",
-   "size": 28309,
-   "sha256": "b15d64864f751c084b953b74a5edb3a638411f379703a2fa9d4ef239158472b4"
+   "size": 32350,
+   "sha256": "ab3516734f6e6b1f64d273bdd22d1c5312be16af49678ddb6a2a8a9cb5e3be23"
   },
   {
    "id": "ssangyong",
    "name": "SsangYong",
-   "revision": 4,
+   "revision": 5,
    "engine": ">=2.0",
    "makes": [
     "SsangYong"
@@ -3764,12 +4868,12 @@
    },
    "file": "ssangyong.json",
    "size": 2110,
-   "sha256": "5f2198e4dcfb439ec52839c4b46a87eb5051f7a8ec4dd9c88e2e20131455fbd5"
+   "sha256": "798e7ab3ecc1dfbbd916f8601991aa2fb83f8605ffa126ecd74f0a90c47872c0"
   },
   {
    "id": "subaru",
    "name": "Subaru",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "Subaru"
@@ -3781,9 +4885,10 @@
     "subaru-odsubaruxv",
     "subaru-resubaru001",
     "subaru-resubaruslr",
-    "subaru-spsubaru"
+    "subaru-spsubaru",
+    "subaru-xy-hiworld-3045005"
    ],
-   "cars": 24,
+   "cars": 31,
    "models": {
     "Subaru": [
      "Crosstrek",
@@ -3794,51 +4899,66 @@
      "Impreza 17-19",
      "Legacy",
      "Legacy 15-19",
+     "Levorg",
      "OutBack",
      "OutBack 15-19",
      "Tribeca",
+     "WRX",
      "XV",
      "XV Crosstrek 15-17",
      "XV Crosstrek 18-19"
     ]
    },
    "file": "subaru.json",
-   "size": 40706,
-   "sha256": "0a6d481ce7ad66b7f9c3007a264979723ebf72f46287d3b8a9bc4cd7c8d12234"
+   "size": 45814,
+   "sha256": "47bc556a57190f93c60c53947c24d759a976e8595db63d5562b7ead494468ef7"
   },
   {
    "id": "suzuki",
    "name": "Suzuki",
-   "revision": 5,
+   "revision": 6,
    "engine": ">=2.1",
    "makes": [
-    "Suzuki"
+    "Suzuki",
+    "Toyota"
    ],
    "profiles": [
     "suzuki-hdsuzuki",
     "suzuki-odsuzuki",
     "suzuki-resuzuki",
-    "suzuki-spsuzuki"
+    "suzuki-spsuzuki",
+    "suzuki-xy-hiworld-sz01",
+    "suzuki-xy-oudi-od-lm-01"
    ],
-   "cars": 12,
+   "cars": 22,
    "models": {
     "Suzuki": [
      "Baleno",
+     "Custom",
      "Fronx",
      "Grand Vitara",
      "IGNIS",
      "Jimmy",
-     "S-Cross"
+     "S-Cross",
+     "S-Presso",
+     "Solio",
+     "Swift",
+     "SX4",
+     "SX4 S-Cross",
+     "Wagon R"
+    ],
+    "Toyota": [
+     "Urban Cruiser Taisor"
     ]
    },
    "file": "suzuki.json",
-   "size": 22733,
-   "sha256": "caaa30cd4c3d51ac2cc3ed5bb2dbf249d626ddc1859f165b6bc46de6534ca20d"
+   "size": 31801,
+   "sha256": "b855062288eac05e81584089be2d7e451d1520eda0457eae43309bea289e6f32"
   },
   {
    "id": "swm",
    "name": "SWM",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "SWM"
@@ -3861,24 +4981,26 @@
     ]
    },
    "file": "swm.json",
-   "size": 31653,
-   "sha256": "1c2f8df6386a7508b209f1e6fbba742b03212a4692f2a27e6429fd52d3dea3e6"
+   "size": 32193,
+   "sha256": "b4fcbd1709596f9aaa8eb942ca34ebb9088ea80c959b4ff82f7e219b7b5974b1"
   },
   {
    "id": "tata",
    "name": "Tata",
-   "revision": 3,
-   "engine": ">=2.1",
+   "revision": 4,
+   "engine": ">=2.4",
    "makes": [
     "Tata"
    ],
    "profiles": [
     "tata-hdtata",
-    "tata-lztata"
+    "tata-lztata",
+    "tata-xy-hiworld-ta01"
    ],
-   "cars": 8,
+   "cars": 9,
    "models": {
     "Tata": [
+     "Altroz",
      "Harrier",
      "Hexa",
      "Hexa 19",
@@ -3887,23 +5009,42 @@
     ]
    },
    "file": "tata.json",
-   "size": 14398,
-   "sha256": "8fbd595878b770d5d88ba18c3140490be3b8b9f9f2e1f12b569b8b4bbf062396"
+   "size": 20749,
+   "sha256": "bd657bcb1fefa18fa422ea6e3c30128688bc9dec90b2d9ded8b8b5634d1ff57d"
   },
   {
    "id": "toyota",
    "name": "Toyota",
-   "revision": 6,
+   "revision": 7,
    "engine": ">=2.4",
    "makes": [
+    "Audi",
+    "BMW",
+    "Daihatsu",
+    "Honda",
+    "Joylong",
+    "Lexus",
+    "Mercedes-Benz",
     "Toyota"
    ],
    "profiles": [
+    "lexus-xy-bsj-4030021",
+    "lexus-xy-bsj-9011007",
+    "lexus-xy-hiworld-4030001",
+    "lexus-xy-hiworld-4030003",
+    "lexus-xy-hiworld-4030004",
+    "lexus-xy-hiworld-9011003",
+    "lexus-xy-hiworld-ls08",
+    "lexus-xy-keyichuang-19002007",
+    "lexus-xy-luzheng-4030001",
+    "lexus-xy-luzheng-4030011",
+    "lexus-xy-oudi-od-les-02",
     "toyota-bnr14crowntoyota",
     "toyota-bnrcamrytoyota",
     "toyota-bnrlexusis250toyota",
     "toyota-bnrtoyota",
     "toyota-bsjtoyota",
+    "toyota-daogenlexustoyota",
     "toyota-djtoyota",
     "toyota-hdlexuslsp001",
     "toyota-hdtyp004",
@@ -3917,12 +5058,46 @@
     "toyota-sptoyota",
     "toyota-wytoyota",
     "toyota-xfytoyota",
-    "toyota-xinbastoyota"
+    "toyota-xinbastoyota",
+    "toyota-xy-luzheng-19002002",
+    "toyota-xy-luzheng-4018015",
+    "toyota-xy-luzheng-4018019",
+    "toyota-xy-oudi-od-ft-14"
    ],
-   "cars": 607,
+   "cars": 825,
    "models": {
+    "Audi": [
+     "A3",
+     "A4",
+     "A6",
+     "Q3",
+     "Q5",
+     "Q7"
+    ],
+    "BMW": [],
+    "Daihatsu": [
+     "Ayla"
+    ],
+    "Honda": [],
+    "Joylong": [],
+    "Lexus": [
+     "350",
+     "ES 200",
+     "ES300",
+     "GS 330",
+     "GX",
+     "GX 460",
+     "GX 470",
+     "IS 240",
+     "LS 430",
+     "LX 570",
+     "NX 200",
+     "SC 430"
+    ],
+    "Mercedes-Benz": [],
     "Toyota": [
      "4RUNNER",
+     "Agya",
      "ALLION",
      "Alpha",
      "Alphard",
@@ -3933,17 +5108,26 @@
      "Alpharo Most 30",
      "Alpharo Most 35",
      "Alpharo Most 40",
+     "Altis",
      "Auris",
      "Avalon",
+     "Avanza",
+     "Avensis",
+     "Aygo",
+     "Aygo X",
      "BZ4X",
+     "C-HR EV",
      "C-HR-Hybrid",
      "Camry",
+     "CH-R",
      "Chr",
      "Chr Ev",
      "Corolla",
+     "Corolla Altis",
      "Corolla Cross",
      "Crown",
      "Crown 12TH",
+     "Crown 14",
      "CrownKlliger",
      "Cruiser",
      "Cruiser Abc",
@@ -3952,31 +5136,43 @@
      "ES 09-18",
      "ES 13-17",
      "ES 9",
+     "Estima",
+     "Feng Lan Da",
      "Fenglanda",
      "FJ Cruiser",
      "Fortuner",
      "Fortuner 2015BEFORE",
      "Frontlander",
      "GeRuiWeiYa",
+     "Grand Highlander",
+     "Granvia",
+     "GXR",
      "Harrier",
      "HIACE",
+     "High Lander",
      "Highlander",
      "HILUX",
+     "Hilux Travo",
      "Hyryder",
      "Innova",
      "IS",
      "Izoa",
      "Kluger",
      "Land Cruise LC300",
+     "Land Cruiser 100",
      "Land Cruiser 200",
+     "Land Cruiser LC300",
      "Land Cruiser Prado",
      "Landcruiser",
+     "Landcruiser ABC",
      "LC100",
      "LC300",
      "Levin",
+     "Lexus ES Series",
      "Lexus Gs",
      "Lexus Gs 10-13",
      "Lexus GS300",
+     "Lexus IS Series",
      "Lexus IS250",
      "Lexus IS300",
      "Lexus IS300C",
@@ -3997,23 +5193,31 @@
      "Lexus RX330",
      "Majesty",
      "Majesty 1",
+     "Mark II",
      "Noah",
      "None",
      "Prado",
+     "Prado LC250",
      "PREVIA",
      "Prius",
      "Prius C Aqua",
+     "Prius V",
      "PRO ACE CITY",
      "Proace",
      "RAV4",
+     "RAV4 RongFang",
      "RAV4-HEV",
      "Reiz",
+     "Scion XD",
      "Sequoia",
+     "Sharp Release",
      "SharpRelease",
      "Sienna",
      "Sienna 22",
      "Sienta",
+     "Super Bully",
      "Superbully",
+     "SW4",
      "TACOMA",
      "Tundra",
      "Vellfire",
@@ -4021,7 +5225,9 @@
      "Venza",
      "Verso",
      "Vios",
+     "Vitz",
      "Voxy",
+     "Wigo",
      "Wildlander",
      "WILLANDER",
      "Yaris",
@@ -4030,36 +5236,71 @@
     ]
    },
    "file": "toyota.json",
-   "size": 208609,
-   "sha256": "47a0069e707a88ade8d3cebca1e84ccc41e907041296dd264f26150817e13a48"
+   "size": 316920,
+   "sha256": "46c6f13844cdce8e48bef89daabf04ed074d8e5466fbcbcf1409a8869aa49c66"
+  },
+  {
+   "id": "traum",
+   "name": "Traum",
+   "revision": 1,
+   "engine": ">=2.1",
+   "makes": [
+    "Traum"
+   ],
+   "profiles": [
+    "traum-xy-oudi-od-jm-01"
+   ],
+   "cars": 2,
+   "models": {
+    "Traum": [
+     "Meet 3",
+     "Seek 5"
+    ]
+   },
+   "file": "traum.json",
+   "size": 5417,
+   "sha256": "b71ba86fc10b370dec89d5f009a7cba0b36163953419e3b5aceabe53d3ef5f20"
   },
   {
    "id": "trumpchi",
    "name": "GAC Trumpchi",
-   "revision": 5,
-   "engine": ">=2.1",
+   "revision": 6,
+   "engine": ">=2.4",
    "makes": [
     "GAC"
    ],
    "profiles": [
+    "aion-xy-hiworld-gaf1",
     "trumpchi-bnrtrumpchi",
     "trumpchi-dgtrumpchi",
     "trumpchi-hdtrumpchi",
+    "trumpchi-hdtrumpchiga3",
     "trumpchi-odtrumpchi",
-    "trumpchi-retrumpchi"
+    "trumpchi-retrumpchi",
+    "trumpchi-xy-oudi-od-cq-09",
+    "trumpchi-xy-raise-1011022"
    ],
-   "cars": 118,
+   "cars": 136,
    "models": {
     "GAC": [
+     "Aion",
+     "Aion S",
+     "Aion S Pio",
+     "Aion Y",
      "Trumpchi",
+     "Trumpchi Aion S",
+     "Trumpchi Aion S Plus",
      "Trumpchi Airtrek Ev",
      "Trumpchi Alon",
      "Trumpchi AlonES",
      "Trumpchi CE3",
+     "Trumpchi Electric Taxi",
      "Trumpchi GA3",
      "Trumpchi GA3S",
      "Trumpchi GA4",
+     "Trumpchi GA5",
      "Trumpchi GA6",
+     "Trumpchi GA8",
      "Trumpchi GE3",
      "Trumpchi GM6",
      "Trumpchi GM8",
@@ -4077,35 +5318,42 @@
     ]
    },
    "file": "trumpchi.json",
-   "size": 39673,
-   "sha256": "882c0ce53db7634472dc711eb46aada1d23013f79bfb296d66404bbf5a14dd38"
+   "size": 66653,
+   "sha256": "4044b7831185ff24a0d04e5721605f439d780b978c6b2c2d8ad3a7b18fc1fe04"
   },
   {
    "id": "uaz",
    "name": "UAZ",
-   "revision": 3,
-   "engine": ">=2.1",
+   "revision": 4,
+   "engine": ">=2.4",
    "makes": [
+    "GAZ",
     "UAZ"
    ],
    "profiles": [
-    "uaz-hduap001"
+    "uaz-hduap001",
+    "uaz-xy-hiworld-ua02",
+    "uaz-xy-raise-1018032"
    ],
-   "cars": 1,
+   "cars": 5,
    "models": {
+    "GAZ": [
+     "GAZelle NN"
+    ],
     "UAZ": [
+     "Kazak",
      "Patriot"
     ]
    },
    "file": "uaz.json",
-   "size": 6416,
-   "sha256": "217f4482fe3ee0acceeab5af3203200ed06693e48eac0508bab940c300b1424f"
+   "size": 19224,
+   "sha256": "667354b2ce94bd39ce0a4b6b6cad74b808c78cdebaddd37cd746886dba3f39bb"
   },
   {
    "id": "venucia",
    "name": "Venucia",
-   "revision": 5,
-   "engine": ">=2.1",
+   "revision": 6,
+   "engine": ">=2.4",
    "makes": [
     "Venucia"
    ],
@@ -4117,48 +5365,93 @@
     "venucia-odqichenm50v",
     "venucia-reqichent70"
    ],
-   "cars": 20,
+   "cars": 23,
    "models": {
     "Venucia": [
+     "D60 EV",
+     "D60 Plus",
      "MODELD50EV",
      "MODELD60",
      "MODELD60EV",
      "MODELM50V",
      "MODELT90",
+     "T60",
      "T70"
     ]
    },
    "file": "venucia.json",
-   "size": 34336,
-   "sha256": "8f09022d0126bac778df47694ce1d9c1c4fc920579346e79e44cabd3243793bb"
+   "size": 37150,
+   "sha256": "b150eca7e097c8699666c1ebda35cb120c199776d91a338cd45f1f1836b9a7f2"
+  },
+  {
+   "id": "vinfast",
+   "name": "VinFast",
+   "revision": 1,
+   "engine": ">=2.4",
+   "makes": [
+    "VinFast"
+   ],
+   "profiles": [
+    "vinfast-hdvinfast",
+    "vinfast-xy-hiworld-vf01",
+    "vinfast-xy-raise-g-rz-vf51"
+   ],
+   "cars": 4,
+   "models": {
+    "VinFast": [
+     "VF 2",
+     "VF 5",
+     "VF 5 Plus"
+    ]
+   },
+   "file": "vinfast.json",
+   "size": 15814,
+   "sha256": "9e015360979685cf5caa473c1af8ded5faac1fe3b518fb97ff422c7d40833f45"
   },
   {
    "id": "volkswagen",
    "name": "Volkswagen group",
-   "revision": 6,
-   "engine": ">=2.1",
+   "revision": 7,
+   "engine": ">=2.4",
    "makes": [
     "Mercedes-Benz",
+    "Porsche",
     "Seat",
     "Skoda",
     "Volkswagen"
    ],
    "profiles": [
+    "seat-xy-raise-g-rz-audi51",
+    "seat-xy-simple-2009001",
+    "skoda-xy-raise-2009001",
+    "skoda-xy-raise-g-rz-vw58",
     "volkswagen-autoaimqb",
     "volkswagen-bnrmqb6",
     "volkswagen-bnrmqb7",
     "volkswagen-hdmqb6turui",
     "volkswagen-hdmqb7turui",
     "volkswagen-lztouareg",
+    "volkswagen-odnewtouareg",
     "volkswagen-odoldtouareg",
     "volkswagen-spmqb7",
     "volkswagen-sppq",
+    "volkswagen-xy-hiworld-vwa8",
+    "volkswagen-xy-hiworld-vwf1",
+    "volkswagen-xy-raise-rp5-vw-001",
+    "volkswagen-xy-raise-vwfa",
+    "volkswagen-xy-simple-17003001",
+    "volkswagen-xy-simple-2009002",
+    "volkswagen-xy-simple-3001003",
+    "volkswagen-xy-simple-3001004",
+    "volkswagen-xy-simple-5021001",
+    "volkswagen-xy-simple-5021002",
+    "volkswagen-xy-simple-8005001",
     "vw-mqb-hiworld",
     "vw-mqb-raise",
     "vw-pq-hiworld",
     "vw-pq-raise"
    ],
-   "cars": 366,
+   "cars": 417,
    "models": {
     "Mercedes-Benz": [
      "B200",
@@ -4174,24 +5467,40 @@
      "Viano",
      "Vito"
     ],
+    "Porsche": [
+     "Cayenne"
+    ],
     "Seat": [
      "Alhambra",
      "Altea",
      "Altea Xl",
+     "Arona",
      "Ateca",
+     "Cordoba",
+     "Exeo",
      "Ibiza",
      "Ibiza MK5",
+     "Leon",
+     "Leon FR",
      "Leon MK2",
      "Leon MK3",
+     "Mii",
+     "Tarraco",
      "Toledo"
     ],
     "Skoda": [
+     "Ateca",
+     "Citigo",
      "Fabia MK2",
      "Fabia MK3",
      "Kamiq",
      "KAROQ",
      "Kodiak",
      "Kodiak Gt",
+     "Kodiaq",
+     "Kushaq",
+     "Kylaq",
+     "Laura",
      "Octavia",
      "Octavia A8",
      "Octavia MK2",
@@ -4199,8 +5508,10 @@
      "Praktik",
      "Rapid",
      "Roomster",
+     "Slavia",
      "Spaceback",
      "Superb Haorui",
+     "Superb IV",
      "Superb MK2",
      "Superb MK3",
      "Superb Supai",
@@ -4208,6 +5519,10 @@
     ],
     "Volkswagen": [
      "Amarok",
+     "Ameo",
+     "Arteon",
+     "Atlas",
+     "Beetle",
      "Bora",
      "Caddy",
      "Caravelle",
@@ -4232,6 +5547,7 @@
      "Leon",
      "LingYu",
      "Magotan",
+     "MQB Platform",
      "Multivan",
      "New Beetle",
      "Nivus",
@@ -4246,16 +5562,23 @@
      "Polo",
      "Polo MK6",
      "Pq",
+     "PQ Platform",
      "Sagitar",
      "Santana",
      "Saveiro",
      "Scala",
      "Scirocco",
      "Sharan",
+     "Sport Knaus",
      "T Cross",
      "T-Roc",
      "T6",
      "Tacqua",
+     "Taigo",
+     "Taigun",
+     "Talagon",
+     "Taos",
+     "Tavendor",
      "Tayron",
      "Teramont",
      "Teramont X",
@@ -4273,19 +5596,21 @@
      "Troc",
      "Up",
      "Variant",
+     "Vento",
      "Viloran",
+     "Virtus",
      "Voyage"
     ]
    },
    "file": "volkswagen.json",
-   "size": 129021,
-   "sha256": "9d9332d134356377e33a401474e58c1567f732e925e0c623c5de29845d4d4b0f"
+   "size": 211605,
+   "sha256": "82c98ef3c3de88265d9a9356db67c9dc1c5337591f1269c311520012f5f3558b"
   },
   {
    "id": "volvo",
    "name": "Volvo",
-   "revision": 3,
-   "engine": ">=2.1",
+   "revision": 4,
+   "engine": ">=2.4",
    "makes": [
     "Volvo"
    ],
@@ -4296,9 +5621,13 @@
     "volvo-lzvolvo2",
     "volvo-odvolvoxc60",
     "volvo-oudivolvo",
-    "volvo-raisevolvo"
+    "volvo-raisevolvo",
+    "volvo-xy-hiworld-3055001",
+    "volvo-xy-hiworld-3055002",
+    "volvo-xy-oudi-od-olo-03",
+    "volvo-xy-oudi-od-olo-06"
    ],
-   "cars": 24,
+   "cars": 29,
    "models": {
     "Volvo": [
      "C30",
@@ -4310,7 +5639,9 @@
      "S60L",
      "S80",
      "S80L",
+     "Trucks",
      "V40",
+     "V50",
      "V60",
      "V70",
      "XC60",
@@ -4318,97 +5649,120 @@
     ]
    },
    "file": "volvo.json",
-   "size": 61057,
-   "sha256": "824f0119555f3a5d74d17ee5ae99f7ddb5101545da1834d623c3368d24412b19"
+   "size": 85605,
+   "sha256": "2e993b2fff476afaf679d6c299fc38abd1b20f3abf96a56f0f601487dd9959b6"
   },
   {
    "id": "weichai",
    "name": "Weichai",
-   "revision": 3,
-   "engine": ">=2.1",
+   "revision": 4,
+   "engine": ">=2.4",
    "makes": [
     "Weichai"
    ],
    "profiles": [
     "weichai-hdweichai",
     "weichai-odweichaig01",
-    "weichai-raiseweichaig01"
+    "weichai-raiseweichaig01",
+    "weichai-xy-oudi-od-wc-02"
    ],
-   "cars": 7,
+   "cars": 14,
    "models": {
     "Weichai": [
      "D50",
+     "Landking EH",
+     "Landking Long",
+     "Landking Long X7",
+     "Landking X7",
+     "Landking Yue",
      "U60V",
      "U70"
     ]
    },
    "file": "weichai.json",
-   "size": 19508,
-   "sha256": "2679b9ac7fd9026427c851b0aa14eb9e21b306d185a6042c0195d04cc284dd8f"
+   "size": 23185,
+   "sha256": "a5b72c257195d627c3eed9c499b545d6137e6027a09f99a73bd5e12e125bf578"
   },
   {
    "id": "weiwang",
    "name": "BAIC Weiwang",
-   "revision": 4,
-   "engine": ">=2.1",
+   "revision": 5,
+   "engine": ">=2.4",
    "makes": [
     "BAIC"
    ],
    "profiles": [
-    "weiwang-hdsaic"
+    "weiwang-hdsaic",
+    "weiwang-xy-binary-5027001",
+    "weiwang-xy-oudi-od-bq-28"
    ],
-   "cars": 9,
+   "cars": 12,
    "models": {
     "BAIC": [
      "Dynasty M7",
      "Huansu Magic Speed",
      "Senova",
      "Senova Shenbao X35",
+     "Senova X55",
      "Weiwang",
      "Weiwang EV300",
+     "Weiwang M40",
+     "Weiwang M60",
      "Weiwang Weiwang M50"
     ]
    },
    "file": "weiwang.json",
-   "size": 9227,
-   "sha256": "1fa497bf9886f10bcfcf41456f389580411c5894179c65f116c9dc19bb003778"
+   "size": 15609,
+   "sha256": "4bc31ee1f0133474809cc605b9dfedcb9ec438c68c02652deee976d08dfd7d15"
   },
   {
    "id": "weltmeister",
    "name": "WM Motor",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.1",
    "makes": [
     "WM"
    ],
    "profiles": [
-    "weltmeister-oudiweltmeister"
+    "weltmeister-oudiweltmeister",
+    "weltmeister-xy-oudi-od-wm-02"
    ],
-   "cars": 1,
+   "cars": 2,
    "models": {
-    "WM": [
-     "Motor Weltmeister E5"
+    "WM Motor": [
+     "EX5",
+     "Weltmeister E5"
     ]
    },
    "file": "weltmeister.json",
-   "size": 5775,
-   "sha256": "dfd68629f74f75eb67641dadb1a9183184b84c3c18385b7ffc0b60b7e02ee442"
+   "size": 10460,
+   "sha256": "1bb09c28b1e98ae74e0d3702ae78426edd9714a39472556ef3579670dc3554b6"
   },
   {
    "id": "wuling",
    "name": "Wuling",
-   "revision": 3,
-   "engine": ">=2.1",
+   "revision": 4,
+   "engine": ">=2.4",
    "makes": [
     "Wuling"
    ],
    "profiles": [
     "wuling-hdwuling",
-    "wuling-oudihongguangminiprotol"
+    "wuling-oudihongguangminiprotol",
+    "wuling-xy-hiworld-3060002",
+    "wuling-xy-oudi-od-wl-01",
+    "wuling-xy-raise-1040002",
+    "wuling-xy-raise-g-rz-sgmw53"
    ],
-   "cars": 9,
+   "cars": 21,
    "models": {
     "Wuling": [
+     "Aishang",
+     "HongGuang MINI",
+     "Hongguang Mini EV",
+     "Hongguang Plus",
+     "Lingshi Golden Truck",
+     "Starlight F150",
      "VICTORY",
      "XINGGUANG150",
      "XINGGUANG70",
@@ -4416,14 +5770,35 @@
     ]
    },
    "file": "wuling.json",
-   "size": 15188,
-   "sha256": "6d24131b9b6a46b9f89294c30b819228f72590073165152165db7e74e5b2f35a"
+   "size": 40815,
+   "sha256": "5b82c75027cf3b10c4a5c437fe4398ec57f8a07312991cc33b3cbc6821e2dfc4"
+  },
+  {
+   "id": "xcmg",
+   "name": "XCMG",
+   "revision": 1,
+   "engine": ">=2.0",
+   "makes": [
+    "XCMG"
+   ],
+   "profiles": [
+    "xcmg-xy-oudi-od-xg-02"
+   ],
+   "cars": 1,
+   "models": {
+    "XCMG": [
+     "Hanjie Electric Light Truck"
+    ]
+   },
+   "file": "xcmg.json",
+   "size": 2817,
+   "sha256": "300904372d45ad930e2fd306af490363c0dce69a9925ba2502ffc51a4b361994"
   },
   {
    "id": "yema",
    "name": "Yema",
-   "revision": 3,
-   "engine": ">=2.1",
+   "revision": 4,
+   "engine": ">=2.4",
    "makes": [
     "Yema"
    ],
@@ -4440,13 +5815,59 @@
     ]
    },
    "file": "yema.json",
-   "size": 14216,
-   "sha256": "b9214adb3e7184eaa4b02812363ceca85d74b7cc8bddde47989431febbf112dc"
+   "size": 15146,
+   "sha256": "d1a117b9e914e74a00846aa8f34f194ce25561538c84960e52516eb6b9fae13b"
+  },
+  {
+   "id": "yudo",
+   "name": "Yudo",
+   "revision": 1,
+   "engine": ">=2.4",
+   "makes": [
+    "Yudo"
+   ],
+   "profiles": [
+    "yudo-xy-oudi-od-yd-01"
+   ],
+   "cars": 1,
+   "models": {
+    "Yudo": [
+     "PI1"
+    ]
+   },
+   "file": "yudo.json",
+   "size": 5586,
+   "sha256": "daa0ffd32e3a402d21b8d826bb5544082b3b98b1a2738fec86966c98b403d6ea"
+  },
+  {
+   "id": "yuejin",
+   "name": "SAIC Yuejin",
+   "revision": 1,
+   "engine": ">=2.1",
+   "makes": [
+    "SAIC"
+   ],
+   "profiles": [
+    "yuejin-odsaicyuejin",
+    "yuejin-xy-oudi-od-sq-21"
+   ],
+   "cars": 4,
+   "models": {
+    "SAIC": [
+     "Yuejin Chaoyue C300",
+     "Yuejin Chaoyue H500",
+     "Yuejin Fuxing S",
+     "Yuejin Fuyun S"
+    ]
+   },
+   "file": "yuejin.json",
+   "size": 9070,
+   "sha256": "0dbd940d484df0d4f1cc2ecb4ef71a259228588d6d292c4c811ed15a222eebdc"
   },
   {
    "id": "yutong",
    "name": "Yutong",
-   "revision": 3,
+   "revision": 4,
    "engine": ">=2.0",
    "makes": [
     "Yutong"
@@ -4463,23 +5884,26 @@
     ]
    },
    "file": "yutong.json",
-   "size": 5548,
-   "sha256": "c24beb34627525f1fc8fb7a3fea88678e69dcdee8a4f7c7dde59e2cfd04b7344"
+   "size": 5988,
+   "sha256": "5238ebe602781beaf1535a610105672efe4242a31cbd1a4071eebbd833f7b46d"
   },
   {
    "id": "zhonghua",
    "name": "Brilliance",
-   "revision": 3,
-   "engine": ">=2.1",
+   "revision": 4,
+   "engine": ">=2.4",
    "makes": [
     "Brilliance"
    ],
    "profiles": [
     "zhonghua-hdzhonghua",
     "zhonghua-odzhonghua",
-    "zhonghua-rezhonghua"
+    "zhonghua-rezhonghua",
+    "zhonghua-xy-oudi-19001001",
+    "zhonghua-xy-oudi-7061006",
+    "zhonghua-xy-oudi-od-zh-02"
    ],
-   "cars": 15,
+   "cars": 19,
    "models": {
     "Brilliance": [
      "H3",
@@ -4487,17 +5911,18 @@
      "HUASONG7",
      "V3",
      "V5",
-     "V6"
+     "V6",
+     "V7"
     ]
    },
    "file": "zhonghua.json",
-   "size": 22050,
-   "sha256": "0de2c416f7ad7241be6c6d829bfab61b5f2358538b936f1bd89d1d80d6f17d6c"
+   "size": 35120,
+   "sha256": "c965084192e5a3f91d3c8ecbd911513c45d8510bc55b78b61344c3a8d1e33200"
   },
   {
    "id": "zotye",
    "name": "Zotye",
-   "revision": 5,
+   "revision": 6,
    "engine": ">=2.1",
    "makes": [
     "Zotye"
@@ -4509,9 +5934,11 @@
     "zotye-odzotyee200",
     "zotye-odzotyet",
     "zotye-odzotyet700",
-    "zotye-rezotyet"
+    "zotye-rezotyet",
+    "zotye-xy-oudi-od-zt-03",
+    "zotye-xy-oudi-od-zt-07"
    ],
-   "cars": 26,
+   "cars": 29,
    "models": {
     "Zotye": [
      "E200",
@@ -4524,26 +5951,50 @@
      "T700",
      "X5",
      "X7",
-     "Z560"
+     "Z500",
+     "Z560",
+     "Z700"
     ]
    },
    "file": "zotye.json",
-   "size": 58364,
-   "sha256": "c3ecac2ed271d979efb67d0076fc6443e47c8b40a5c4d9c09ff1746f28fff280"
+   "size": 71132,
+   "sha256": "773990b9806a427a204195521c38de3983b70403dd7676a193a7472661254b4e"
+  },
+  {
+   "id": "zxauto",
+   "name": "ZX Auto",
+   "revision": 1,
+   "engine": ">=2.4",
+   "makes": [
+    "ZX"
+   ],
+   "profiles": [
+    "zxauto-xy-oudi-od-zx-01"
+   ],
+   "cars": 1,
+   "models": {
+    "ZX Auto": [
+     "Terralord"
+    ]
+   },
+   "file": "zxauto.json",
+   "size": 5450,
+   "sha256": "6875b8b0de9cc04a211e0a54cd59e9dc0d06ddda819e3a7b6a3e5bea9e7db478"
   }
  ],
  "coverage": {
-  "source": "Car Info 1.0.3991 (com.can.activity)",
-  "models": 1785,
-  "box_link": 1785,
-  "own": 1690,
+  "source": "Car Info 1.0.4025 (com.can.activity)",
+  "models": 1959,
+  "box_link": 1957,
+  "own": 1864,
   "same_protocol": 95,
   "guessed": 0,
+  "beyond": 458,
   "tried": [
    "Clio 3"
   ],
-  "profiles": 522,
-  "generated": 511,
-  "cars": 6416
+  "profiles": 800,
+  "generated": 789,
+  "cars": 8902
  }
 }
