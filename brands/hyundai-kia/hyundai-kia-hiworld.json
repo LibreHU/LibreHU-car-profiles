@@ -4,7 +4,7 @@
  "engine": ">=2.0",
  "id": "hyundai-kia-hiworld",
  "name": "Hyundai, Kia (Hiworld HYP001)",
- "description": "Hiworld box, protocol HYP001 (Hyundai / Kia full compatible), from Hiworld's own app (HdKoreaProtocol). Choose your car: its box needs its car type. Not tried on a car yet. Cars marked « (same protocol) » have no decoder in Car Info: their box maker's protocol document is the one this decoder implements.",
+ "description": "Hiworld box, protocol HYP001 (Hyundai / Kia full compatible), from Hiworld's own app (HdKoreaProtocol). Choose your car: its box needs its car type. Not tried on a car yet. Cars marked « (same protocol) » have no decoder in Car Info: their box maker's protocol document is the one this decoder implements. Cars marked « (same box) » are not in Car Info: another maker's car list gives them the box of cars this decoder reads.",
  "box": "hiworld",
  "baud": 38400,
  "link": {
@@ -933,6 +933,114 @@
    }
   },
   {
+   "name": "Hyundai Avante 2023, all trims",
+   "send": {
+    "car type": "41 09"
+   }
+  },
+  {
+   "name": "Hyundai Custo 2021-now, all trims",
+   "send": {
+    "car type": "61 09"
+   }
+  },
+  {
+   "name": "Hyundai Equus 2010 (abroad), all trims",
+   "send": {
+    "car type": "49 09"
+   }
+  },
+  {
+   "name": "Hyundai Kona 2017-2023 (OS), all trims",
+   "send": {
+    "car type": "2F 09"
+   }
+  },
+  {
+   "name": "Hyundai Santafe (ix45) 2018-2023, high trim",
+   "send": {
+    "car type": "37 09"
+   }
+  },
+  {
+   "name": "Hyundai Santafe (ix45) 2018-2023, low trim",
+   "send": {
+    "car type": "31 09"
+   }
+  },
+  {
+   "name": "Hyundai Veloster 2011-2017 (FS), all trims",
+   "send": {
+    "car type": "3F 09"
+   }
+  },
+  {
+   "name": "Hyundai Veracruz 2006-2013 (Veracruz (EN)), all trims",
+   "send": {
+    "car type": "36 09"
+   }
+  },
+  {
+   "name": "Kia Carnival 2005-2014 (Grand Carnival VQ), all trims",
+   "send": {
+    "car type": "15 09"
+   }
+  },
+  {
+   "name": "Kia Carnival 2014-2020 (YP), high trim",
+   "send": {
+    "car type": "40 09"
+   }
+  },
+  {
+   "name": "Kia Carnival 2014-2020 (YP), low trim",
+   "send": {
+    "car type": "5F 09"
+   }
+  },
+  {
+   "name": "Kia K3 2012-2018 (YD), all trims",
+   "send": {
+    "car type": "10 09"
+   }
+  },
+  {
+   "name": "Kia K3 2018-2024 (BD), all trims",
+   "send": {
+    "car type": "11 09"
+   }
+  },
+  {
+   "name": "Kia K3 2025-now, all trims",
+   "send": {
+    "car type": "58 09"
+   }
+  },
+  {
+   "name": "Kia K5 2024-now, all trims",
+   "send": {
+    "car type": "5C 09"
+   }
+  },
+  {
+   "name": "Kia Seltos 2023-now, all trims",
+   "send": {
+    "car type": "5D 09"
+   }
+  },
+  {
+   "name": "Kia Sportage 2020-2024, all trims",
+   "send": {
+    "car type": "62 09"
+   }
+  },
+  {
+   "name": "Kia Sportage 2025-now, all trims",
+   "send": {
+    "car type": "60 09"
+   }
+  },
+  {
    "name": "Hyundai tucson 2015-NOW, medium-low trim (same protocol)"
   },
   {
@@ -988,6 +1096,33 @@
   },
   {
    "name": "SsangYong Rodius 20042018, all trims (same protocol)"
+  },
+  {
+   "name": "Hyundai Azera/Grandeur 2011-2015 (same box)"
+  },
+  {
+   "name": "Hyundai Creta 2020-now (same box)"
+  },
+  {
+   "name": "Hyundai Mistra (new) 2017-2020 (same box)"
+  },
+  {
+   "name": "Hyundai Mistra (old) 2013-2016 (same box)"
+  },
+  {
+   "name": "Hyundai Sonata 7 LF 2016-2019 (same box)"
+  },
+  {
+   "name": "Hyundai Sonata 8 2019-2022 (same box)"
+  },
+  {
+   "name": "Hyundai Sonata YF 2011-2014 (same box)"
+  },
+  {
+   "name": "Kia Cadenza 2011-2016 (same box)"
+  },
+  {
+   "name": "Kia KX3 2015-2023 (same box)"
   }
  ],
  "wheel_keys": {

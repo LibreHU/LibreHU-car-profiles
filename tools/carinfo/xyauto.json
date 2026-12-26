@@ -1,0 +1,5020 @@
+[
+{
+"maker": "baogood",
+"protocol": 15002001,
+"cars": [
+{
+"make": "fiat",
+"model": "Fiorino Qubo",
+"years": "2014"
+},
+{
+"make": "fiat",
+"model": "Stilo",
+"years": "2003-2012"
+},
+{
+"make": "fiat",
+"model": "Strada",
+"years": "2014"
+},
+{
+"make": "citroen",
+"model": "Nemo"
+},
+{
+"make": "peugeot",
+"model": "Bipper"
+},
+{
+"make": "opel",
+"model": "Combo"
+}
+]
+},
+{
+"maker": "binary",
+"protocol": 5013001,
+"cars": [
+{
+"make": "hawtai",
+"model": "Santa Fe"
+}
+]
+},
+{
+"maker": "binary",
+"protocol": 5025001,
+"cars": [
+{
+"make": "nissan",
+"model": "Bluebird Sylphy"
+}
+]
+},
+{
+"maker": "binary",
+"protocol": 5025002,
+"cars": [
+{
+"make": "hyundai",
+"model": "Elantra"
+}
+]
+},
+{
+"maker": "binary",
+"protocol": 5027001,
+"cars": [
+{
+"make": "weiwang",
+"model": "M40"
+}
+]
+},
+{
+"maker": "bsj",
+"protocol": 1001001,
+"box": "OD-AD-02",
+"cars": [
+{
+"make": "audi",
+"model": "A1",
+"trim": "high trim, factory unit kept"
+}
+]
+},
+{
+"maker": "bsj",
+"protocol": 4030021,
+"cars": [
+{
+"make": "lexus",
+"model": "GX 460",
+"years": "2010-2015"
+}
+]
+},
+{
+"maker": "bsj",
+"protocol": 9004004,
+"cars": [
+{
+"make": "chrysler",
+"model": "300C",
+"years": "2011-2017"
+}
+]
+},
+{
+"maker": "bsj",
+"protocol": 9010001,
+"cars": [
+{
+"make": "audi",
+"model": "A1"
+}
+]
+},
+{
+"maker": "bsj",
+"protocol": 9011007,
+"cars": [
+{
+"make": "lexus",
+"model": "NX 200",
+"years": "2014-2016"
+}
+]
+},
+{
+"maker": "bsj",
+"protocol": 9011010,
+"cars": [
+{
+"make": "lexus",
+"model": "GX 460",
+"years": "2010-2019"
+}
+]
+},
+{
+"maker": "bsj",
+"protocol": 9012001,
+"cars": [
+{
+"make": "porsche",
+"model": "(any model)"
+}
+]
+},
+{
+"maker": "bsj",
+"protocol": 9013004,
+"cars": [
+{
+"make": "landrover",
+"model": "Range Rover Executive"
+}
+]
+},
+{
+"maker": "dogen",
+"protocol": 3007001,
+"box": "GMF1",
+"cars": [
+{
+"make": "buick",
+"model": "Park Avenue",
+"years": "2007-2012"
+}
+]
+},
+{
+"maker": "dogen",
+"protocol": 6001001,
+"cars": [
+{
+"make": "wey",
+"model": "VV5",
+"trim": "factory 360° view"
+},
+{
+"make": "wey",
+"model": "VV6",
+"trim": "factory 360° view"
+},
+{
+"make": "wey",
+"model": "VV7",
+"trim": "factory 360° view"
+}
+]
+},
+{
+"maker": "dogen",
+"protocol": 6001007,
+"cars": [
+{
+"make": "wey",
+"model": "VV5",
+"trim": "added 360° view"
+},
+{
+"make": "wey",
+"model": "VV6",
+"trim": "added 360° view"
+},
+{
+"make": "wey",
+"model": "VV7",
+"trim": "added 360° view"
+}
+]
+},
+{
+"maker": "dogen",
+"protocol": 6006002,
+"cars": [
+{
+"make": "benz",
+"model": "V-Class"
+}
+]
+},
+{
+"maker": "dogen",
+"protocol": 6019001,
+"cars": [
+{
+"make": "jinbei",
+"model": "Grace"
+}
+]
+},
+{
+"maker": "dogen",
+"protocol": 6020005,
+"cars": [
+{
+"make": "cadillac",
+"model": "XT4",
+"years": "2018-2024"
+}
+]
+},
+{
+"maker": "dogen",
+"protocol": 6020006,
+"cars": [
+{
+"make": "cadillac",
+"model": "CT5",
+"years": "2020-2023"
+}
+]
+},
+{
+"maker": "dogen",
+"protocol": 6026006,
+"cars": [
+{
+"make": "buick",
+"model": "Park Avenue"
+}
+]
+},
+{
+"maker": "dogen",
+"protocol": 6029001,
+"cars": [
+{
+"make": "sitech",
+"model": "DEV1"
+}
+]
+},
+{
+"maker": "dogen",
+"protocol": 7016013,
+"box": "OD-GW-13",
+"cars": [
+{
+"make": "wey",
+"model": "VV5",
+"years": "2018"
+},
+{
+"make": "wey",
+"model": "VV6",
+"years": "2018"
+},
+{
+"make": "wey",
+"model": "VV7",
+"years": "2018"
+}
+]
+},
+{
+"maker": "dogen",
+"protocol": 7016013,
+"box": "OD-GW-15",
+"cars": [
+{
+"make": "wey",
+"model": "VV6",
+"years": "2021"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3001003,
+"box": "VWF1",
+"cars": [
+{
+"make": "volkswagen",
+"model": "PQ platform",
+"years": "2005-now"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3001003,
+"box": "VWFA",
+"cars": [
+{
+"make": "volkswagen",
+"model": "Vento",
+"years": "2010-2022"
+},
+{
+"make": "skoda",
+"model": "Citigo",
+"years": "2011-2020"
+},
+{
+"make": "skoda",
+"model": "Laura",
+"years": "2010-2014"
+},
+{
+"make": "seat",
+"model": "Mii",
+"years": "2011-2021"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3001004,
+"box": "VWA8",
+"cars": [
+{
+"make": "volkswagen",
+"model": "MQB platform",
+"years": "2013-now"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3001004,
+"box": "VWFA",
+"cars": [
+{
+"make": "volkswagen",
+"model": "Virtus",
+"years": "2018-now",
+"trim": "MQB"
+},
+{
+"make": "volkswagen",
+"model": "Arteon",
+"years": "2017-now"
+},
+{
+"make": "volkswagen",
+"model": "Ameo",
+"years": "2016-2020",
+"trim": "MQB"
+},
+{
+"make": "volkswagen",
+"model": "Taigun",
+"years": "2021-now",
+"trim": "MQB"
+},
+{
+"make": "volkswagen",
+"model": "Taigo",
+"years": "2021-now"
+},
+{
+"make": "volkswagen",
+"model": "Taos",
+"years": "2020-now",
+"trim": "MQB"
+},
+{
+"make": "volkswagen",
+"model": "Atlas",
+"years": "2017-2025",
+"trim": "MQB"
+},
+{
+"make": "skoda",
+"model": "Superb IV",
+"years": "2019-now"
+},
+{
+"make": "skoda",
+"model": "Slavia",
+"years": "2022-now"
+},
+{
+"make": "skoda",
+"model": "Ateca",
+"years": "2020-now"
+},
+{
+"make": "seat",
+"model": "Arona",
+"years": "2017-now"
+},
+{
+"make": "seat",
+"model": "Ateca",
+"years": "2016-now"
+},
+{
+"make": "seat",
+"model": "Tarraco",
+"years": "2018-2024"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3001004,
+"box": "VWFD",
+"cars": [
+{
+"make": "volkswagen",
+"model": "Talagon",
+"years": "2021-2025",
+"trim": "MQB"
+},
+{
+"make": "volkswagen",
+"model": "Talagon",
+"years": "2026-now",
+"trim": "MQB"
+},
+{
+"make": "volkswagen",
+"model": "Tavendor",
+"years": "2022-now",
+"trim": "MQB"
+},
+{
+"make": "skoda",
+"model": "Kushaq",
+"years": "2021-now"
+},
+{
+"make": "skoda",
+"model": "Kylaq",
+"years": "2024-now"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3002076,
+"box": "LS08",
+"cars": [
+{
+"make": "lexus",
+"model": "LS 430",
+"years": "2004",
+"trim": "high trim"
+},
+{
+"make": "lexus",
+"model": "LS 430",
+"years": "2004-2006",
+"trim": "high trim"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3004044,
+"box": "HDF1",
+"cars": [
+{
+"make": "honda",
+"model": "Everus EV-1",
+"years": "2019-now"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3005010,
+"box": "FD06",
+"cars": [
+{
+"make": "ford",
+"model": "Figo",
+"years": "2010-2015"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3005010,
+"box": "FD11",
+"cars": [
+{
+"make": "ford",
+"model": "F-Series",
+"years": "2015-2020"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3005010,
+"box": "FD25",
+"cars": [
+{
+"make": "ford",
+"model": "F-Series",
+"years": "2015-2020"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3005010,
+"box": "FDF2/FDF3",
+"cars": [
+{
+"make": "ford",
+"model": "Figo",
+"years": "2016-2021"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3006065,
+"box": "HYF2/HYF3",
+"cars": [
+{
+"make": "hyundai",
+"model": "Genesis BH 300",
+"years": "2008-2013"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3006070,
+"cars": [
+{
+"make": "genesis",
+"model": "GV70",
+"years": "2020-now"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3009001,
+"box": "JPF2",
+"cars": [
+{
+"make": "ram",
+"model": "1500",
+"years": "2006-2012"
+},
+{
+"make": "ram",
+"model": "2500",
+"years": "2003-2009"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3009013,
+"box": "JPF3",
+"cars": [
+{
+"make": "jeep",
+"model": "Meridian",
+"years": "2021-now",
+"trim": "high trim"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3014018,
+"box": "DFF1",
+"cars": [
+{
+"make": "nissan",
+"model": "Rich 6",
+"years": "2019-2021"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3014019,
+"box": "DF20",
+"cars": [
+{
+"make": "dffx",
+"model": "Leiting",
+"years": "2023-2025"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3014020,
+"box": "DF17",
+"cars": [
+{
+"make": "dffg",
+"model": "ix5",
+"years": "2019-2022"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3014021,
+"box": "DFF1",
+"cars": [
+{
+"make": "nissan",
+"model": "Rich 7",
+"years": "2022-now"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3014022,
+"box": "DFF1",
+"cars": [
+{
+"make": "nissan",
+"model": "Rich 7",
+"years": "2022-now",
+"trim": "electric"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3014023,
+"box": "DFF1",
+"cars": [
+{
+"make": "nissan",
+"model": "Rich 6",
+"years": "2019-2021",
+"trim": "electric"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3014024,
+"box": "DFF1",
+"cars": [
+{
+"make": "nissan",
+"model": "Rich 6",
+"years": "2019-2021",
+"trim": "cruise control"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3014030,
+"cars": [
+{
+"make": "nissan",
+"model": "Rich 6 EV"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3014031,
+"cars": [
+{
+"make": "dongfeng",
+"model": "P15 MC EV",
+"years": "2026"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3015016,
+"box": "CN10",
+"cars": [
+{
+"make": "changan",
+"model": "Lalaman",
+"years": "2025-now"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3019009,
+"box": "LNF1/LNF6",
+"cars": [
+{
+"make": "dacia",
+"model": "Sandero I",
+"years": "2008-2012"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3019020,
+"box": "JB01",
+"cars": [
+{
+"make": "jinbei",
+"model": "Guanjing"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3020003,
+"cars": [
+{
+"make": "haima",
+"model": "Aishang"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3023013,
+"box": "GAF1",
+"cars": [
+{
+"make": "aion",
+"model": "(any model)",
+"years": "2019"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3023015,
+"box": "GAF1",
+"cars": [
+{
+"make": "aion",
+"model": "(any model)",
+"years": "2022"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3024006,
+"cars": [
+{
+"make": "geely",
+"model": "E6 electric"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3024010,
+"cars": [
+{
+"make": "geely",
+"model": "(any model)"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3028002,
+"box": "BM03/BM06",
+"cars": [
+{
+"make": "bmw",
+"model": "X1 E84"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3028003,
+"cars": [
+{
+"make": "bmw",
+"model": "3 Series F35"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3028004,
+"cars": [
+{
+"make": "bmw",
+"model": "1 Series F20"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3030002,
+"box": "TA01",
+"cars": [
+{
+"make": "tata",
+"model": "Altroz",
+"years": "2019-2024"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3032007,
+"box": "FT09",
+"cars": [
+{
+"make": "fiat",
+"model": "(any model, Brazil)",
+"years": "2003-now"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3032008,
+"box": "FT05/FTF1",
+"cars": [
+{
+"make": "fiat",
+"model": "Fiorino III",
+"years": "2007-now"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3041003,
+"box": "IF02",
+"cars": [
+{
+"make": "infiniti",
+"model": "Q70L",
+"years": "2015-now",
+"trim": "medium trim"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3041005,
+"cars": [
+{
+"make": "infiniti",
+"model": "FX35",
+"years": "2011"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3041005,
+"box": "IF02",
+"cars": [
+{
+"make": "infiniti",
+"model": "FX35",
+"years": "2013-2017"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3041011,
+"box": "IF02",
+"cars": [
+{
+"make": "infiniti",
+"model": "G",
+"years": "2011-2012"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3044005,
+"box": "SZ01",
+"cars": [
+{
+"make": "suzuki",
+"model": "SX4 S-Cross",
+"years": "2021-now"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3045005,
+"cars": [
+{
+"make": "subaru",
+"model": "Levorg",
+"years": "2014-2020"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3046012,
+"box": "FTF1",
+"cars": [
+{
+"make": "ram",
+"model": "700",
+"years": "2014-2020"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3046013,
+"box": "FTF1",
+"cars": [
+{
+"make": "ram",
+"model": "700",
+"years": "2021-now"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3046014,
+"box": "JPF1",
+"cars": [
+{
+"make": "ram",
+"model": "1500",
+"years": "2013-2018"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3046015,
+"box": "JPF1",
+"cars": [
+{
+"make": "ram",
+"model": "1500 Classic",
+"years": "2019-2024"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3046016,
+"box": "JPF1",
+"cars": [
+{
+"make": "ram",
+"model": "2500",
+"years": "2010-2018"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3046017,
+"box": "JPF1",
+"cars": [
+{
+"make": "ram",
+"model": "2500",
+"years": "2019-now"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3047001,
+"box": "UA02",
+"cars": [
+{
+"make": "uaz",
+"model": "Kazak",
+"years": "2016-now"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3055001,
+"cars": [
+{
+"make": "volvo",
+"model": "XC90",
+"years": "2004-2013"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3055002,
+"cars": [
+{
+"make": "volvo",
+"model": "XC60",
+"years": "2008-2013"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3055003,
+"cars": [
+{
+"make": "volvo",
+"model": "XC60",
+"years": "2014-2017"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3057019,
+"box": "LS03",
+"cars": [
+{
+"make": "lexus",
+"model": "RX 350",
+"years": "2008"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3060002,
+"cars": [
+{
+"make": "wuling",
+"model": "Starlight F150",
+"years": "2024"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3062001,
+"cars": [
+{
+"make": "gaz",
+"model": "GAZelle NN",
+"years": "2021-2023"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3062001,
+"box": "UA03",
+"cars": [
+{
+"make": "gaz",
+"model": "GAZelle NN",
+"years": "2021-2023"
+},
+{
+"make": "gaz",
+"model": "GAZelle NN",
+"years": "2025-now"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3065001,
+"box": "SW01",
+"cars": [
+{
+"make": "skyworth",
+"model": "ET5",
+"years": "2022-now",
+"trim": "high trim"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 3066001,
+"box": "VF01",
+"cars": [
+{
+"make": "vinfast",
+"model": "VF 5",
+"years": "2024-now"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 4012004,
+"cars": [
+{
+"make": "infiniti",
+"model": "Q70L",
+"years": "2013-2019"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 4030001,
+"cars": [
+{
+"make": "lexus",
+"model": "LS 430",
+"years": "2002-2006",
+"trim": "factory unit kept"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 4030003,
+"cars": [
+{
+"make": "lexus",
+"model": "LS 430",
+"trim": "low trim"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 4030004,
+"cars": [
+{
+"make": "lexus",
+"model": "LS 430",
+"trim": "high trim"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 4032002,
+"cars": [
+{
+"make": "infiniti",
+"model": "FX35"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 7022005,
+"box": "OD-DF-26",
+"cars": [
+{
+"make": "dffg",
+"model": "ix5",
+"years": "2021-2022"
+}
+]
+},
+{
+"maker": "hiworld",
+"protocol": 9011003,
+"cars": [
+{
+"make": "lexus",
+"model": "LS 430",
+"years": "2004-2006"
+}
+]
+},
+{
+"maker": "keyichuang",
+"protocol": 19002007,
+"cars": [
+{
+"make": "lexus",
+"model": "LX 570",
+"years": "2007-2011",
+"trim": "MO"
+}
+]
+},
+{
+"maker": "keyichuang",
+"protocol": 19002008,
+"cars": [
+{
+"make": "lexus",
+"model": "LX 570",
+"years": "2007-2011",
+"trim": "TX"
+}
+]
+},
+{
+"maker": "keyichuang",
+"protocol": 19002009,
+"cars": [
+{
+"make": "lexus",
+"model": "LX 570",
+"years": "2012-2015",
+"trim": "MO"
+}
+]
+},
+{
+"maker": "keyichuang",
+"protocol": 19002010,
+"cars": [
+{
+"make": "lexus",
+"model": "LX 570",
+"years": "2012-2015",
+"trim": "TX"
+}
+]
+},
+{
+"maker": "keyichuang",
+"protocol": 19002011,
+"cars": [
+{
+"make": "lexus",
+"model": "GX",
+"years": "2010-2013",
+"trim": "MO"
+}
+]
+},
+{
+"maker": "keyichuang",
+"protocol": 19002012,
+"cars": [
+{
+"make": "lexus",
+"model": "GX",
+"years": "2010-2013",
+"trim": "TX"
+}
+]
+},
+{
+"maker": "keyichuang",
+"protocol": 19002013,
+"cars": [
+{
+"make": "lexus",
+"model": "GX",
+"years": "2016-2019",
+"trim": "MO"
+}
+]
+},
+{
+"maker": "keyichuang",
+"protocol": 19002014,
+"cars": [
+{
+"make": "lexus",
+"model": "GX",
+"years": "2016-2019",
+"trim": "TX"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 1046005,
+"box": "G-RZ-LR52",
+"cars": [
+{
+"make": "landrover",
+"model": "Range Rover",
+"years": "2005-2012"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 2001001,
+"cars": [
+{
+"make": "ikco",
+"model": "Samand Soren"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4003006,
+"cars": [
+{
+"make": "audi",
+"model": "(any model)",
+"trim": "factory unit kept"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4004001,
+"cars": [
+{
+"make": "bmw",
+"model": "120i"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4004001,
+"box": "BMW-2",
+"cars": [
+{
+"make": "bmw",
+"model": "120"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4004002,
+"cars": [
+{
+"make": "bmw",
+"model": "130i"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4004005,
+"cars": [
+{
+"make": "bmw",
+"model": "325i"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4004013,
+"cars": [
+{
+"make": "bmw",
+"model": "(any model)",
+"trim": "factory unit kept"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4005002,
+"box": "PorsChe-1",
+"cars": [
+{
+"make": "porsche",
+"model": "Cayman",
+"years": "2006-2010"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4006002,
+"cars": [
+{
+"make": "benz",
+"model": "R 350",
+"years": "2015-now"
+},
+{
+"make": "benz",
+"model": "R 350"
+},
+{
+"make": "benz",
+"model": "CLK",
+"years": "2004-2005"
+},
+{
+"make": "benz",
+"model": "CLK",
+"years": "2005-2006"
+},
+{
+"make": "benz",
+"model": "CLK",
+"years": "1998-2004"
+},
+{
+"make": "benz",
+"model": "G-Class",
+"years": "2001-2008"
+},
+{
+"make": "benz",
+"model": "G-Class",
+"years": "1998-2004"
+},
+{
+"make": "benz",
+"model": "ML",
+"years": "2005-2013"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4006005,
+"cars": [
+{
+"make": "benz",
+"model": "(any model)",
+"trim": "factory unit kept"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4006007,
+"box": "C200 fully disassembled",
+"cars": [
+{
+"make": "benz",
+"model": "NTG 4.0 system",
+"trim": "factory unit removed"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4006008,
+"box": "C200 fully disassembled",
+"cars": [
+{
+"make": "benz",
+"model": "NTG 4.0 system",
+"trim": "factory unit removed"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4006009,
+"box": "C200 fully disassembled",
+"cars": [
+{
+"make": "benz",
+"model": "NTG 4.0 system",
+"trim": "factory unit removed"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4012004,
+"cars": [
+{
+"make": "infiniti",
+"model": "M25L",
+"years": "2011-2013"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4017001,
+"cars": [
+{
+"make": "landrover",
+"model": "Range Rover",
+"years": "2005-2012"
+},
+{
+"make": "landrover",
+"model": "Discovery 4",
+"years": "2010-2016"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4017002,
+"cars": [
+{
+"make": "jaguar",
+"model": "XK",
+"years": "2006-2013"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4017003,
+"cars": [
+{
+"make": "jaguar",
+"model": "F-Type"
+},
+{
+"make": "jaguar",
+"model": "F-Type",
+"years": "2013-2014"
+},
+{
+"make": "jaguar",
+"model": "S-Type"
+},
+{
+"make": "jaguar",
+"model": "S-Type",
+"years": "2004-2007"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4017004,
+"cars": [
+{
+"make": "landrover",
+"model": "Range Rover Executive",
+"years": "2014-2016"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4017005,
+"cars": [
+{
+"make": "jaguar",
+"model": "XJL"
+},
+{
+"make": "jaguar",
+"model": "XJL",
+"years": "2010-2018"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4017006,
+"cars": [
+{
+"make": "jaguar",
+"model": "XFL",
+"years": "2017"
+},
+{
+"make": "jaguar",
+"model": "F-Pace",
+"years": "2017"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4017008,
+"cars": [
+{
+"make": "jaguar",
+"model": "XF",
+"years": "2008-2015"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4017009,
+"cars": [
+{
+"make": "landrover",
+"model": "Range Rover",
+"trim": "factory unit kept"
+},
+{
+"make": "jaguar",
+"model": "Bosch system",
+"trim": "factory unit kept"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4018015,
+"cars": [
+{
+"make": "toyota",
+"model": "Mark II",
+"years": "2001-2007",
+"trim": "high trim, factory unit removed"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4018016,
+"cars": [
+{
+"make": "toyota",
+"model": "Mark II",
+"years": "2001-2007",
+"trim": "low trim, factory unit removed"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4018017,
+"cars": [
+{
+"make": "toyota",
+"model": "Mark II",
+"years": "2001-2007",
+"trim": "vertical screen, high trim, factory unit removed"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4018018,
+"cars": [
+{
+"make": "toyota",
+"model": "Mark II",
+"years": "2001-2007",
+"trim": "vertical screen, low trim, factory unit removed"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4018019,
+"cars": [
+{
+"make": "toyota",
+"model": "(any model)"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4019002,
+"cars": [
+{
+"make": "mazda",
+"model": "(any model)"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4020005,
+"cars": [
+{
+"make": "maserati",
+"model": "Levante",
+"years": "2016"
+},
+{
+"make": "maserati",
+"model": "Levante",
+"years": "2017"
+},
+{
+"make": "maserati",
+"model": "Levante",
+"years": "2019"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4020006,
+"cars": [
+{
+"make": "maserati",
+"model": "Levante",
+"years": "2018"
+},
+{
+"make": "maserati",
+"model": "Levante",
+"years": "2016-2019"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4021001,
+"cars": [
+{
+"make": "bentley",
+"model": "Continental",
+"years": "2004-2017"
+},
+{
+"make": "bentley",
+"model": "Flying Spur",
+"years": "2005-2017"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4030001,
+"cars": [
+{
+"make": "lexus",
+"model": "IS 240",
+"years": "2006-2012",
+"trim": "factory unit kept"
+},
+{
+"make": "lexus",
+"model": "SC 430",
+"trim": "factory unit kept"
+},
+{
+"make": "lexus",
+"model": "GS 330",
+"years": "2005-2011"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4030009,
+"cars": [
+{
+"make": "lexus",
+"model": "GX 470",
+"years": "2004",
+"trim": "low trim, factory unit removed"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4030010,
+"cars": [
+{
+"make": "lexus",
+"model": "GX 470",
+"years": "2004",
+"trim": "high trim, factory unit removed"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4030011,
+"cars": [
+{
+"make": "lexus",
+"model": "GX 470",
+"years": "2004",
+"trim": "vertical screen, low trim, factory unit removed"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4030012,
+"cars": [
+{
+"make": "lexus",
+"model": "GX 470",
+"years": "2004",
+"trim": "vertical screen, high trim, factory unit removed"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4032001,
+"cars": [
+{
+"make": "infiniti",
+"model": "M35",
+"years": "2005-2010"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 4033006,
+"cars": [
+{
+"make": "benz",
+"model": "Vito",
+"years": "2024"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 5003001,
+"cars": [
+{
+"make": "mazda",
+"model": "(any model)"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 7042003,
+"cars": [
+{
+"make": "landrover",
+"model": "Range Rover"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 7042003,
+"box": "OD-LH-02",
+"cars": [
+{
+"make": "landrover",
+"model": "Range Rover",
+"years": "2005-2009"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 7042004,
+"cars": [
+{
+"make": "jaguar",
+"model": "XF"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 7042006,
+"cars": [
+{
+"make": "jaguar",
+"model": "F-Pace"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 9013001,
+"cars": [
+{
+"make": "landrover",
+"model": "Range Rover",
+"years": "2005-2012"
+},
+{
+"make": "landrover",
+"model": "Discovery 4",
+"years": "2010-2016"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 9013002,
+"cars": [
+{
+"make": "jaguar",
+"model": "XK",
+"years": "2006-2013"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 9013003,
+"cars": [
+{
+"make": "jaguar",
+"model": "F-Type"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 9013005,
+"cars": [
+{
+"make": "jaguar",
+"model": "XJL"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 9013006,
+"cars": [
+{
+"make": "jaguar",
+"model": "XFL",
+"years": "2017"
+},
+{
+"make": "jaguar",
+"model": "F-Pace"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 9013008,
+"cars": [
+{
+"make": "jaguar",
+"model": "XF",
+"years": "2008-2015"
+}
+]
+},
+{
+"maker": "luzheng",
+"protocol": 19002002,
+"cars": [
+{
+"make": "toyota",
+"model": "(any model)"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 1001001,
+"box": "OD-LM-01",
+"cars": [
+{
+"make": "suzuki",
+"model": "SX4"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 1001001,
+"box": "OD-LM-03",
+"cars": [
+{
+"make": "suzuki",
+"model": "Solio",
+"years": "2022"
+},
+{
+"make": "suzuki",
+"model": "S-Presso",
+"years": "2023"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 1004009,
+"box": "OD-BT-14",
+"cars": [
+{
+"make": "honda",
+"model": "StepWGN RP3",
+"years": "2022"
+},
+{
+"make": "honda",
+"model": "StepWGN RP5",
+"years": "2022"
+},
+{
+"make": "honda",
+"model": "StepWGN RP8",
+"years": "2022"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 1008025,
+"box": "OD-DF-14",
+"cars": [
+{
+"make": "dongfeng",
+"model": "Fukang ES600"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 1008025,
+"box": "OD-DF-27",
+"cars": [
+{
+"make": "dongfeng",
+"model": "Fukang ES600",
+"trim": "vertical screen"
+},
+{
+"make": "peugeot",
+"model": "408",
+"trim": "vertical screen"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 1013025,
+"box": "OD-SQ-17",
+"cars": [
+{
+"make": "roewe",
+"model": "eRX5"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 1016002,
+"box": "OD-FD-01",
+"cars": [
+{
+"make": "foday",
+"model": "Lion F22"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 1026001,
+"box": "OD-WL-01",
+"cars": [
+{
+"make": "wuling",
+"model": "Hongguang Plus",
+"trim": "vertical screen"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 6029001,
+"box": "OD-YQ-04",
+"cars": [
+{
+"make": "sitech",
+"model": "DEV1",
+"years": "2018",
+"trim": "high trim"
+},
+{
+"make": "sitech",
+"model": "DEV1",
+"years": "2018",
+"trim": "low trim"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7001002,
+"box": "OD-WM-02",
+"cars": [
+{
+"make": "weltmeister",
+"model": "EX5",
+"trim": "vertical screen"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7002002,
+"box": "OD-CW-01",
+"cars": [
+{
+"make": "skyworth",
+"model": "EV6"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7004002,
+"box": "OD-BJ-02",
+"cars": [
+{
+"make": "baojun",
+"model": "RC-6"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7005007,
+"box": "OD-BM-04",
+"cars": [
+{
+"make": "bmw",
+"model": "5 Series E60"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7006004,
+"box": "OD-PSJ-04",
+"cars": [
+{
+"make": "porsche",
+"model": "718"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7007002,
+"box": "OD-BQ-23",
+"cars": [
+{
+"make": "baic",
+"model": "Ruixiang X5",
+"years": "2021-2022"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7007008,
+"box": "OD-BQ-02",
+"cars": [
+{
+"make": "baic",
+"model": "EC3"
+},
+{
+"make": "baic",
+"model": "EC220"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7007010,
+"box": "OD-BQ-18",
+"cars": [
+{
+"make": "bjev",
+"model": "EX5"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7007020,
+"box": "OD-BQ-05",
+"cars": [
+{
+"make": "senova",
+"model": "X65"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7007023,
+"box": "OD-BQ-15",
+"cars": [
+{
+"make": "phantom",
+"model": "H3F"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7007026,
+"box": "OD-BQ-28",
+"cars": [
+{
+"make": "weiwang",
+"model": "M60"
+},
+{
+"make": "changhe",
+"model": "M70"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7007028,
+"box": "OD-BQ-24",
+"cars": [
+{
+"make": "baic",
+"model": "BJ30"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7007037,
+"box": "OD-BQ-29",
+"cars": [
+{
+"make": "baic",
+"model": "Ruisheng Wangpai M7",
+"years": "2023-2025",
+"trim": "low trim"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7007037,
+"box": "OD-BQ-30",
+"cars": [
+{
+"make": "baic",
+"model": "Ruisheng Wangpai M7",
+"years": "2023-2025",
+"trim": "high trim"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7007038,
+"box": "OD-BQ-32",
+"cars": [
+{
+"make": "baic",
+"model": "Leichi Xin V80",
+"years": "2026"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7007039,
+"box": "OD-BQ-31",
+"cars": [
+{
+"make": "baic",
+"model": "Beijing Mofang"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7008001,
+"box": "OD-SCANIA-01",
+"cars": [
+{
+"make": "scania",
+"model": "trucks",
+"trim": "truck"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7008003,
+"box": "OD-BZ-09",
+"cars": [
+{
+"make": "benz",
+"model": "V 260"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7008006,
+"cars": [
+{
+"make": "benz",
+"model": "GL (LVDS)",
+"years": "2013-2015"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7008006,
+"box": "OD-BZ-001",
+"cars": [
+{
+"make": "benz",
+"model": "GL (LVDS)",
+"years": "2012-2016",
+"trim": "factory unit kept"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7008006,
+"box": "OD-BZ-05",
+"cars": [
+{
+"make": "benz",
+"model": "Actros"
+},
+{
+"make": "benz",
+"model": "Axor"
+},
+{
+"make": "benz",
+"model": "Unimog"
+},
+{
+"make": "benz",
+"model": "Zetros"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7008011,
+"box": "OD-BZ-04",
+"cars": [
+{
+"make": "benz",
+"model": "G 63",
+"years": "2013-2016"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7008012,
+"box": "OD-BZ-05",
+"cars": [
+{
+"make": "benz",
+"model": "trucks"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7008014,
+"cars": [
+{
+"make": "benz",
+"model": "GL (LVDS)",
+"years": "2013-2015"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7012001,
+"box": "OD-PCO-01",
+"cars": [
+{
+"make": "pocco",
+"model": "Duoduo"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7012001,
+"box": "OD-PYT-04",
+"cars": [
+{
+"make": "byd",
+"model": "e5"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7012001,
+"box": "OD-PYT-06",
+"cars": [
+{
+"make": "byd",
+"model": "Sirui"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7012001,
+"box": "OD-PYT-07",
+"cars": [
+{
+"make": "byd",
+"model": "S1",
+"years": "2019-2025",
+"trim": "low trim"
+},
+{
+"make": "byd",
+"model": "e7",
+"years": "2019-2025",
+"trim": "low trim"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7012001,
+"box": "OD-PYT-09",
+"cars": [
+{
+"make": "byd",
+"model": "Song DM"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7012001,
+"box": "OD-PYT-11",
+"cars": [
+{
+"make": "byd",
+"model": "Denza"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7012001,
+"box": "OD-PYT-13",
+"cars": [
+{
+"make": "byd",
+"model": "T50",
+"trim": "truck"
+},
+{
+"make": "byd",
+"model": "T5 24V",
+"years": "2024-2026",
+"trim": "truck"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7012001,
+"box": "OD-PYT-14",
+"cars": [
+{
+"make": "byd",
+"model": "T4 light truck",
+"years": "2026",
+"trim": "truck"
+},
+{
+"make": "byd",
+"model": "Qin 80"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7012001,
+"box": "OD-RC-20",
+"cars": [
+{
+"make": "nissan",
+"model": "Rich 6 Pro",
+"years": "2026"
+},
+{
+"make": "nissan",
+"model": "Jin Rich",
+"years": "2026"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7015003,
+"box": "OD-CQ-09",
+"cars": [
+{
+"make": "trumpchi",
+"model": "GA8"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7015007,
+"box": "OD-CQ-07",
+"cars": [
+{
+"make": "aion",
+"model": "S Pio"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7015007,
+"box": "OD-CQ-08",
+"cars": [
+{
+"make": "aion",
+"model": "S"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7015007,
+"box": "OD-CQ-10",
+"cars": [
+{
+"make": "aion",
+"model": "Y"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7016006,
+"box": "OD-GW-09",
+"cars": [
+{
+"make": "ora",
+"model": "(any model)"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7016006,
+"box": "OD-GW-14",
+"cars": [
+{
+"make": "ora",
+"model": "R1 (Black Cat)",
+"years": "2019-2022"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7016006,
+"box": "OD-GW-17",
+"cars": [
+{
+"make": "haval",
+"model": "H5",
+"years": "2023-2025"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7016009,
+"box": "OD-GW-18",
+"cars": [
+{
+"make": "ora",
+"model": "iQ",
+"years": "2019-2021"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7016011,
+"box": "OD-GW-11",
+"cars": [
+{
+"make": "greatwall",
+"model": "C50",
+"years": "2015"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7017008,
+"box": "OD-CA-08",
+"cars": [
+{
+"make": "changan",
+"model": "Cosmos EV",
+"years": "2019"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7017020,
+"cars": [
+{
+"make": "changan",
+"model": "Raeton CC",
+"years": "2019-2022",
+"trim": "high 360 view"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7017021,
+"cars": [
+{
+"make": "changan",
+"model": "Raeton CC",
+"years": "2019-2022",
+"trim": "mid right view"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7017022,
+"cars": [
+{
+"make": "changan",
+"model": "Raeton CC",
+"years": "2019-2022",
+"trim": "low navi key"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7018010,
+"box": "OD-HY-10",
+"cars": [
+{
+"make": "kia",
+"model": "Rio"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7018015,
+"box": "OD-HY-15",
+"cars": [
+{
+"make": "kia",
+"model": "Cerato",
+"years": "2020",
+"trim": "overseas"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7019002,
+"box": "OD-LB-03",
+"cars": [
+{
+"make": "leopaard",
+"model": "CS10"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7020013,
+"box": "OD-SQ-15",
+"cars": [
+{
+"make": "mg",
+"model": "5",
+"years": "2021-2026"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7021007,
+"box": "OUDI-DZ-01",
+"cars": [
+{
+"make": "volkswagen",
+"model": "Beetle",
+"years": "2011"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7021011,
+"box": "OUDI-DZ-01",
+"cars": [
+{
+"make": "volkswagen",
+"model": "Gran Santana"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7022004,
+"box": "OD-SLS-01",
+"cars": [
+{
+"make": "seres",
+"model": "3 (Landian E3)",
+"years": "2023"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7022005,
+"box": "OD-DF-18",
+"cars": [
+{
+"make": "dongfeng",
+"model": "Sokon EC36 II",
+"years": "2023"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7022013,
+"box": "OD-DF-09",
+"cars": [
+{
+"make": "dffs",
+"model": "Yixuan GS"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7022014,
+"box": "OD-DF-10",
+"cars": [
+{
+"make": "dffs",
+"model": "E70"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7022021,
+"box": "OD-DF-19",
+"cars": [
+{
+"make": "racing",
+"model": "EC75",
+"years": "2023"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7022022,
+"box": "OD-DF-19",
+"cars": [
+{
+"make": "racing",
+"model": "EC75",
+"years": "2025"
+},
+{
+"make": "racing",
+"model": "C3",
+"years": "2025"
+},
+{
+"make": "racing",
+"model": "C5",
+"years": "2025"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7022022,
+"box": "OD-DF-23",
+"cars": [
+{
+"make": "racing",
+"model": "EC75",
+"years": "2023",
+"trim": "high trim"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7022022,
+"box": "OD-DF-32",
+"cars": [
+{
+"make": "racing",
+"model": "R5",
+"years": "2025-2026",
+"trim": "truck"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7022023,
+"box": "OD-DF-21",
+"cars": [
+{
+"make": "dftl",
+"model": "KL",
+"years": "2020",
+"trim": "truck"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7026015,
+"box": "OD-FT-14",
+"cars": [
+{
+"make": "toyota",
+"model": "GXR",
+"years": "2023-2025"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7027009,
+"box": "OD-Fd-08",
+"cars": [
+{
+"make": "ford",
+"model": "Transit Teshun",
+"years": "2023"
+},
+{
+"make": "ford",
+"model": "Tourneo",
+"years": "2023"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7027013,
+"cars": [
+{
+"make": "lincoln",
+"model": "MKT"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7027015,
+"box": "OD-JL-12",
+"cars": [
+{
+"make": "jmc",
+"model": "Yuhu 9",
+"years": "2022"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7029002,
+"box": "OD-YD-01",
+"cars": [
+{
+"make": "yudo",
+"model": "Pi1"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7031001,
+"box": "OD-YQ-09",
+"cars": [
+{
+"make": "besturn",
+"model": "T33"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7031004,
+"box": "OD-YQ-10",
+"cars": [
+{
+"make": "hongqi",
+"model": "HS7",
+"years": "2019-2022"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7032013,
+"box": "OD-JL-06",
+"cars": [
+{
+"make": "maple",
+"model": "80V",
+"years": "2021"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7032014,
+"box": "OD-JL-08",
+"cars": [
+{
+"make": "geely",
+"model": "Geometry EX3",
+"years": "2021"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7032014,
+"box": "OD-JL-16",
+"cars": [
+{
+"make": "geely",
+"model": "Farizon SV",
+"years": "2024",
+"trim": "truck"
+},
+{
+"make": "geely",
+"model": "Farizon F3e",
+"years": "2024",
+"trim": "truck"
+},
+{
+"make": "geely",
+"model": "Farizon Xingfuhao",
+"years": "2024",
+"trim": "truck"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7032014,
+"box": "OD-JL-25",
+"cars": [
+{
+"make": "geely",
+"model": "Farizon van",
+"years": "2026",
+"trim": "high trim, factory unit kept"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7032015,
+"box": "OD-JL-11",
+"cars": [
+{
+"make": "maple",
+"model": "30X"
+},
+{
+"make": "maple",
+"model": "60S",
+"years": "2022"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7032021,
+"cars": [
+{
+"make": "geely",
+"model": "Caocao EV"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7032021,
+"box": "OD-JL-17",
+"cars": [
+{
+"make": "geely",
+"model": "Caocao 60"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7032027,
+"box": "OD-JL-24",
+"cars": [
+{
+"make": "geely",
+"model": "Icon",
+"years": "2020"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7034008,
+"box": "OD-JH-08",
+"cars": [
+{
+"make": "jac",
+"model": "Shuailing T6",
+"trim": "truck"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7034011,
+"box": "OD-JH-15",
+"cars": [
+{
+"make": "jac",
+"model": "Kangling Lingpao ES6",
+"years": "2023",
+"trim": "truck"
+},
+{
+"make": "jac",
+"model": "Shuailing ES6",
+"years": "2023",
+"trim": "truck"
+},
+{
+"make": "jac",
+"model": "Shuailing S9",
+"years": "2023",
+"trim": "truck"
+},
+{
+"make": "jac",
+"model": "Kangling Lingpao S9",
+"years": "2023",
+"trim": "truck"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7034012,
+"box": "OD-JH-11",
+"cars": [
+{
+"make": "jac",
+"model": "Sehol A5",
+"trim": "vertical screen"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7034017,
+"box": "OD-JH-18",
+"cars": [
+{
+"make": "jac",
+"model": "Sehol X8",
+"years": "2021"
+},
+{
+"make": "jac",
+"model": "Sehol X4",
+"years": "2021"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7035006,
+"box": "OD-KDLK-06",
+"cars": [
+{
+"make": "cadillac",
+"model": "XLR",
+"years": "2003-2009"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7035008,
+"box": "OD-KDLK-08",
+"cars": [
+{
+"make": "cadillac",
+"model": "XT5",
+"years": "2015-2018"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7038002,
+"box": "OD-LES-02",
+"cars": [
+{
+"make": "lexus",
+"model": "350"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7039001,
+"box": "OD-RN-01",
+"cars": [
+{
+"make": "renault",
+"model": "Logan, Sandero"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7040001,
+"box": "OD-LF-01",
+"cars": [
+{
+"make": "lifan",
+"model": "X60",
+"trim": "high trim"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7041001,
+"box": "OD-LF-01",
+"cars": [
+{
+"make": "landwind",
+"model": "Xiaoyao"
+},
+{
+"make": "landwind",
+"model": "X7"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7041002,
+"box": "OD-LF-02",
+"cars": [
+{
+"make": "isuzu",
+"model": "D-Max",
+"years": "2020"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7041003,
+"box": "OD-LF-03",
+"cars": [
+{
+"make": "landwind",
+"model": "X7",
+"years": "2014-2017",
+"trim": "360° view"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7041005,
+"box": "OD-JL-13",
+"cars": [
+{
+"make": "jmc",
+"model": "Eveasy EV2",
+"years": "2026"
+},
+{
+"make": "jmc",
+"model": "Yichi 05",
+"years": "2026"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7041006,
+"box": "OD-JL-06",
+"cars": [
+{
+"make": "jmc",
+"model": "E200N"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7041007,
+"cars": [
+{
+"make": "renault",
+"model": "Mobilize Limo"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7041008,
+"box": "OD-JL-07",
+"cars": [
+{
+"make": "isuzu",
+"model": "Yifang",
+"trim": "truck"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7042005,
+"cars": [
+{
+"make": "jaguar",
+"model": "XE"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7043004,
+"box": "OD-MZD-04",
+"cars": [
+{
+"make": "mazda",
+"model": "3 (new)"
+},
+{
+"make": "mazda",
+"model": "3 (imported)",
+"years": "2011",
+"trim": "import"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7043005,
+"cars": [
+{
+"make": "mazda",
+"model": "6 (old)"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7044001,
+"cars": [
+{
+"make": "hezhong",
+"model": "N01",
+"trim": "low trim"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7044001,
+"box": "OD-HZ-01",
+"cars": [
+{
+"make": "hezhong",
+"model": "N01",
+"trim": "low trim, electric vehicle"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7044002,
+"cars": [
+{
+"make": "hezhong",
+"model": "N01",
+"trim": "high trim"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7044002,
+"box": "OD-HZ-02",
+"cars": [
+{
+"make": "hezhong",
+"model": "N01",
+"trim": "high trim, electric vehicle"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7044002,
+"box": "OD-HZ-03",
+"cars": [
+{
+"make": "hezhong",
+"model": "V"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7045002,
+"cars": [
+{
+"make": "luxgen",
+"model": "U7",
+"years": "2014-2018"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7045004,
+"box": "OD-NZJ-04",
+"cars": [
+{
+"make": "luxgen",
+"model": "U6 (video converter)"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7046001,
+"box": "OD-OG-01",
+"cars": [
+{
+"make": "acura",
+"model": "RDX"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7046003,
+"box": "OD-OG-03",
+"cars": [
+{
+"make": "acura",
+"model": "TL"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7046004,
+"box": "OD-OG-04",
+"cars": [
+{
+"make": "acura",
+"model": "ZDX"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7048001,
+"cars": [
+{
+"make": "chery",
+"model": "QQ Ice Cream"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7048004,
+"box": "OD-QR-20",
+"cars": [
+{
+"make": "southeast",
+"model": "DX8S",
+"years": "2022"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7048005,
+"box": "OD-QR-04",
+"cars": [
+{
+"make": "cowin",
+"model": "V3"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7048007,
+"box": "OD-QR-06",
+"cars": [
+{
+"make": "chery",
+"model": "E5"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7048009,
+"box": "OD-QR-10",
+"cars": [
+{
+"make": "karry",
+"model": "K60",
+"years": "2018-2020",
+"trim": "high trim"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7048011,
+"box": "OD-QR-08",
+"cars": [
+{
+"make": "chery",
+"model": "QQ Ice Cream"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7048011,
+"box": "OD-QR-17",
+"cars": [
+{
+"make": "chery",
+"model": "QQ Ice Cream",
+"years": "2026"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7048016,
+"box": "OD-QR-14",
+"cars": [
+{
+"make": "exeed",
+"model": "TXL",
+"years": "2019"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7048017,
+"box": "OD-QH-01",
+"cars": [
+{
+"make": "chery",
+"model": "Qihang T6"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7051010,
+"box": "OD-RC-08",
+"cars": [
+{
+"make": "nissan",
+"model": "Almera",
+"years": "2020"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7057002,
+"box": "OD-WC-02",
+"cars": [
+{
+"make": "weichai",
+"model": "Landking Long",
+"years": "2024",
+"trim": "high trim, low trim, truck"
+},
+{
+"make": "weichai",
+"model": "Landking Long X7",
+"years": "2024",
+"trim": "high trim, low trim, truck"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7057002,
+"box": "OD-WC-03",
+"cars": [
+{
+"make": "weichai",
+"model": "Landking Long X7",
+"years": "2026",
+"trim": "high trim, truck"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7058001,
+"box": "OD-OLO-06",
+"cars": [
+{
+"make": "volvo",
+"model": "trucks",
+"trim": "truck"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7058006,
+"box": "OD-OLO-03",
+"cars": [
+{
+"make": "volvo",
+"model": "V50",
+"trim": "factory unit kept"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7061006,
+"cars": [
+{
+"make": "zhonghua",
+"model": "V7",
+"trim": "vertical screen"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7061007,
+"cars": [
+{
+"make": "zhonghua",
+"model": "V7"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7061007,
+"box": "OD-ZH-02",
+"cars": [
+{
+"make": "zhonghua",
+"model": "V7"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7062001,
+"box": "OD-JM-01",
+"cars": [
+{
+"make": "traum",
+"model": "Meet 3"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7062001,
+"box": "OD-JM-02",
+"cars": [
+{
+"make": "traum",
+"model": "Seek 5",
+"years": "2019"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7062003,
+"box": "OD-ZT-07",
+"cars": [
+{
+"make": "zotye",
+"model": "Z700",
+"years": "2016-2018"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7062004,
+"cars": [
+{
+"make": "zotye",
+"model": "Z700",
+"years": "2016-2018",
+"trim": "360° view"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7062007,
+"box": "OD-DC-01",
+"cars": [
+{
+"make": "dorcen",
+"model": "G70s",
+"years": "2019"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7062008,
+"box": "OD-ZT-03",
+"cars": [
+{
+"make": "zotye",
+"model": "Z500"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7064001,
+"box": "OD-ZX-01",
+"cars": [
+{
+"make": "zxauto",
+"model": "Terralord",
+"years": "2017-2019"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7066001,
+"box": "OD-FOT-01",
+"cars": [
+{
+"make": "foton",
+"model": "MP-X G7"
+},
+{
+"make": "foton",
+"model": "MP-X G9"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7066002,
+"box": "OD-FOT-02",
+"cars": [
+{
+"make": "foton",
+"model": "Tunland Yutu 8"
+},
+{
+"make": "foton",
+"model": "Tunland Yutu 9"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7066002,
+"box": "OD-FOT-03",
+"cars": [
+{
+"make": "foton",
+"model": "Zhengfuzhe Plus",
+"years": "2022"
+},
+{
+"make": "foton",
+"model": "Xiangling Q",
+"years": "2022"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7066002,
+"box": "OD-FOT-04",
+"cars": [
+{
+"make": "foton",
+"model": "Zhilan Jingling E5"
+},
+{
+"make": "foton",
+"model": "Zhilan Jingling E7"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7066003,
+"box": "OD-FOT-03",
+"cars": [
+{
+"make": "foton",
+"model": "Tunland Shengtu 3",
+"years": "2022"
+},
+{
+"make": "foton",
+"model": "Tunland Shengtu 5",
+"years": "2022"
+},
+{
+"make": "foton",
+"model": "Zhengfuzhe 3",
+"years": "2022"
+},
+{
+"make": "foton",
+"model": "Zhengfuzhe 5",
+"years": "2022"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7066008,
+"box": "OD-FOT-12",
+"cars": [
+{
+"make": "foton",
+"model": "Xiangling V5",
+"years": "2025"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7067002,
+"box": "OD-YWK-03",
+"cars": [
+{
+"make": "iveco",
+"model": "Deyi",
+"years": "2020"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7067004,
+"box": "OD-YWK-06",
+"cars": [
+{
+"make": "iveco",
+"model": "Juxing",
+"years": "2023-2025"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7069001,
+"box": "OD-BW-01",
+"cars": [
+{
+"make": "borgward",
+"model": "BX7",
+"trim": "360° view"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7069002,
+"box": "OD-BW-01",
+"cars": [
+{
+"make": "borgward",
+"model": "BX7",
+"trim": "rear view camera"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7069003,
+"box": "OD-BW-02",
+"cars": [
+{
+"make": "borgward",
+"model": "BX5",
+"trim": "360° view"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7069004,
+"box": "OD-BW-02",
+"cars": [
+{
+"make": "borgward",
+"model": "BX5",
+"trim": "rear view camera"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7071001,
+"box": "OD-DY-01",
+"cars": [
+{
+"make": "dayun",
+"model": "Yuehu"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7071001,
+"box": "OD-DY-02",
+"cars": [
+{
+"make": "dayun",
+"model": "Y5"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7072001,
+"cars": [
+{
+"make": "shacman",
+"model": "heavy trucks"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7075001,
+"box": "OD-YQ-07",
+"cars": [
+{
+"make": "jiefang",
+"model": "Tiger 6G",
+"years": "2025",
+"trim": "truck"
+},
+{
+"make": "jiefang",
+"model": "Tiger VN",
+"years": "2023",
+"trim": "truck"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7077007,
+"box": "OD-SQ-16",
+"cars": [
+{
+"make": "maxus",
+"model": "V100",
+"years": "2022"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7077007,
+"box": "OD-SQ-21",
+"cars": [
+{
+"make": "yuejin",
+"model": "Fuxing S",
+"years": "2025"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7077007,
+"box": "OD-SQ-22",
+"cars": [
+{
+"make": "yuejin",
+"model": "Chaoyue C300",
+"years": "2026",
+"trim": "truck, 24 V"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7077007,
+"box": "OD-SQ-24",
+"cars": [
+{
+"make": "maxus",
+"model": "Dana T1"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7078002,
+"box": "OD-QL-01",
+"cars": [
+{
+"make": "qingling",
+"model": "Taga"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7078002,
+"box": "OD-QL-02",
+"cars": [
+{
+"make": "qingling",
+"model": "Taga",
+"years": "2021"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7080001,
+"box": "OD-LK-02",
+"cars": [
+{
+"make": "lincoln",
+"model": "MKT",
+"years": "2008-2013"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7081001,
+"box": "OD-JB-01",
+"cars": [
+{
+"make": "jinbei",
+"model": "Jinka S6"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7081001,
+"box": "OD-JB-02",
+"cars": [
+{
+"make": "srm",
+"model": "Jinhaishi",
+"years": "2021"
+},
+{
+"make": "srm",
+"model": "E3L",
+"years": "2021"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7083001,
+"box": "OD-MD-01",
+"cars": [
+{
+"make": "modern",
+"model": "in",
+"years": "2023"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 7085001,
+"box": "OD-XG-02",
+"cars": [
+{
+"make": "xcmg",
+"model": "Hanjie electric light truck",
+"years": "2025",
+"trim": "low trim, truck"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 11007006,
+"box": "OD-SAQ-01",
+"cars": [
+{
+"make": "shacman",
+"model": "Xuande E6",
+"trim": "truck"
+},
+{
+"make": "shacman",
+"model": "Xuande E9",
+"trim": "truck"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 11007010,
+"box": "OD-SAQ-01",
+"cars": [
+{
+"make": "shacman",
+"model": "Delong 5000",
+"trim": "truck"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 11007012,
+"box": "OD-JH-13",
+"cars": [
+{
+"make": "jac",
+"model": "Sehol E50A"
+},
+{
+"make": "jac",
+"model": "Sehol E50C"
+},
+{
+"make": "jac",
+"model": "Sehol i50"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 11007022,
+"box": "OD-DF-17",
+"cars": [
+{
+"make": "dongfeng",
+"model": "Chenglong H7",
+"years": "2023",
+"trim": "truck"
+},
+{
+"make": "dongfeng",
+"model": "Chenglong H5",
+"years": "2023",
+"trim": "truck"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 19001001,
+"cars": [
+{
+"make": "zhonghua",
+"model": "V7",
+"trim": "high trim"
+}
+]
+},
+{
+"maker": "oudi",
+"protocol": 19001003,
+"cars": [
+{
+"make": "zhonghua",
+"model": "V7",
+"trim": "low trim"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1001001,
+"box": "G-RZ-AUDI51",
+"cars": [
+{
+"make": "seat",
+"model": "Exeo",
+"years": "2009-2013"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1001001,
+"box": "G-RZ-VW51",
+"cars": [
+{
+"make": "skoda",
+"model": "Rapid",
+"years": "2013-2019",
+"trim": "PQ"
+},
+{
+"make": "volkswagen",
+"model": "Beetle",
+"trim": "PQ"
+},
+{
+"make": "seat",
+"model": "Cordoba",
+"years": "1998-2009"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1001002,
+"box": "G-RZ-VW58",
+"cars": [
+{
+"make": "skoda",
+"model": "Kodiaq",
+"years": "2017-2019",
+"trim": "MQB"
+},
+{
+"make": "volkswagen",
+"model": "Sport Knaus",
+"years": "2021-2024"
+},
+{
+"make": "seat",
+"model": "Arona",
+"years": "2017-2021"
+},
+{
+"make": "seat",
+"model": "Ateca",
+"years": "2017-2026"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1003016,
+"box": "G-RZ-DF103",
+"cars": [
+{
+"make": "nissan",
+"model": "Pulsar",
+"years": "2016",
+"trim": "medium trim"
+},
+{
+"make": "nissan",
+"model": "Pulsar",
+"years": "2016-2019"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1006046,
+"cars": [
+{
+"make": "kia",
+"model": "KX1",
+"years": "2019"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1007089,
+"box": "G-RZ-GM67",
+"cars": [
+{
+"make": "saturn",
+"model": "Aura",
+"years": "2007-2009"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1008034,
+"cars": [
+{
+"make": "dongfeng",
+"model": "Fukang ES600",
+"years": "2021",
+"trim": "factory unit removed"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1008064,
+"box": "G-RZ-FT51",
+"cars": [
+{
+"make": "peugeot",
+"model": "107",
+"years": "2014-2018"
+},
+{
+"make": "peugeot",
+"model": "108",
+"years": "2014-2018"
+},
+{
+"make": "citroen",
+"model": "C1",
+"years": "2014-2018"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1011022,
+"cars": [
+{
+"make": "trumpchi",
+"model": "electric taxi"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1012019,
+"box": "G-RZ-GiL54,G-RZ-BAIC64",
+"cars": [
+{
+"make": "baic",
+"model": "Beijing X3",
+"years": "2020-2021"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1013034,
+"cars": [
+{
+"make": "roewe",
+"model": "i6 20T",
+"years": "2018",
+"trim": "manual deluxe"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1013035,
+"cars": [
+{
+"make": "roewe",
+"model": "RX5 20T",
+"years": "2019"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1018032,
+"cars": [
+{
+"make": "uaz",
+"model": "(any model)"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1018035,
+"box": "G-RZ-Renault61",
+"cars": [
+{
+"make": "nissan",
+"model": "Terrano",
+"years": "2013-2023",
+"trim": "high trim"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1019003,
+"box": "G-RZ-HM52",
+"cars": [
+{
+"make": "haima",
+"model": "@3",
+"years": "2017"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1023035,
+"cars": [
+{
+"make": "geely",
+"model": "TX5"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1034025,
+"cars": [
+{
+"make": "benz",
+"model": "S500",
+"years": "2008"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1037001,
+"cars": [
+{
+"make": "levdeo",
+"model": "Mango"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1040002,
+"cars": [
+{
+"make": "wuling",
+"model": "Hongguang Mini EV",
+"years": "2018"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1040009,
+"box": "G-RZ-SGMW53",
+"cars": [
+{
+"make": "wuling",
+"model": "Hongguang Mini EV",
+"years": "2026"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1042001,
+"box": "G-RZ-FIAT52",
+"cars": [
+{
+"make": "peugeot",
+"model": "Bipper",
+"years": "2007-2024",
+"trim": "low trim"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1042002,
+"box": "G-RZ-FIAT52",
+"cars": [
+{
+"make": "peugeot",
+"model": "Bipper",
+"years": "2007-2024",
+"trim": "medium trim"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1042003,
+"box": "G-RZ-FIAT52",
+"cars": [
+{
+"make": "citroen",
+"model": "Nemo",
+"years": "2007-2024"
+},
+{
+"make": "peugeot",
+"model": "Bipper",
+"years": "2007-2024",
+"trim": "high trim"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1042016,
+"box": "G-RZ-FIAT52",
+"cars": [
+{
+"make": "fiat",
+"model": "Egea Cross",
+"years": "2020-2023",
+"trim": "low trim"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1042017,
+"box": "G-RZ-FIAT52",
+"cars": [
+{
+"make": "fiat",
+"model": "Egea Cross",
+"years": "2020-2023",
+"trim": "medium trim"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1042018,
+"box": "G-RZ-FIAT52",
+"cars": [
+{
+"make": "fiat",
+"model": "Egea Cross",
+"years": "2020-2023",
+"trim": "high trim"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1043010,
+"cars": [
+{
+"make": "bmw",
+"model": "7 Series",
+"years": "2004-2007"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1043014,
+"cars": [
+{
+"make": "bmw",
+"model": "EVO system"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1055004,
+"cars": [
+{
+"make": "alfa",
+"model": "Tronic",
+"trim": "low trim"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1055005,
+"cars": [
+{
+"make": "alfa",
+"model": "Tronic",
+"trim": "medium trim"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1055006,
+"cars": [
+{
+"make": "alfa",
+"model": "Tronic",
+"trim": "high trim"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1060001,
+"box": "G-RZ-VF51",
+"cars": [
+{
+"make": "vinfast",
+"model": "VF 5 Plus",
+"years": "2023"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1062006,
+"box": "G-RZ-DF76",
+"cars": [
+{
+"make": "infiniti",
+"model": "QX60",
+"years": "2014-2020"
+},
+{
+"make": "infiniti",
+"model": "G",
+"years": "2007-2013"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1062007,
+"box": "G-RZ-FD76",
+"cars": [
+{
+"make": "infiniti",
+"model": "FX37S",
+"years": "2009-2013"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1063002,
+"cars": [
+{
+"make": "shacman",
+"model": "Delong M5000",
+"years": "2025"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1069007,
+"cars": [
+{
+"make": "mazda",
+"model": "CX-9",
+"years": "2012"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 1074001,
+"cars": [
+{
+"make": "man",
+"model": "TGX",
+"years": "2017-2020"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 2009001,
+"cars": [
+{
+"make": "skoda",
+"model": "Kodiaq",
+"years": "2017"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 2009002,
+"box": "RP5-VW-001/ RP5-VW-006",
+"cars": [
+{
+"make": "volkswagen",
+"model": "Beetle",
+"years": "2012-2019"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 3001003,
+"box": "VWFA",
+"cars": [
+{
+"make": "volkswagen",
+"model": "Beetle",
+"years": "2012-2019"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 3041006,
+"cars": [
+{
+"make": "infiniti",
+"model": "QX60"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 3041007,
+"cars": [
+{
+"make": "infiniti",
+"model": "QX60",
+"trim": "vertical screen"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 4032003,
+"cars": [
+{
+"make": "infiniti",
+"model": "QX60",
+"years": "2014-2021"
+},
+{
+"make": "infiniti",
+"model": "QX60",
+"years": "2014-2018"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 7013004,
+"cars": [
+{
+"make": "dongfeng",
+"model": "Fukang ES600"
+}
+]
+},
+{
+"maker": "raise",
+"protocol": 7021012,
+"cars": [
+{
+"make": "volkswagen",
+"model": "Beetle",
+"years": "2013",
+"trim": "high trim"
+}
+]
+},
+{
+"maker": "simple",
+"protocol": 2006020,
+"cars": [
+{
+"make": "gmc",
+"model": "(any model)"
+}
+]
+},
+{
+"maker": "simple",
+"protocol": 2009001,
+"cars": [
+{
+"make": "seat",
+"model": "Leon FR",
+"years": "2013"
+},
+{
+"make": "seat",
+"model": "Ateca",
+"years": "2017"
+}
+]
+},
+{
+"maker": "simple",
+"protocol": 2009002,
+"cars": [
+{
+"make": "volkswagen",
+"model": "(any model)"
+}
+]
+},
+{
+"maker": "simple",
+"protocol": 2013001,
+"box": "RP5-CH-003",
+"cars": [
+{
+"make": "chrysler",
+"model": "200",
+"years": "2015-2017"
+}
+]
+},
+{
+"maker": "simple",
+"protocol": 2013007,
+"cars": [
+{
+"make": "jeep",
+"model": "Liberty",
+"years": "2008-2010"
+},
+{
+"make": "chrysler",
+"model": "(any model)",
+"years": "2007-2010"
+},
+{
+"make": "dodge",
+"model": "Charger",
+"years": "2008-2010"
+},
+{
+"make": "dodge",
+"model": "Ram 1500",
+"years": "2009-2012"
+},
+{
+"make": "dodge",
+"model": "Ram 2500",
+"years": "2009-2012"
+},
+{
+"make": "dodge",
+"model": "Ram 3500",
+"years": "2009-2012"
+}
+]
+},
+{
+"maker": "simple",
+"protocol": 2013007,
+"box": "RP5-CH-004",
+"cars": [
+{
+"make": "chrysler",
+"model": "Sebring",
+"years": "2007-2010"
+}
+]
+},
+{
+"maker": "simple",
+"protocol": 2014017,
+"cars": [
+{
+"make": "lada",
+"model": "Vesta",
+"years": "2023"
+}
+]
+},
+{
+"maker": "simple",
+"protocol": 2014018,
+"cars": [
+{
+"make": "lada",
+"model": "Vesta",
+"years": "2015-2022"
+}
+]
+},
+{
+"maker": "simple",
+"protocol": 2017015,
+"cars": [
+{
+"make": "mitsubishi",
+"model": "Mirage",
+"years": "2016-now"
+}
+]
+},
+{
+"maker": "simple",
+"protocol": 2019004,
+"cars": [
+{
+"make": "hyundai",
+"model": "new ix45"
+}
+]
+},
+{
+"maker": "simple",
+"protocol": 2020001,
+"cars": [
+{
+"make": "opel",
+"model": "(any older model)"
+}
+]
+},
+{
+"maker": "simple",
+"protocol": 2020002,
+"cars": [
+{
+"make": "opel",
+"model": "(any newer model)"
+}
+]
+},
+{
+"maker": "simple",
+"protocol": 3001003,
+"cars": [
+{
+"make": "volkswagen",
+"model": "(any model)",
+"trim": "PQ"
+}
+]
+},
+{
+"maker": "simple",
+"protocol": 3001004,
+"cars": [
+{
+"make": "volkswagen",
+"model": "(any model)",
+"trim": "MQB"
+}
+]
+},
+{
+"maker": "simple",
+"protocol": 4025003,
+"cars": [
+{
+"make": "gmc",
+"model": "(any model)"
+}
+]
+},
+{
+"maker": "simple",
+"protocol": 5021001,
+"cars": [
+{
+"make": "volkswagen",
+"model": "(any model)",
+"trim": "PQ"
+}
+]
+},
+{
+"maker": "simple",
+"protocol": 5021002,
+"cars": [
+{
+"make": "volkswagen",
+"model": "(any model)",
+"trim": "MQB"
+}
+]
+},
+{
+"maker": "simple",
+"protocol": 8005001,
+"cars": [
+{
+"make": "volkswagen",
+"model": "(any model)",
+"trim": "MQB"
+}
+]
+},
+{
+"maker": "simple",
+"protocol": 17003001,
+"cars": [
+{
+"make": "volkswagen",
+"model": "(any model)"
+}
+]
+},
+{
+"maker": "xfy",
+"protocol": 17004001,
+"cars": [
+{
+"make": "citroen",
+"model": "C4L"
+}
+]
+},
+{
+"maker": "xinbas",
+"protocol": 8006001,
+"cars": [
+{
+"make": "dongfeng",
+"model": "Furuika F507"
+}
+]
+},
+{
+"maker": "xinbas",
+"protocol": 8007001,
+"cars": [
+{
+"make": "ford",
+"model": "Falcon (new)"
+},
+{
+"make": "ford",
+"model": "Territory (new)"
+},
+{
+"make": "ford",
+"model": "Falcon (old)"
+},
+{
+"make": "ford",
+"model": "Territory (old)"
+}
+]
+}
+]

@@ -27,6 +27,8 @@ def natives(px):
     n[(PROXY, "registerCanMsg")] = lambda vm, t, a: px.registered.setdefault(a[0], []).append(a[1])
     for f in ("sendData2Can", "sendCanData", "sendData"):
         n[(PROXY, f)] = lambda vm, t, a: px.out.append(a[0])
+    # The text of a frame, for the app's log only: its length would depend on bytes nobody chose.
+    n[("com.autoai.canbus.base.utils.DataConvert", "toHexString")] = lambda vm, t, a: UNKNOWN
     return n
 
 

@@ -325,6 +325,7 @@ _EXPR_PATTERNS = [
     ("ocast", re.compile(r"^\(([\w.$]+(?:\[\])*)\) (\S+)$")),
     ("bin", re.compile(r"^(\S+) (\+|-|\*|/|%|&|\||\^|<<|>>>|>>) (\S+)$")),
     ("neg", re.compile(r"^-(\S+)$")),
+    ("not", re.compile(r"^~(r\d+)$")),
     ("cmp", re.compile(r"^\((\S+) ([<>]) (\S+) \? 1 : \(\S+ == \S+ \? 0 : -1\)\)$")),
     ("inst", re.compile(r"^(\S+) instanceof ([\w.$]+)$")),
     ("newarr", re.compile(r"^new ([\w.$]+)\[([^\]]+)\](\[\])*$")),
@@ -333,6 +334,7 @@ _EXPR_PATTERNS = [
     ("len", re.compile(r"^(\S+)\.length$")),
     ("aget", re.compile(r"^(r\d+)\[(\S+)\]$")),
     ("call", re.compile(r"^(super|r\d+|[\w$]+(?:\.[\w$]+)*)\.([\w$<>]+)\((.*)\)$")),
+    ("bare", re.compile(r"^([A-Za-z_$][\w$]*)\((.*)\)$")),
     ("iget", re.compile(r"^(r\d+)\.([\w$]+)$")),
     ("sget", re.compile(r"^([\w$]+(?:\.[\w$]+)+)\.([\w$]+)$")),
 ]
@@ -356,6 +358,8 @@ def _classify(e):
                 g = m.groups()
                 if tag == "call":
                     g = (g[0], g[1], tuple(_split(g[2])))
+                if tag == "bare":
+                    g = (g[0], tuple(_split(g[1])))
                 r = (tag, g)
                 break
     _EXPR_CACHE[e] = r
@@ -926,6 +930,9 @@ class VM:
                 bits = 64 if k == "long" else 32
                 r = (int(a) & ((1 << bits) - 1)) >> (int(b) & (bits - 1))
             return r if isinstance(r, float) else _wrap(r, k if k in ("long",) else "int")
+        if tag == "not":
+            a = val(g[0])
+            return ~a if isinstance(a, int) else UNKNOWN
         if tag == "neg":
             x = val(g[0])
             return -x if isinstance(x, (int, float)) else UNKNOWN
@@ -965,6 +972,8 @@ class VM:
                     return a.items[i]
                 raise Undecidable("index out of bounds")
             return UNKNOWN
+        if tag == "bare":  # a static method of the class itself, written without its name: isRuiHu3()
+            tag, g = "call", (cls, *g)
         if tag == "call":
             who, name, alist = g
             args = [val(x) for x in alist]

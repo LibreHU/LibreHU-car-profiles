@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import infer
@@ -22,7 +23,7 @@ import infer
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 ENGINE = ">=2.0"
-APP = "Car Info 1.0.3991 (com.can.activity)"
+APP = "Car Info 1.0.4025 (com.can.activity)"
 
 # --- Box types, from the decoder's frame for command 0x55 and data 01 02 03 (batch.py "frame_example") ---------------
 
@@ -139,6 +140,7 @@ ROLES.update({
     "CarinfoGeneralBean.mHandbrake": "handbrake", "CarinfoGeneralBean.mPark": "gear.park",
     "CarinfoGeneralBean.mILLLight": "lights.parking", "CarinfoGeneralBean.mACC": "ignition.acc",
     "CarinfoGeneralBean.mTotalMileage": "vehicle.odometer",
+    "CarinfoGeneralBean.mRemainingMileage": "fuel.range", "CarinfoGeneralBean.mOutCarTemp": "outside.temp",
 })
 
 # Car Info's radar gives a distance step, 0 the nearest ring, the maximum and more = nothing drawn (its RadarView);
@@ -157,6 +159,13 @@ LABEL_ONLY |= {"DDef$CarInfo.mbyEPAS"}
 LABEL_ONLY |= {f"HvacInfo.{f}" for f in ("frontWindMode", "maxACOnOff", "maxDefrostOnOff", "rearAirOnOff", "autoRecircOnOff",
                                           "syncOnOff", "ecoOnOff", "rearTemp", "rearWindLevel", "rearWindMode",
                                           "flSeatBlowingLevel", "frSeatBlowingLevel")}
+
+# An electric car's values: no LibreHU role yet (« battery.voltage » is the 12 V battery's), shown with their label and unit.
+EV = {"mSocPercent": ("battery charge", "%"), "mBatteryVoltage": ("drive battery voltage", "V"),
+      "mBatteryCurrent": ("drive battery current", "A"), "mBatteryAvgTemp": ("drive battery temperature", "°C"),
+      "mRemainingChargingTime": ("charging time left", "min"), "mAvgFuelCont": ("average consumption", None),
+      "mAirPower": ("A/C power", None), "mMotorSpeed": ("motor speed", "rpm"), "mMotorTorque": ("motor torque", "N·m")}
+LABEL_ONLY |= {f"CarinfoGeneralBean.{f}" for f in EV}
 
 UNITS = {"vehicle.speed": "km/h", "engine.rpm": "rpm", "outside.temp": "°C", "engine.coolant_temp": "°C", "engine.oil_temp": "°C",
          "fuel.range": "km", "vehicle.odometer": "km", "fuel.instant": "L/100 km", "fuel.average": "L/100 km", "fuel.level": "%",
@@ -194,7 +203,7 @@ MAKES = {"citroen": "Citroën", "benz": "Mercedes-Benz", "vw": "Volkswagen", "vo
          "kinglong": "King Long", "knowbeans": "Zhidou", "leepmotor": "Leapmotor", "maple": "Maple", "nlmmotor": "New Longma",
          "oushang": "Changan Oshan", "phantom": "BAIC Huansu", "racing": "Ruichi", "saipa": "SAIPA", "samsung": "Renault Samsung",
          "senova": "BAIC Senova", "southeast": "Soueast", "swm": "SWM", "trumpchi": "GAC Trumpchi", "uaz": "UAZ",
-         "vinfast": "VinFast", "weiwang": "BAIC Weiwang", "weltmeister": "WM Motor", "zhonghua": "Brilliance"}
+         "vinfast": "VinFast", "yuejin": "SAIC Yuejin", "besturn": "FAW Bestune", "jinbei": "Jinbei", "haval": "Haval", "weiwang": "BAIC Weiwang", "man": "MAN", "gaz": "GAZ", "renaulttrucks": "Renault", "weltmeister": "WM Motor", "zhonghua": "Brilliance"}
 
 # The folder of brands/ (one pack per folder) when LibreHU groups the makes.
 FOLDERS = {"hyundai": "hyundai-kia", "kia": "hyundai-kia", "peugeot": "psa", "citroen": "psa", "ds": "psa", "vw": "volkswagen",
@@ -206,6 +215,50 @@ FAMILIES = {"lada": "renault", "dacia": "renault", "samsung": "renault", "cadill
 
 # Not cars: Car Info's rear seat screens, site machines and scooters.
 NOT_CARS = {"other", "reardisplay", "klyde", "default"}
+
+
+# The cars only canbus_us.db lists: the name each is sold under (names.json).
+NAMES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "names.json"), encoding="utf-8"))
+# Cars Car Info does not list, found through the box's reference in another maker's car list (samebox.json).
+SAME_BOX = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "samebox.json"), encoding="utf-8"))
+DB_TRIMS = {"all": "all trims", "high": "high trim", "low": "low trim", "medium": "medium trim", "medium low": "medium-low trim",
+            "medium & low": "medium-low trim", "medium high": "medium-high trim", "top": "top trim", "compatible": "all trims"}
+
+
+# What the English menu writes otherwise than the rest of the catalogue.
+DB_WORDS = [(r"\s*[（(]\s*", " ("), (r"\s*[）)]", ")"), (r"reserved? (the )?host and dsp", "factory unit and DSP kept"),
+            (r"do not reserve (the )?host|dismantle (the )?host", "factory unit removed"), (r"reserved? (the )?host", "factory unit kept"),
+            (r"\bkepp cd\b", "CD player kept"), (r"\boversea\b", "export"), (r"\bhvac\b", "A/C"), (r"\bAIRCORSS\b", "Aircross"),
+            (r"(\d)\s*[~\-_]\s*(now|present|至今)", r"\1-now"), ("~", "-")]
+
+
+def db_text(t):
+    for a, b in DB_WORDS:
+        t = re.sub(a, b, t or "", flags=re.I)
+    return t.strip()
+
+
+def named(rows, known):
+    """Rows of canbus_us.db: the model's name from names.json, its make when the app files it under another one's."""
+    for r in rows:
+        if not r.get("db"):
+            continue
+        k = f"{r['xml'].rsplit('.', 1)[0].lower()}:{r['model']}"
+        box = f"{k}:{(r.get('boxName') or '').lower()}"
+        n = NAMES.get(f"{box}:{r['year']}") or NAMES.get(box) or NAMES.get(k)
+        if n and (r["series"], r["model"]) not in known:
+            if isinstance(n, list):
+                r["make"], n = n
+                if make_of(r["xml"])[0] in NOT_CARS:
+                    r["xml"] = r["make"]
+            r["modelName"] = n
+        make = make_of(r.get("make") or r["xml"])[1]
+        m = db_text(r["modelName"])
+        m = re.sub(rf"^({re.escape(make)}|{re.escape(r['seriesName'])})\s+(?=\S)", "", m, flags=re.I)  # « Audi Audi Q5 »
+        r["modelName"] = "(any model)" if m.lower() == "compatible" else m
+        r["yearName"] = re.sub(r"compati?a?ble|current", "", db_text(r.get("yearName")), flags=re.I).strip()
+        r["configName"] = DB_TRIMS.get(re.sub(r"[\s\-]+", " ", (r.get("configName") or "").strip().lower()), db_text(r.get("configName")))
+    return rows
 
 
 def make_of(xml):
@@ -224,12 +277,15 @@ def trim(name):
 
 
 def variant_name(row):
-    k, make = make_of(row["xml"])
+    k, make = make_of(row.get("make") or row["xml"])
     model = (row.get("modelName") or "").replace("_", " ").strip()
     if k == "bba":  # one box for the three German makes: NTG (Mercedes-Benz), A4L / Q3 (Audi), CCC / CIC / NBT / EVO (BMW)
         make = "Mercedes-Benz" if model.lower().startswith("ntg") else "Audi" if model.lower().startswith("a") else "BMW"
+    if k == "besturn" and not row.get("db"):
+        make = "Besturn"  # the names already published: a head unit keeps its car by its name
     year = (row.get("yearName") or "").replace("_", "-").strip()
-    return re.sub(r"\s+", " ", f"{make} {model} {year}, {trim(row.get('configName'))}").strip(" ,")
+    name = re.sub(r"\s+", " ", f"{make} {model} {year}, {trim(row.get('configName'))}").strip(" ,")
+    return name.replace(" ,", ",") if row.get("db") else name
 
 
 # --- One message of the probe → LibreHU signals ---------------------------------------------------------------------
@@ -263,6 +319,9 @@ def signal_of(role, spec, label):
             return None
         if "mask" in spec and spec["mask"] not in (255,):
             s["mask"] = "0x%X" % int(spec["mask"])
+        elif 0 < int(spec.get("bit_length") or 8) < 8:
+            # The table is keyed by these bits, not by the whole byte.
+            s["start_bit"], s["bit_length"] = int(spec.get("bit", 0)), int(spec["bit_length"])
         nums = [v for v in vals.values() if isinstance(v, (int, float))]
         if len(nums) == len(vals):
             # Numbers by raw value: kept when they are the raw value (a plain byte), else as labels.
@@ -676,6 +735,11 @@ def messages_of(probe, drops=None):
     raw = {k: v for k, v in raw.items() if v}
     for key, m in sorted(raw.items(), key=lambda kv: cmd_of(kv[0])):
         cmd = cmd_of(key)
+        if keys and is_wheel(keys) and panel is None:
+            # A front panel's message after the wheel's (Hiworld: 0x11 the wheel, 0x21 the panel).
+            found = wheel_keys(cmd, m, details.get(key, {}).get("keys"))
+            if found and not is_wheel(found) and len(found.get("names", {})) >= 3:
+                panel = found
         if keys is None or not is_wheel(keys):
             # The first message with keys, or the wheel's when that one is the front panel's (kept: « keys »).
             found = wheel_keys(cmd, m, details.get(key, {}).get("keys"))
@@ -708,6 +772,11 @@ def messages_of(probe, drops=None):
                 drops[f"{role or field}: " + ("no scale" if spec.get("kind") is None else spec["kind"])] += 1
                 continue
             used[(cmd, what)] += 1
+            ev = EV.get(field.split(".", 1)[-1]) if field.startswith("CarinfoGeneralBean.") else None
+            if ev:
+                sig["label"], name = ev[0], ev[0].replace(" ", "_").replace("/", "").lower()
+                if ev[1]:
+                    sig["unit"] = ev[1]
             signals[name] = sig
             kind = "temps" if role in TEMP_ROLES.values() else "radar"
             if role in levels and kind not in shown:
@@ -803,14 +872,13 @@ def car_types(src, cls, rows, box):
 
     idx = INDEX.get(src) or INDEX.setdefault(src, jvm.Index(src))
     out, cmds, every = {}, collections.Counter(), None
-    d = None
     for row in rows:
         try:
-            # One decoder for its cars: the car is read from the head unit's description at each call.
-            if d is None:
-                vm0 = R.CarVM(idx, {})
-                d = probe.Decoder(idx, cls, R.describe(vm0, row["box"], row["series"], row["model"], row["year"], row["config"], row["code"]))
-            d.vm.current = R.describe(d.vm, row["box"], row["series"], row["model"], row["year"], row["config"], row["code"])
+            # A decoder of its own for each car: some read the car once, when they are made (HdToyotaProtocol), others at
+            # each call, from the head unit's description.
+            car = (row["box"], row["series"], row["model"], row["year"], row["config"], row["code"])
+            d = probe.Decoder(idx, cls, R.describe(R.CarVM(idx, {}), *car))
+            d.vm.current = R.describe(d.vm, *car)
             d.vm.steps = 0
             f = d.vm.invoke(d.obj, "buildCarTypePacket", [])
             if every is None:
@@ -834,7 +902,30 @@ def car_types(src, cls, rows, box):
     return {k: d for k, (c, d) in out.items() if c == cmd}, cmd, every if isinstance(every, int) and every > 0 else None
 
 
+def new_cars(src, prof, rows):
+    """The cars only the app's database or code names, added to a hand-made profile with their car type; how many."""
+    have = {v["name"].lower() for v in prof["variants"]}
+    rows = [r for r in rows if variant_name(r).lower() not in have]
+    by_cls = collections.defaultdict(list)
+    for r in rows:
+        by_cls[r["protocol"]].append(r)
+    send = next((s for s in prof.get("link", {}).get("send", []) if s["name"] == "car type"), None)
+    new = {}
+    for cls, crow in by_cls.items():
+        types, cmd, _ = car_types(src, cls, crow, prof["box"]) if send else ({}, None, None)
+        for n in {variant_name(r) for r in crow}:
+            new[n] = {"name": n}
+            if n in types and cmd == int(send["cmd"], 16):
+                new[n]["send"] = {"car type": " ".join("%02X" % x for x in types[n])}
+    prof["variants"] += [new[n] for n in sorted(new)]
+    return len(new)
+
+
 INDEX = {}
+# What the end of a car's name means, said in its profile's description.
+MARKS = {"same protocol": "have no decoder in Car Info: their box maker's protocol document is the one this decoder implements.",
+         "guessed": "have no decoder in Car Info: this one is their make's with the same box maker, never checked for them.",
+         "same box": "are not in Car Info: another maker's car list gives them the box of cars this decoder reads."}
 
 
 # --- Main -----------------------------------------------------------------------------------------------------------
@@ -854,6 +945,19 @@ def hand_made(brands):
     return out
 
 
+def ids_of(brands):
+    """Decoder → (id, folder) of the generated profiles already published: a head unit keeps its car by the profile's id."""
+    out = {}
+    for root, _, files in os.walk(brands or ""):
+        for f in files:
+            if f.endswith(".json"):
+                p = json.load(open(os.path.join(root, f), encoding="utf-8"))
+                m = re.match(r"Generated by .*? from the decoder (\S+) of ", p.get("description", ""))
+                if m:
+                    out[m[1]] = (p["id"], os.path.relpath(root, brands))
+    return out
+
+
 def main():
     a = sys.argv[1:]
     probe_dir, resolve_json, out_dir = a[0], a[1], a[2]
@@ -861,12 +965,14 @@ def main():
     brands = a[a.index("--brands") + 1] if "--brands" in a else None
     receive = json.load(open(a[a.index("--receive") + 1], encoding="utf-8")) if "--receive" in a else {}
     all_rows = json.load(open(resolve_json, encoding="utf-8"))
+    named(all_rows, {(r["series"], r["model"]) for r in all_rows if not r.get("db")})
     out_profiles = {}
-    rows = [r for r in json.load(open(resolve_json, encoding="utf-8")) if r.get("protocol")]
+    rows = [r for r in all_rows if r.get("protocol")]
     by_cls = collections.defaultdict(list)
     for r in rows:
         by_cls[r["protocol"]].append(r)
     skip = hand_made(brands)
+    published = ids_of(brands)
     report = collections.defaultdict(list)
     drops = collections.Counter()
     made = 0
@@ -906,11 +1012,12 @@ def main():
         if not crow:
             report["no car in the catalogue"].append(short)
             continue
-        mk = collections.Counter(make_of(r["xml"])[0] for r in crow).most_common(1)[0][0]
+        mk = collections.Counter(make_of(r.get("make") or r["xml"])[0] for r in crow).most_common(1)[0][0]
         if mk in NOT_CARS:
             report["not a car"].append(short)
             continue
-        pid = re.sub(r"[^a-z0-9-]", "", f"{mk}-{short.lower().replace('protocol', '').strip('_')}")[:60]
+        pid, folder = published.get(short) or (None, FOLDERS.get(mk, mk))
+        pid = pid or re.sub(r"[^a-z0-9-]", "", f"{mk}-{short.lower().replace('protocol', '').strip('_')}")[:60]
         bauds = collections.Counter(r.get("baudrate") for r in crow if r.get("baudrate") in (9600, 19200, 38400, 57600, 115200))
         baud = bauds.most_common(1)[0][0] if bauds else 38400
         types, tcmd, every = car_types(src, cls, crow, out_box if own else box)
@@ -929,11 +1036,14 @@ def main():
             variants.append(v)
         profile = {
             "format": "librehu-can-vehicle", "version": 2, "engine": engine_of(own or box in RX_BOXES, msgs, panel), "id": pid,
-            "name": f"{make_of(crow[0]['xml'])[1]} ({short})",
+            "name": f"{make_of(crow[0].get('make') or crow[0]['xml'])[1]} ({short})",
             "description": f"Generated by LibreHU-car-profiles tools/carinfo from the decoder {short} of {APP}, replayed without "
                            f"running the app. NEVER TRIED ON A CAR: check every value before relying on it. Box: {box}.",
             "box": box, "baud": baud, "link": link, "variants": variants, "messages": msgs,
         }
+        if all("unlisted" in r for r in crow):
+            profile["description"] += (" Car Info has this decoder and offers it for no car: "
+                                       + ("its cars are read in its name and code." if crow[0].get("forced") else "its code picks it for these."))
         if own:
             profile["framing"] = {**own, "baud": baud}
             profile["description"] += " Framing of its own (from the box / to it): read in the decoder's code."
@@ -951,10 +1061,10 @@ def main():
             report["no example possible"].append(short)
             continue
         profile["examples"] = ex
-        out_profiles[short] = (os.path.join(out_dir, FOLDERS.get(mk, mk), pid + ".json"), profile)
+        out_profiles[short] = (os.path.join(out_dir, folder, pid + ".json"), profile)
         made += 1
         cars += len(variants)
-        report["generated"].append(f"{FOLDERS.get(mk, mk)}/{pid} ({len(variants)} cars, {len(msgs)} messages{', keys' if keys else ''}{', car types' if types else ''})")
+        report["generated"].append(f"{folder}/{pid} ({len(variants)} cars, {len(msgs)} messages{', keys' if keys else ''}{', car types' if types else ''})")
     # Cars Car Info has no decoder for (or only one that reads nothing). First the decoder written for the same protocol
     # document (Car Info's catalogue names, for each car, the box maker's document: « 睿志诚_菲亚特车系_串口通信协议 »…),
     # the same document or another version of it, marked « (same protocol) »; else the decoder of the same make with the
@@ -977,11 +1087,15 @@ def main():
                 if t.startswith("Generated by"):
                     continue
                 # Written again from scratch: the cars and sentences a previous run added go first.
-                prof["variants"] = [v for v in prof.get("variants", []) if not v["name"].endswith((" (guessed)", " (same protocol)"))]
-                prof["description"] = re.sub(r" Cars marked « \((guessed|same protocol)\) ».*?(?= Cars marked|$)", "", t)
+                prof["variants"] = [v for v in prof.get("variants", []) if not v["name"].endswith((" (guessed)", " (same protocol)", " (same box)"))]
+                prof["description"] = re.sub(r" Cars marked « \((guessed|same protocol|same box)\) ».*?(?= Cars marked|$)", "", t)
                 for name in re.findall(r"\b([A-Z][A-Za-z0-9]*Protocol[A-Za-z0-9_]*)\b", t):
                     if name in skip and name not in out_profiles:
                         out_profiles[name] = (os.path.join(out_dir, os.path.relpath(os.path.join(root, f), brands)), prof)
+                        n = new_cars(src, prof, [r for r in rows if short_of(r) == name and (r.get("db") or "unlisted" in r)])
+                        cars += n
+                        if n:
+                            report["cars added to a hand-made profile"].append(f"{prof['id']}: {n}")
     cand = collections.defaultdict(collections.Counter)
     docs, doc_keys = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
     for r in all_rows:
@@ -1029,14 +1143,54 @@ def main():
             prof["variants"].append({"name": n})
             cars += 1
         guessed[s].add(f"{r['series']}:{r['model']}")
-    for s in set(by_doc) | set(guessed):
+    # Cars of samebox.json: another head unit maker's car list gives them the same box, by its reference, as cars whose
+    # decoder is known here. Left out when the profile already has the model. No car type sent either.
+    plain = lambda t: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower())
+    same_box = collections.defaultdict(set)
+    for r in SAME_BOX:
+        s = short_of(r)
+        if s not in out_profiles:
+            report["same box, no profile"].append(f"{r['xml'][:-4]} {r['modelName']} ({s})")
+            continue
         prof = out_profiles[s][1]
-        if s in by_doc:
-            prof["description"] += (" Cars marked « (same protocol) » have no decoder in Car Info: their box maker's protocol"
-                                    " document is the one this decoder implements.")
-        if s in guessed:
-            prof["description"] += (" Cars marked « (guessed) » have no decoder in Car Info: this one is their make's with the"
-                                    " same box maker, never checked for them.")
+        known = plain(f"{make_of(r['xml'])[1]} {r['modelName']}")
+        if any(plain(v["name"]).startswith(known) for v in prof["variants"]):
+            continue
+        prof["variants"].append({"name": f"{make_of(r['xml'])[1]} {r['modelName']} {r['yearName']}".strip() + " (same box)"})
+        cars += 1
+        same_box[s].add(known)
+    # A car once published stays in its profile, whatever the lists say since: a head unit keeps its car by that name.
+    # Only a marked one goes, once Car Info picks another decoder for that very car and box maker; when it picks this one,
+    # the marked name takes the car type of the plain one.
+    exact, makers = collections.defaultdict(set), collections.defaultdict(set)
+    for r in all_rows:
+        if short_of(r) in out_profiles:
+            exact[(variant_name(r), r.get("boxName"))].add(short_of(r))
+            makers[short_of(r)].add(r.get("boxName"))
+    old = {}
+    for root, _, files in os.walk(brands or ""):
+        for f in files:
+            if f.endswith(".json"):
+                p = json.load(open(os.path.join(root, f), encoding="utf-8"))
+                old[p["id"]] = p.get("variants", [])
+    for s, (_, prof) in out_profiles.items():
+        have = {v["name"]: v for v in prof["variants"]}
+        for v in old.get(prof["id"], []):
+            if v["name"] not in have:
+                base = re.sub(r" \((%s)\)$" % "|".join(MARKS), "", v["name"])
+                picked = set().union(*(exact.get((base, b), ()) for b in makers[s])) if base != v["name"] else set()
+                if picked and s not in picked:
+                    report["published guess replaced"].append(f"{prof['id']}: {v['name']}")
+                    continue
+                if s in picked and base in have:
+                    v = {**have[base], "name": v["name"]}
+                prof["variants"].append(v)
+                cars += 1
+                report["published name kept"].append(f"{prof['id']}: {v['name']}")
+        for mark, why in MARKS.items():
+            if any(v["name"].endswith(f" ({mark})") for v in prof["variants"]):
+                prof["description"] += f" Cars marked « ({mark}) » {why}"
+    report["same box cars"] = [f"{s}: {len(k)} models" for s, k in sorted(same_box.items())]
     report["same protocol cars"] = [f"{s}: {len(k)} models" for s, k in sorted(by_doc.items())]
     report["guessed cars"] = [f"{s}: {len(k)} models" for s, k in sorted(guessed.items())]
     for path, profile in out_profiles.values():

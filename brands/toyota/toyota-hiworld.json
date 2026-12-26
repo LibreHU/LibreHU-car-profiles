@@ -4,7 +4,7 @@
  "engine": ">=2.0",
  "id": "toyota-hiworld",
  "name": "Toyota, Lexus ES (Hiworld TYP001)",
- "description": "Hiworld box, protocol TYP001 (Toyota full compatible, Lexus ES), from Hiworld's own app (HdToyotaProtocol). Choose your car: its box needs its car type. Not tried on a car yet. Cars marked « (same protocol) » have no decoder in Car Info: their box maker's protocol document is the one this decoder implements.",
+ "description": "Hiworld box, protocol TYP001 (Toyota full compatible, Lexus ES), from Hiworld's own app (HdToyotaProtocol). Choose your car: its box needs its car type. Not tried on a car yet. Cars marked « (same protocol) » have no decoder in Car Info: their box maker's protocol document is the one this decoder implements. Cars marked « (same box) » are not in Car Info: another maker's car list gives them the box of cars this decoder reads.",
  "box": "hiworld",
  "baud": 38400,
  "link": {
@@ -873,7 +873,319 @@
    }
   },
   {
+   "name": "Daihatsu Ayla 2022, all trims",
+   "send": {
+    "car type": "BA 01"
+   }
+  },
+  {
+   "name": "Lexus ES 200 2018 (With CD), high trim",
+   "send": {
+    "car type": "99 01"
+   }
+  },
+  {
+   "name": "Lexus ES 200 2018 (With CD), low trim",
+   "send": {
+    "car type": "9A 01"
+   }
+  },
+  {
+   "name": "Toyota 4Runner 2002008, all trims",
+   "send": {
+    "car type": "18 01"
+   }
+  },
+  {
+   "name": "Toyota 4Runner 2009-2013, all trims",
+   "send": {
+    "car type": "18 01"
+   }
+  },
+  {
+   "name": "Toyota 4Runner 2009-2015, all trims",
+   "send": {
+    "car type": "98 01"
+   }
+  },
+  {
+   "name": "Toyota 4Runner 2014-2023, all trims",
+   "send": {
+    "car type": "98 01"
+   }
+  },
+  {
+   "name": "Toyota 4Runner 2024, all trims",
+   "send": {
+    "car type": "BA 01"
+   }
+  },
+  {
+   "name": "Toyota AVALON 2004-2011, all trims",
+   "send": {
+    "car type": "40 01"
+   }
+  },
+  {
+   "name": "Toyota Agya 2022, all trims",
+   "send": {
+    "car type": "BA 01"
+   }
+  },
+  {
+   "name": "Toyota Alphard 2002-0207, all trims",
+   "send": {
+    "car type": "BC 01"
+   }
+  },
+  {
+   "name": "Toyota Alphard 2017-2019 (Southeast Asia), all trims",
+   "send": {
+    "car type": "C3 01"
+   }
+  },
+  {
+   "name": "Toyota Alphard Hybrid 2003-2007, all trims",
+   "send": {
+    "car type": "AF 01"
+   }
+  },
+  {
+   "name": "Toyota Avanza 2021, all trims",
+   "send": {
+    "car type": "BA 01"
+   }
+  },
+  {
+   "name": "Toyota Camry 1996-2002, all trims",
+   "send": {
+    "car type": "18 01"
+   }
+  },
+  {
+   "name": "Toyota Camry 2001-2006, all trims",
+   "send": {
+    "car type": "18 01"
+   }
+  },
+  {
+   "name": "Toyota Camry 2006-2011, all trims",
+   "send": {
+    "car type": "18 01"
+   }
+  },
+  {
+   "name": "Toyota Camry 2012-2017 (Southeast Asia), all trims",
+   "send": {
+    "car type": "C4 01"
+   }
+  },
+  {
+   "name": "Toyota Corolla 2025-now (North America), all trims",
+   "send": {
+    "car type": "CB 01"
+   }
+  },
+  {
+   "name": "Toyota Corolla Altis 2023, all trims",
+   "send": {
+    "car type": "A1 01"
+   }
+  },
+  {
+   "name": "Toyota Corolla Cross 2026-now, low trim",
+   "send": {
+    "car type": "C2 01"
+   }
+  },
+  {
+   "name": "Toyota Feng Lan Da 2026-now, all trims",
+   "send": {
+    "car type": "00 01"
+   }
+  },
+  {
+   "name": "Toyota Fortuner 2004-2015, all trims",
+   "send": {
+    "car type": "A9 01"
+   }
+  },
+  {
+   "name": "Toyota Fortuner 2015 (Auto Ac), all trims",
+   "send": {
+    "car type": "CE 01"
+   }
+  },
+  {
+   "name": "Toyota Grand Highlander 2024, all trims",
+   "send": {
+    "car type": "BA 01"
+   }
+  },
+  {
+   "name": "Toyota Granvia 2025-now, all trims",
+   "send": {
+    "car type": "C1 01"
+   }
+  },
+  {
+   "name": "Toyota HIACE 2004-2021, all trims",
+   "send": {
+    "car type": "64 01"
+   }
+  },
+  {
+   "name": "Toyota HILUX 2025, all trims",
+   "send": {
+    "car type": "BA 01"
+   }
+  },
+  {
+   "name": "Toyota Innova 2015-2021, all trims",
+   "send": {
+    "car type": "A8 01"
+   }
+  },
+  {
+   "name": "Toyota Landcruiser 2007-2012, all trims",
+   "send": {
+    "car type": "53 01"
+   }
+  },
+  {
+   "name": "Toyota Landcruiser 2013-2015, all trims",
+   "send": {
+    "car type": "54 01"
+   }
+  },
+  {
+   "name": "Toyota Landcruiser 2016-2021, all trims",
+   "send": {
+    "car type": "55 01"
+   }
+  },
+  {
+   "name": "Toyota Landcruiser 2022-now, all trims",
+   "send": {
+    "car type": "56 01"
+   }
+  },
+  {
+   "name": "Toyota Noah 2007-0222, all trims",
+   "send": {
+    "car type": "9E 01"
+   }
+  },
+  {
+   "name": "Toyota PRIUS 2009-2014, all trims",
+   "send": {
+    "car type": "BA 01"
+   }
+  },
+  {
+   "name": "Toyota PRIUS 2022, all trims",
+   "send": {
+    "car type": "BA 01"
+   }
+  },
+  {
+   "name": "Toyota Prado 2017-2023 ASEAN, all trims",
+   "send": {
+    "car type": "C7 01"
+   }
+  },
+  {
+   "name": "Toyota RAV4 RongFang 2024-now, all trims",
+   "send": {
+    "car type": "C0 01"
+   }
+  },
+  {
+   "name": "Toyota RAV4 RongFang 2026-now, all trims",
+   "send": {
+    "car type": "CD 01"
+   }
+  },
+  {
+   "name": "Toyota SW4 2004, all trims",
+   "send": {
+    "car type": "BA 01"
+   }
+  },
+  {
+   "name": "Toyota Sequoia 2000-2006, all trims",
+   "send": {
+    "car type": "48 01"
+   }
+  },
+  {
+   "name": "Toyota Sequoia 2022, all trims",
+   "send": {
+    "car type": "BA 01"
+   }
+  },
+  {
+   "name": "Toyota Tacoma 2004-2015 (North America), all trims",
+   "send": {
+    "car type": "B4 01"
+   }
+  },
+  {
+   "name": "Toyota Tacoma 2025 (North America), all trims",
+   "send": {
+    "car type": "CC 01"
+   }
+  },
+  {
+   "name": "Toyota Tundra 2007-2013, all trims",
+   "send": {
+    "car type": "4C 01"
+   }
+  },
+  {
+   "name": "Toyota Venza 2008-2019, all trims",
+   "send": {
+    "car type": "93 01"
+   }
+  },
+  {
+   "name": "Toyota Vios 2013-2021, all trims",
+   "send": {
+    "car type": "9F 01"
+   }
+  },
+  {
+   "name": "Toyota Vitz 2011-2020, all trims",
+   "send": {
+    "car type": "98 01"
+   }
+  },
+  {
+   "name": "Toyota Voxy 2022, all trims",
+   "send": {
+    "car type": "9E 01"
+   }
+  },
+  {
+   "name": "Toyota Wigo 2022, all trims",
+   "send": {
+    "car type": "BA 01"
+   }
+  },
+  {
    "name": "Toyota sienna 2021, all trims (same protocol)"
+  },
+  {
+   "name": "Toyota SIENNA 2003-2009, all trims (same protocol)"
+  },
+  {
+   "name": "Toyota Altis 2023-now (same box)"
+  },
+  {
+   "name": "Toyota Crown 14 2015-2018 (same box)"
+  },
+  {
+   "name": "Toyota Prius v 2011-2017 (same box)"
   }
  ],
  "wheel_keys": {

@@ -4,7 +4,7 @@
  "engine": ">=2.0",
  "id": "honda-hiworld",
  "name": "Honda, Acura (Hiworld HDP004)",
- "description": "Hiworld box, protocol HDP004 (Honda & Acura full compatible), from Hiworld's own app (HdHondaDAProtocol). Choose your car: its box needs its car type. Accord 2018, Odyssey 2004-2008, Crosstour, Civic 2016-, CR-V 2017 not listed yet (car type from rules not read). Not tried on a car yet. Cars marked « (same protocol) » have no decoder in Car Info: their box maker's protocol document is the one this decoder implements. Cars marked « (guessed) » have no decoder in Car Info: this one is their make's with the same box maker, never checked for them.",
+ "description": "Hiworld box, protocol HDP004 (Honda & Acura full compatible), from Hiworld's own app (HdHondaDAProtocol). Choose your car: its box needs its car type. Accord 2018, Odyssey 2004-2008, Crosstour, Civic 2016-, CR-V 2017 not listed yet (car type from rules not read). Not tried on a car yet. Cars marked « (same protocol) » have no decoder in Car Info: their box maker's protocol document is the one this decoder implements. Cars marked « (guessed) » have no decoder in Car Info: this one is their make's with the same box maker, never checked for them. Cars marked « (same box) » are not in Car Info: another maker's car list gives them the box of cars this decoder reads.",
  "box": "hiworld",
  "baud": 38400,
  "link": {
@@ -495,7 +495,154 @@
    }
   },
   {
-   "name": "Honda accord 2003-2007, all trims (guessed)"
+   "name": "Honda Acura MDX (Keep host) 2017, all trims",
+   "send": {
+    "car type": "35 02"
+   }
+  },
+  {
+   "name": "Honda CR-V 2006-2011, all trims",
+   "send": {
+    "car type": "01 02"
+   }
+  },
+  {
+   "name": "Honda CR-V 2012-2014, all trims",
+   "send": {
+    "car type": "1D 02"
+   }
+  },
+  {
+   "name": "Honda CR-V 2012-2016 (HDF3), high trim",
+   "send": {
+    "car type": "1F 02"
+   }
+  },
+  {
+   "name": "Honda CR-V 2012-2016 (HDF3), low trim",
+   "send": {
+    "car type": "1D 02"
+   }
+  },
+  {
+   "name": "Honda CR-V 2012-2016 (N.American), high trim",
+   "send": {
+    "car type": "1C 02"
+   }
+  },
+  {
+   "name": "Honda CR-V 2012-2016 (N.American), low trim",
+   "send": {
+    "car type": "1D 02"
+   }
+  },
+  {
+   "name": "Honda CR-V 2012-2016 (Oceania), high trim",
+   "send": {
+    "car type": "19 02"
+   }
+  },
+  {
+   "name": "Honda CR-V 2017, all trims",
+   "send": {
+    "car type": "22 02"
+   }
+  },
+  {
+   "name": "Honda CR-V 2022-2024, high trim",
+   "send": {
+    "car type": "6D 02"
+   }
+  },
+  {
+   "name": "Honda CR-V 2022-now, all trims",
+   "send": {
+    "car type": "2B 02"
+   }
+  },
+  {
+   "name": "Honda CR-V 2025-now, high trim",
+   "send": {
+    "car type": "6F 02"
+   }
+  },
+  {
+   "name": "Honda CR-V 2025-now, low trim",
+   "send": {
+    "car type": "6E 02"
+   }
+  },
+  {
+   "name": "Honda CRV 2009, all trims",
+   "send": {
+    "car type": "01 02"
+   }
+  },
+  {
+   "name": "Honda CRV 2012-2014, all trims",
+   "send": {
+    "car type": "1A 02"
+   }
+  },
+  {
+   "name": "Honda Civic 2006-2011, high trim",
+   "send": {
+    "car type": "01 02"
+   }
+  },
+  {
+   "name": "Honda Civic 2006-2011, low trim",
+   "send": {
+    "car type": "01 02"
+   }
+  },
+  {
+   "name": "Honda Civic 2022-2024, all trims",
+   "send": {
+    "car type": "2D 02"
+   }
+  },
+  {
+   "name": "Honda Civic 2025-now, all trims",
+   "send": {
+    "car type": "6C 02"
+   }
+  },
+  {
+   "name": "Honda HR-V 2023-now, high trim",
+   "send": {
+    "car type": "74 02"
+   }
+  },
+  {
+   "name": "Honda HR-V 2023-now, medium trim",
+   "send": {
+    "car type": "74 02"
+   }
+  },
+  {
+   "name": "Honda Inspire 2023-now, high trim",
+   "send": {
+    "car type": "72 02"
+   }
+  },
+  {
+   "name": "Honda Inspire 2023-now, low trim",
+   "send": {
+    "car type": "71 02"
+   }
+  },
+  {
+   "name": "Honda Odyssey 2007, all trims",
+   "send": {
+    "car type": "67 02"
+   }
+  },
+  {
+   "name": "Honda Odyssey 2020-now (Macao), high trim",
+   "send": {
+    "car type": "70 02"
+   }
   },
   {
    "name": "Honda accord 2018, all trims (same protocol)"
@@ -511,6 +658,24 @@
   },
   {
    "name": "Honda accord 2018~2021, all trims (same protocol)"
+  },
+  {
+   "name": "Honda Accord 2013-2017 (US), low trim (same protocol)"
+  },
+  {
+   "name": "Honda Accord 2013-2017 (US), medium trim (same protocol)"
+  },
+  {
+   "name": "Honda Accord 2013-2017 (US), high trim (same protocol)"
+  },
+  {
+   "name": "Honda Accord 2018-2021 (US), all trims (same protocol)"
+  },
+  {
+   "name": "Honda Accord 8 2008-2012 (same box)"
+  },
+  {
+   "name": "Honda accord 2003-2007, all trims (guessed)"
   }
  ],
  "wheel_keys": {

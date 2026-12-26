@@ -102,6 +102,8 @@ quels octets, quelle formule. Mode d'emploi : [tools/carinfo/README.md](tools/ca
   **publiées dans `brands/`** (111 marques, 6 115 voitures avec les fiches faites à la main), dont Mazda Raise et les
   boîtiers CYT (BYD, Ford), Simple (Audi) et Besturn X80. Jamais essayées sur une voiture : « NEVER TRIED ON A CAR » dans leur
   description. Laissés de côté : les écrans arrière, engins de chantier et scooters de Car Info (pas des voitures).
+- État au 26/12/2026 : Car Info 1.0.4025, avec le vrai menu de l'appli (sa base de données), les voitures que seul son code connaît, et
+  celles que seule l'appli de XY Auto connaît : **800 fiches, 8 902 voitures**, toutes acceptées par le moteur 2.9 (`check`).
 - Une fiche tirée de ce code n'a jamais roulé : elle sera marquée **non testée** tant que personne ne l'a essayée sur
   la voiture (comme toute fiche, à vérifier avec une capture, § 1).
 
